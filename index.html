@@ -296,35 +296,41 @@ tbody tr:hover td {
 
 tbody td {
   color: var(--arctic-muted) !important;
-  border-color: var(--arctic-border) !important;
-  padding-top: 12px !important;
-  padding-bottom: 12px !important;
+  border-color: rgba(143, 166, 176, 0.09) !important;
+  padding-top: 11px !important;
+  padding-bottom: 11px !important;
 }
 
 tbody td[data-col="title"] {
   color: var(--arctic-text) !important;
-  font-weight: 600;
-  min-width: 200px;
-  line-height: 1.6;
+  font-weight: 500;
+  min-width: 240px;
+  line-height: 1.55;
 }
 
-tbody td[data-col="category"] {
-  color: var(--arctic-muted) !important;
-}
-
-tbody td[data-col="vendor"] {
-  color: var(--arctic-blue) !important;
-  font-weight: 600;
-}
-
+tbody td[data-col="category"],
+tbody td[data-col="vendor"],
 tbody td[data-col="assignee"] {
-  color: var(--arctic-cyan) !important;
+  color: var(--arctic-muted) !important;
+  font-weight: 400 !important;
+  font-size: 13px;
 }
 
 tbody td[data-col="deadline"] {
-  color: var(--arctic-gold) !important;
+  color: var(--arctic-muted) !important;
   font-family: var(--arctic-mono);
   font-size: 12px !important;
+  font-weight: 400 !important;
+}
+
+tbody tr[data-date-bucket="overdue"] td[data-col="deadline"] {
+  color: var(--arctic-red) !important;
+  font-weight: 600 !important;
+}
+
+tbody tr[data-date-bucket="today"] td[data-col="deadline"] {
+  color: var(--arctic-gold) !important;
+  font-weight: 600 !important;
 }
 
 tbody td[data-col="lastupdate"] {
@@ -336,21 +342,12 @@ tbody td[data-col="lastupdate"] {
 tbody td[data-col="contact"],
 tbody td[data-col="source"] {
   color: var(--arctic-muted) !important;
+  font-size: 12.5px;
 }
 
 .table-row-item {
-  border-bottom: 1px solid var(--arctic-border) !important;
-}
-
-/* 本週到期 */
-.table-row-item.bg-sky-50 {
-  background:
-    rgba(131,191,192,.055) !important;
-  box-shadow: inset 2px 0 var(--arctic-cyan);
-}
-
-.table-row-item.bg-sky-50:hover {
-  background: var(--arctic-panel-3) !important;
+  border-bottom: 1px solid rgba(143, 166, 176, 0.09) !important;
+  cursor: pointer;
 }
 
 /* 已結案等狀態降低視覺權重 */
@@ -435,6 +432,7 @@ tbody td[data-col="tags"] span {
   padding: 2px 7px !important;
   margin-right: 3px;
   display: inline-block;
+  white-space: nowrap;
 }
 
 tbody td[data-col="tags"] span:hover {
@@ -1044,6 +1042,269 @@ td[data-col="lastupdate"] {
   font-family: var(--arctic-mono);
 }
 
+/* =========================================================
+   18. MINIMALIST UNIFIED TOOLBAR, POPOVERS & GROUP HEADERS
+   ========================================================= */
+
+.group-col-hidden {
+  display: none !important;
+}
+
+tbody td[data-col="tags"] span {
+  background: rgba(143, 166, 176, 0.07) !important;
+  color: var(--arctic-muted) !important;
+  border: 1px solid rgba(143, 166, 176, 0.14) !important;
+  border-radius: 4px !important;
+  font-size: 11px !important;
+  font-weight: 500 !important;
+  padding: 1px 6px !important;
+  margin-right: 4px;
+}
+
+tbody td[data-col="tags"] span:hover {
+  background: rgba(143, 166, 176, 0.18) !important;
+  color: var(--arctic-text) !important;
+}
+
+.unified-toolbar {
+  background: var(--arctic-sidebar) !important;
+  border-bottom: 1px solid var(--arctic-border) !important;
+}
+
+.group-seg-wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  background: var(--arctic-bg);
+  border: 1px solid var(--arctic-border);
+  border-radius: 6px;
+  padding: 2px;
+}
+
+.group-seg-btn {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 12px;
+  border-radius: 4px !important;
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--arctic-muted) !important;
+  background: transparent !important;
+  border: none !important;
+  white-space: nowrap;
+}
+
+.group-seg-btn:hover {
+  color: var(--arctic-text) !important;
+}
+
+.group-seg-btn.is-active {
+  background: var(--arctic-panel-2) !important;
+  color: var(--arctic-text) !important;
+  font-weight: 600;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.25);
+}
+
+.minimal-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 32px;
+  padding: 0 11px;
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--arctic-muted) !important;
+  background: var(--arctic-panel) !important;
+  border: 1px solid var(--arctic-border-strong) !important;
+  border-radius: 6px !important;
+  white-space: nowrap;
+}
+
+.minimal-btn:hover,
+.minimal-btn.is-open {
+  color: var(--arctic-text) !important;
+  background: var(--arctic-panel-2) !important;
+  border-color: rgba(131, 191, 192, 0.35) !important;
+}
+
+.minimal-ghost-btn {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--arctic-dim) !important;
+  background: transparent !important;
+  border: none !important;
+  padding: 4px 8px;
+  border-radius: 4px !important;
+}
+
+.minimal-ghost-btn:hover {
+  color: var(--arctic-text) !important;
+  background: rgba(143, 166, 176, 0.08) !important;
+}
+
+.clean-search-input {
+  height: 32px !important;
+  font-size: 12.5px !important;
+  background: var(--arctic-bg) !important;
+  border: 1px solid var(--arctic-border-strong) !important;
+  border-radius: 6px !important;
+  padding-left: 28px !important;
+  padding-right: 24px !important;
+}
+
+.clean-popover {
+  background: var(--arctic-panel) !important;
+  border: 1px solid var(--arctic-border-strong) !important;
+  border-radius: 8px !important;
+  box-shadow: 0 18px 48px rgba(0, 0, 0, 0.45) !important;
+}
+
+.quick-preset-chip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  padding: 5px 10px;
+  border-radius: 5px !important;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--arctic-muted) !important;
+  background: var(--arctic-panel-2) !important;
+  border: 1px solid var(--arctic-border) !important;
+}
+
+.quick-preset-chip:hover {
+  color: var(--arctic-text) !important;
+  background: var(--arctic-panel-3) !important;
+}
+
+.quick-preset-chip.is-active {
+  color: var(--arctic-cyan) !important;
+  background: rgba(131, 191, 192, 0.14) !important;
+  border-color: rgba(131, 191, 192, 0.36) !important;
+}
+
+.tools-menu-item {
+  width: 100%;
+  text-align: left;
+  padding: 7px 12px;
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--arctic-text) !important;
+  border-radius: 5px !important;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.tools-menu-item:hover {
+  background: var(--arctic-panel-3) !important;
+  color: var(--arctic-cyan) !important;
+}
+
+/* Row subtle star */
+.row-star-btn {
+  font-size: 14px;
+  line-height: 1;
+  padding: 4px;
+  border-radius: 4px;
+  color: var(--arctic-dim);
+  opacity: 0;
+  transition: opacity 0.14s ease, color 0.14s ease, transform 0.14s ease;
+}
+
+tr.table-row-item:hover .row-star-btn {
+  opacity: 0.55;
+}
+
+.row-star-btn:hover {
+  opacity: 1 !important;
+  color: var(--arctic-gold) !important;
+  transform: scale(1.12);
+}
+
+.row-star-btn.is-starred {
+  opacity: 1 !important;
+  color: var(--arctic-gold) !important;
+}
+
+/* Quiet group headers */
+tbody tr.group-header-row,
+tbody tr.group-header-row td {
+  background: #091720 !important;
+}
+
+tbody tr.group-header-row:hover,
+tbody tr.group-header-row:hover td {
+  background: #0E222E !important;
+}
+
+tbody tr.group-header-row td {
+  padding: 8px 14px !important;
+  border-top: 1px solid rgba(143, 166, 176, 0.16) !important;
+  border-bottom: 1px solid rgba(143, 166, 176, 0.08) !important;
+  cursor: pointer;
+  user-select: none;
+}
+
+tbody tr.group-header-row:first-child td {
+  border-top: none !important;
+}
+
+.group-chevron {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 16px;
+  height: 16px;
+  font-size: 10px;
+  color: var(--arctic-dim);
+  transition: transform 0.15s ease, color 0.15s ease;
+}
+
+tr.group-header-row:hover .group-chevron {
+  color: var(--arctic-text);
+}
+
+.group-chevron.is-collapsed {
+  transform: rotate(-90deg);
+}
+
+.group-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  display: inline-block;
+  flex-shrink: 0;
+}
+
+.group-dot.tone-red { background: var(--arctic-red); }
+.group-dot.tone-gold { background: var(--arctic-gold); }
+.group-dot.tone-cyan { background: var(--arctic-cyan); }
+.group-dot.tone-blue { background: var(--arctic-blue); }
+.group-dot.tone-green { background: var(--arctic-green); }
+.group-dot.tone-muted { background: var(--arctic-dim); }
+
+.group-title-text {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--arctic-text);
+  letter-spacing: 0.02em;
+}
+
+.group-count-text {
+  font-family: var(--arctic-mono);
+  font-size: 11.5px;
+  font-weight: 500;
+  color: var(--arctic-dim);
+}
+
+.slim-notice-bar {
+  background: var(--arctic-sidebar) !important;
+  border: 1px solid var(--arctic-border) !important;
+  border-radius: var(--arctic-radius) !important;
+}
+
 /* Responsive */
 @media (max-width: 768px) {
   main {
@@ -1051,12 +1312,8 @@ td[data-col="lastupdate"] {
     padding-right: 12px;
   }
 
-  .dashboard-card {
-    padding: 14px !important;
-  }
-
   table {
-    min-width: 950px;
+    min-width: 720px;
   }
 
   #taskModal > div,
@@ -1075,240 +1332,291 @@ td[data-col="lastupdate"] {
 <body class="text-slate-800 min-h-screen">
 
 <!-- 頂部導覽列 -->
-<header class="bg-[#1e293b] text-white shadow-md sticky top-0 z-20">
-  <div class="max-w-7xl mx-auto px-4 h-16 flex items-center justify-between">
-    <div class="flex items-center gap-3">
-      <div class="bg-blue-500 p-1.5 rounded-lg">🛡️</div>
-      <h1 class="text-lg font-bold tracking-wider">專屬雜事追蹤管理系統</h1>
+<header class="bg-[#1e293b] text-white sticky top-0 z-20">
+  <div class="max-w-6xl mx-auto px-4 h-14 flex items-center justify-between">
+    <div class="flex items-center gap-2.5">
+      <svg class="w-4 h-4 text-[#83BFC0]" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6">
+        <rect x="2" y="2" width="5" height="5" rx="1"></rect>
+        <rect x="9" y="2" width="5" height="5" rx="1"></rect>
+        <rect x="2" y="9" width="5" height="5" rx="1"></rect>
+        <rect x="9" y="9" width="5" height="5" rx="1"></rect>
+      </svg>
+      <h1 class="text-[15px] font-semibold tracking-wide">專屬雜事追蹤</h1>
     </div>
-    <div class="flex items-center gap-4">
-      <span id="userStatus" class="text-xs text-slate-300"></span>
-      <button id="loginBtn" class="px-4 py-2 rounded-md bg-blue-600 text-white text-sm font-bold hover:bg-blue-700 transition">☁️ 雲端同步登入</button>
-      <button id="logoutBtn" class="hidden px-4 py-2 rounded-md bg-slate-700 text-slate-200 text-sm font-bold hover:bg-slate-600 transition">登出</button>
-      <button id="openModalBtn" class="hidden px-4 py-2 rounded-md bg-emerald-500 text-white text-sm font-bold hover:bg-emerald-600 transition shadow-sm">+ 新增案件</button>
+    <div class="flex items-center gap-2.5">
+      <span id="userStatus" class="text-xs text-slate-400"></span>
+      <button id="openModalBtn" class="hidden px-3 py-1.5 rounded text-xs font-semibold transition">+ 新增案件</button>
+      <button id="loginBtn" class="px-3 py-1.5 rounded text-xs font-semibold transition">雲端登入</button>
+      <button id="logoutBtn" class="hidden px-3 py-1.5 rounded text-xs font-medium transition">登出</button>
     </div>
   </div>
 </header>
 
-<main class="max-w-7xl mx-auto px-4 mt-6">
+<main class="max-w-6xl mx-auto px-4 mt-5">
 
-  <!-- 💡 今日/逾期子項目提醒：主表格只看得到主案件期限，這裡把所有案件底下「到期的子項目」集中列出來 -->
-  <section id="dueSubtasksSection" class="bg-white rounded-xl shadow-sm border border-slate-200 p-5 mb-6">
-    <div class="flex items-center justify-between mb-3 flex-wrap gap-2">
-      <button type="button" onclick="toggleDueSubtasksSection()" class="flex items-center gap-2 text-sm font-bold text-slate-600 hover:text-slate-800 transition">
-        <span id="dueSubtasksToggleIcon" class="text-xs text-slate-400 inline-block transition-transform rotate-90">▶</span>
-        <span>🔔 子項目待辦提醒</span>
-        <span id="dueSubtasksCount" class="hidden text-xs font-bold bg-rose-100 text-rose-600 rounded-full px-2 py-0.5">0</span>
+  <!-- 介面預覽提示列（僅未登入預覽時顯示） -->
+  <div id="demoPreviewBanner" class="hidden slim-notice-bar px-3.5 py-2 mb-3 flex items-center justify-between flex-wrap gap-2 text-xs text-slate-400">
+    <span>範例預覽模式 · 顯示模擬資料供檢視版面，登入雲端後自動載入正式試算表</span>
+    <button type="button" onclick="exitDemoPreviewMode()" class="minimal-ghost-btn">結束預覽 ✕</button>
+  </div>
+
+  <!-- 到期子項目輕量提示列（無到期項目時完全隱藏；有項目時預設收合成單行提示） -->
+  <section id="dueSubtasksSection" class="hidden slim-notice-bar px-3.5 py-2 mb-3">
+    <div class="flex items-center justify-between gap-2">
+      <button type="button" onclick="toggleDueSubtasksSection()" class="flex items-center gap-2 text-xs font-medium text-slate-300 hover:text-white transition">
+        <span class="group-dot tone-red"></span>
+        <span>有 <span id="dueSubtasksCount" class="font-mono font-semibold text-[#CB8588]">0</span> 項到期子項目待處理</span>
+        <span id="dueSubtasksToggleIcon" class="text-[10px] text-slate-500 inline-block transition-transform">▾</span>
       </button>
-      <button type="button" onclick="loadDueSubtasksWidget()" class="text-xs text-slate-400 hover:text-slate-600">🔄 重新整理</button>
+      <button type="button" onclick="loadDueSubtasksWidget()" class="minimal-ghost-btn">重新整理</button>
     </div>
-    <div id="dueSubtasksCollapseWrapper">
-      <div id="dueSubtasksList" class="space-y-1 max-h-72 overflow-y-auto">
-        <div class="text-center text-xs text-slate-400 py-4">載入中...</div>
-      </div>
+    <div id="dueSubtasksCollapseWrapper" class="hidden mt-2 pt-2 border-t border-slate-800">
+      <div id="dueSubtasksList" class="space-y-1 max-h-56 overflow-y-auto"></div>
     </div>
   </section>
 
-  <!-- 💡 期限甘特圖(時間軸) -->
-  <section class="bg-white rounded-xl shadow-sm border border-slate-200 p-5 mb-6">
+  <!-- 期限時間軸（預設隱藏，由右上角「工具 → 期限時間軸」按需展開） -->
+  <section id="ganttSection" class="hidden bg-white rounded-xl border border-slate-200 p-4 mb-4">
     <div class="flex items-center justify-between mb-3 flex-wrap gap-2">
-      <button type="button" onclick="toggleGanttChart()" class="flex items-center gap-2 text-sm font-bold text-slate-600 hover:text-slate-800 transition">
-        <span id="ganttToggleIcon" class="text-xs text-slate-400 inline-block transition-transform">▶</span>
-        <span>📅 期限時間軸</span>
-      </button>
-      <div class="flex items-center gap-4 text-xs text-slate-400">
-        <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-rose-500 inline-block"></span>已逾期</span>
-        <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-amber-500 inline-block"></span>今天到期</span>
-        <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-blue-500 inline-block"></span>尚未到期</span>
-        <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-emerald-500 inline-block"></span>已結案</span>
+      <span class="text-xs font-semibold text-slate-300 tracking-wide">期限時間軸</span>
+      <div class="flex items-center gap-4 text-[11px] text-slate-400">
+        <span class="flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-rose-500 inline-block"></span>已逾期</span>
+        <span class="flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-amber-500 inline-block"></span>今日到期</span>
+        <span class="flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-blue-500 inline-block"></span>未來</span>
+        <span class="flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-emerald-500 inline-block"></span>已結案</span>
+        <button type="button" onclick="toggleGanttSection(false)" class="minimal-ghost-btn ml-1">關閉 ✕</button>
       </div>
     </div>
-    <div id="ganttCollapseWrapper" class="hidden">
+    <div id="ganttCollapseWrapper">
       <div id="ganttWrapper" class="overflow-x-auto pb-2">
-        <div id="ganttChart" class="relative" style="height:150px;">
-          <div class="flex items-center justify-center h-full text-xs text-slate-300">載入中...</div>
-        </div>
+        <div id="ganttChart" class="relative" style="height:140px;"></div>
       </div>
     </div>
   </section>
 
-  <!-- 四大狀態卡片 (儀表板) -->
-  <section class="grid grid-cols-1 md:grid-cols-4 gap-4 mb-6">
-    <div onclick="filterByDashboard('急件')" data-dashboard-type="急件" class="dashboard-card cursor-pointer bg-white rounded-xl p-5 shadow-sm border border-slate-200 flex items-center gap-4 transition hover:border-slate-300">
-      <div class="w-12 h-12 rounded-full bg-rose-50 flex items-center justify-center text-rose-500 text-2xl">🚨</div>
-      <div>
-        <p class="text-sm text-slate-500 font-bold">今日急件</p>
-        <p id="countUrgent" class="text-2xl font-black text-slate-700">0</p>
-      </div>
-    </div>
-    <div onclick="filterByDashboard('待處理')" data-dashboard-type="待處理" class="dashboard-card cursor-pointer bg-white rounded-xl p-5 shadow-sm border border-slate-200 flex items-center gap-4 transition hover:border-slate-300">
-      <div class="w-12 h-12 rounded-full bg-amber-50 flex items-center justify-center text-amber-500 text-2xl">📥</div>
-      <div>
-        <p class="text-sm text-slate-500 font-bold">待處理清單</p>
-        <p id="countTodo" class="text-2xl font-black text-slate-700">0</p>
-      </div>
-    </div>
-    <div onclick="filterByDashboard('進行中')" data-dashboard-type="進行中" class="dashboard-card cursor-pointer bg-white rounded-xl p-5 shadow-sm border border-slate-200 flex items-center gap-4 transition hover:border-slate-300">
-      <div class="w-12 h-12 rounded-full bg-blue-50 flex items-center justify-center text-blue-500 text-2xl">🏃</div>
-      <div>
-        <p class="text-sm text-slate-500 font-bold">處理/盤點中</p>
-        <p id="countDoing" class="text-2xl font-black text-slate-700">0</p>
-      </div>
-    </div>
-    <div onclick="filterByDashboard('卡關')" data-dashboard-type="卡關" class="dashboard-card cursor-pointer bg-white rounded-xl p-5 shadow-sm border border-slate-200 flex items-center gap-4 transition hover:border-slate-300">
-      <div class="w-12 h-12 rounded-full bg-purple-50 flex items-center justify-center text-purple-500 text-2xl">🤝</div>
-      <div>
-        <p class="text-sm text-slate-500 font-bold">卡關/等回覆</p>
-        <p id="countWaiting" class="text-2xl font-black text-slate-700">0</p>
-      </div>
-    </div>
-  </section>
+  <!-- 主清單容器 -->
+  <section class="bg-white rounded-xl border border-slate-200">
 
-  <!-- 案件資料表區域 -->
-  <section class="bg-white rounded-xl shadow-sm border border-slate-200">
-    
-    <!-- 頂部過濾器與按鈕區塊 -->
-    <div class="p-4 border-b border-slate-200 flex justify-between items-center bg-slate-50">
-      <!-- 篩選器群組 -->
-      <div class="flex flex-wrap items-center gap-3">
-        <!-- 0. 任務摘要關鍵字搜尋 -->
-        <div class="relative">
-          <input type="text" id="titleSearchInput" placeholder="🔍 搜尋任務摘要關鍵字..." oninput="applyFilter()" class="w-52 border border-slate-300 rounded-lg pl-3 pr-7 py-1.5 text-sm outline-none focus:ring-2 focus:ring-blue-500">
-          <button type="button" onclick="document.getElementById('titleSearchInput').value=''; applyFilter();" class="absolute right-1.5 top-1/2 -translate-y-1/2 text-slate-300 hover:text-rose-500 text-xs" title="清除搜尋">✕</button>
-        </div>
-        <!-- 1. 狀態篩選 -->
-        <div class="relative" id="statusDropdown">
-          <button onclick="toggleDropdown('statusMenu')" class="border border-slate-200 rounded-lg px-3 py-2 text-sm font-medium focus:ring-2 focus:ring-blue-500 outline-none text-slate-700 bg-white flex justify-between items-center w-40 hover:bg-slate-50 transition">
-            <span id="statusBtnText">狀態 (已選 4)</span>
-            <span class="text-slate-400 text-xs">▼</span>
-          </button>
-          <div id="statusMenu" class="hidden absolute top-full left-0 mt-1 w-48 bg-white border border-slate-200 rounded-lg shadow-xl z-50 py-1">
-            <div class="px-3 py-2 border-b border-slate-100 flex justify-between items-center">
-              <span class="text-xs font-bold text-slate-500">選擇狀態</span>
-              <button onclick="selectAllOptions('status', '狀態')" class="text-xs text-blue-600 hover:text-blue-800 font-bold">全選/清除</button>
-            </div>
-            <div class="max-h-48 overflow-y-auto p-1">
-              <label class="flex items-center gap-2 px-2 py-2 hover:bg-slate-50 rounded cursor-pointer"><input type="checkbox" value="待處理" class="filter-status-cb w-4 h-4 rounded text-blue-600" checked onchange="updateDropdownBtn('status', '狀態'); applyFilter()"><span class="bg-amber-50 text-amber-700 px-2 py-0.5 rounded-full text-xs font-bold">待處理</span></label>
-              <label class="flex items-center gap-2 px-2 py-2 hover:bg-slate-50 rounded cursor-pointer"><input type="checkbox" value="進行中" class="filter-status-cb w-4 h-4 rounded text-blue-600" checked onchange="updateDropdownBtn('status', '狀態'); applyFilter()"><span class="bg-blue-50 text-blue-700 px-2 py-0.5 rounded-full text-xs font-bold">進行中</span></label>
-              <label class="flex items-center gap-2 px-2 py-2 hover:bg-slate-50 rounded cursor-pointer"><input type="checkbox" value="卡關" class="filter-status-cb w-4 h-4 rounded text-blue-600" checked onchange="updateDropdownBtn('status', '狀態'); applyFilter()"><span class="bg-purple-50 text-purple-700 px-2 py-0.5 rounded-full text-xs font-bold">卡關</span></label>
-              <label class="flex items-center gap-2 px-2 py-2 hover:bg-slate-50 rounded cursor-pointer"><input type="checkbox" value="等回覆" class="filter-status-cb w-4 h-4 rounded text-blue-600" checked onchange="updateDropdownBtn('status', '狀態'); applyFilter()"><span class="bg-purple-50 text-purple-700 px-2 py-0.5 rounded-full text-xs font-bold">等回覆</span></label>
-              <label class="flex items-center gap-2 px-2 py-2 hover:bg-slate-50 rounded cursor-pointer"><input type="checkbox" value="結案" class="filter-status-cb w-4 h-4 rounded text-blue-600" onchange="updateDropdownBtn('status', '狀態'); applyFilter()"><span class="bg-emerald-50 text-emerald-700 px-2 py-0.5 rounded-full text-xs font-bold">結案</span></label>
-            </div>
-          </div>
-        </div>
-
-        <!-- 2. 類別篩選 -->
-        <div class="relative" id="categoryDropdown">
-          <button onclick="toggleDropdown('categoryMenu')" class="border border-slate-200 rounded-lg px-3 py-2 text-sm font-medium focus:ring-2 focus:ring-blue-500 outline-none text-slate-700 bg-white flex justify-between items-center w-40 hover:bg-slate-50 transition">
-            <span id="categoryBtnText">類別 (全部)</span>
-            <span class="text-slate-400 text-xs">▼</span>
-          </button>
-          <div id="categoryMenu" class="hidden absolute top-full left-0 mt-1 w-48 bg-white border border-slate-200 rounded-lg shadow-xl z-50 py-1">
-            <div class="px-3 py-2 border-b border-slate-100 flex justify-between items-center">
-              <span class="text-xs font-bold text-slate-500">選擇類別</span>
-              <button onclick="selectAllOptions('category', '類別')" class="text-xs text-blue-600 hover:text-blue-800 font-bold">全選/清除</button>
-            </div>
-            <div id="categoryFilterList" class="max-h-48 overflow-y-auto p-1">
-              <div class="text-center text-xs text-slate-400 py-2">載入中...</div>
-            </div>
-          </div>
-        </div>
-
-        <!-- 3. 廠商篩選 -->
-        <div class="relative" id="vendorDropdown">
-          <button onclick="toggleDropdown('vendorMenu')" class="border border-slate-200 rounded-lg px-3 py-2 text-sm font-medium focus:ring-2 focus:ring-blue-500 outline-none text-slate-700 bg-white flex justify-between items-center w-40 hover:bg-slate-50 transition">
-            <span id="vendorBtnText">廠商 (全部)</span>
-            <span class="text-slate-400 text-xs">▼</span>
-          </button>
-          <div id="vendorMenu" class="hidden absolute top-full left-0 mt-1 w-48 bg-white border border-slate-200 rounded-lg shadow-xl z-50 py-1">
-            <div class="px-3 py-2 border-b border-slate-100 flex justify-between items-center">
-              <span class="text-xs font-bold text-slate-500">選擇廠商</span>
-              <button onclick="selectAllOptions('vendor', '廠商')" class="text-xs text-blue-600 hover:text-blue-800 font-bold">全選/清除</button>
-            </div>
-            <div class="max-h-48 overflow-y-auto p-1">
-              <label class="flex items-center gap-2 px-2 py-2 hover:bg-slate-50 rounded cursor-pointer"><input type="checkbox" value="DMS" class="filter-vendor-cb w-4 h-4 rounded text-blue-600" checked onchange="updateDropdownBtn('vendor', '廠商'); applyFilter()"><span class="text-sm font-medium text-slate-700">DMS</span></label>
-              <label class="flex items-center gap-2 px-2 py-2 hover:bg-slate-50 rounded cursor-pointer"><input type="checkbox" value="三商" class="filter-vendor-cb w-4 h-4 rounded text-blue-600" checked onchange="updateDropdownBtn('vendor', '廠商'); applyFilter()"><span class="text-sm font-medium text-slate-700">三商</span></label>
-              <label class="flex items-center gap-2 px-2 py-2 hover:bg-slate-50 rounded cursor-pointer"><input type="checkbox" value="迪堡多富" class="filter-vendor-cb w-4 h-4 rounded text-blue-600" checked onchange="updateDropdownBtn('vendor', '廠商'); applyFilter()"><span class="text-sm font-medium text-slate-700">迪堡多富</span></label>
-              <label class="flex items-center gap-2 px-2 py-2 hover:bg-slate-50 rounded cursor-pointer"><input type="checkbox" value="國眾" class="filter-vendor-cb w-4 h-4 rounded text-blue-600" checked onchange="updateDropdownBtn('vendor', '廠商'); applyFilter()"><span class="text-sm font-medium text-slate-700">國眾</span></label>
-              <label class="flex items-center gap-2 px-2 py-2 hover:bg-slate-50 rounded cursor-pointer"><input type="checkbox" value="無" class="filter-vendor-cb w-4 h-4 rounded text-blue-600" checked onchange="updateDropdownBtn('vendor', '廠商'); applyFilter()"><span class="text-sm font-medium text-slate-700">無 / 內部</span></label>
-            </div>
-          </div>
-        </div>
-
-        <!-- 4. 處理人篩選 -->
-        <div class="relative" id="assigneeDropdown">
-          <button onclick="toggleDropdown('assigneeMenu')" class="border border-slate-200 rounded-lg px-3 py-2 text-sm font-medium focus:ring-2 focus:ring-blue-500 outline-none text-slate-700 bg-white flex justify-between items-center w-40 hover:bg-slate-50 transition">
-            <span id="assigneeBtnText">處理人 (全部)</span>
-            <span class="text-slate-400 text-xs">▼</span>
-          </button>
-          <div id="assigneeMenu" class="hidden absolute top-full left-0 mt-1 w-48 bg-white border border-slate-200 rounded-lg shadow-xl z-50 py-1">
-            <div class="px-3 py-2 border-b border-slate-100 flex justify-between items-center">
-              <span class="text-xs font-bold text-slate-500">選擇處理人</span>
-              <button onclick="selectAllOptions('assignee', '處理人')" class="text-xs text-blue-600 hover:text-blue-800 font-bold">全選/清除</button>
-            </div>
-            <div id="assigneeFilterList" class="max-h-48 overflow-y-auto p-1">
-              <div class="text-center text-xs text-slate-400 py-2">載入中...</div>
-            </div>
-          </div>
-        </div>
-      </div> <!-- /結束左側篩選器群組 -->
-
-      <!-- 右側：欄位設定 + 匯出按鈕 -->
+    <!-- 單一極簡控制列：左側排列切換 ＋ 右側搜尋 / 篩選 / 工具 -->
+    <div id="mainControlBar" class="unified-toolbar px-4 py-2.5 flex items-center justify-between flex-wrap gap-3 rounded-t-xl">
+      <!-- 左側：排列切換 + 全部展開/收合 -->
       <div class="flex items-center gap-2">
-        <div class="relative" id="columnToggleDropdown">
-          <button type="button" onclick="toggleColumnMenu()" class="px-3 py-1.5 text-sm font-bold text-slate-500 bg-slate-100 rounded-md hover:bg-slate-200 transition">🧩 更多欄位</button>
-          <div id="columnMenu" class="hidden absolute right-0 mt-2 w-48 bg-white border border-slate-200 rounded-lg shadow-xl z-30 p-2">
-            <label class="flex items-center gap-2 px-2 py-2 hover:bg-slate-50 rounded cursor-pointer">
-              <input type="checkbox" onchange="toggleColumn('contact', this)" class="w-4 h-4 rounded text-blue-600">
-              <span class="text-sm text-slate-700">聯絡人</span>
-            </label>
-            <label class="flex items-center gap-2 px-2 py-2 hover:bg-slate-50 rounded cursor-pointer">
-              <input type="checkbox" onchange="toggleColumn('source', this)" class="w-4 h-4 rounded text-blue-600">
-              <span class="text-sm text-slate-700">任務來源</span>
-            </label>
+        <div class="group-seg-wrap" role="tablist" aria-label="排列方式">
+          <button type="button" id="groupBtn-none" data-group-mode="none" onclick="setGroupByMode('none')" class="group-seg-btn is-active">全部</button>
+          <button type="button" id="groupBtn-date" data-group-mode="date" onclick="setGroupByMode('date')" class="group-seg-btn">日期</button>
+          <button type="button" id="groupBtn-category" data-group-mode="category" onclick="setGroupByMode('category')" class="group-seg-btn">種類</button>
+          <button type="button" id="groupBtn-vendor" data-group-mode="vendor" onclick="setGroupByMode('vendor')" class="group-seg-btn">廠商</button>
+        </div>
+        <div id="groupCollapseControls" class="hidden items-center gap-1">
+          <button type="button" id="toggleAllGroupsBtn" onclick="toggleAllGroupsCollapsed()" class="minimal-ghost-btn">收合全部</button>
+        </div>
+      </div>
+
+      <!-- 右側：搜尋 ＋ 篩選選單 ＋ 工具選單 -->
+      <div class="flex items-center gap-2">
+        <!-- 搜尋框 -->
+        <div class="relative">
+          <svg class="w-3.5 h-3.5 text-slate-500 absolute left-2.5 top-1/2 -translate-y-1/2 pointer-events-none" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6">
+            <circle cx="7" cy="7" r="4.5"></circle>
+            <path d="M10.5 10.5L14 14" stroke-linecap="round"></path>
+          </svg>
+          <input type="text" id="titleSearchInput" placeholder="搜尋案件..." oninput="applyFilter()" class="clean-search-input w-44 sm:w-52 outline-none">
+          <button type="button" onclick="document.getElementById('titleSearchInput').value=''; applyFilter();" class="absolute right-2 top-1/2 -translate-y-1/2 text-slate-500 hover:text-slate-300 text-xs" title="清除">✕</button>
+        </div>
+
+        <!-- 整合式「篩選」選單 -->
+        <div class="relative" id="filterPopoverWrap">
+          <button type="button" id="filterPopoverBtn" onclick="toggleFilterPopover()" class="minimal-btn">
+            <svg class="w-3.5 h-3.5" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5">
+              <path d="M2 4h12M4.5 8h7M7 12h2" stroke-linecap="round"></path>
+            </svg>
+            <span>篩選</span>
+            <span id="activeFilterBadge" class="hidden font-mono text-[11px] px-1.5 py-0.2 rounded bg-[#1B3540] text-[#83BFC0]">0</span>
+          </button>
+
+          <div id="unifiedFilterPopover" class="hidden clean-popover absolute right-0 mt-2 w-80 sm:w-[420px] p-4 z-50 space-y-4">
+            <div class="flex items-center justify-between border-b border-slate-800 pb-2.5">
+              <span class="text-xs font-semibold text-slate-300">篩選與顯示設定</span>
+              <button type="button" onclick="resetAllFilters()" class="text-xs text-[#83BFC0] hover:underline font-medium">重設預設值</button>
+            </div>
+
+            <!-- 快速狀態聚焦 -->
+            <div>
+              <div class="text-[11px] text-slate-500 mb-1.5 font-medium">快速聚焦（點擊切換）</div>
+              <div class="grid grid-cols-2 gap-1.5">
+                <button type="button" onclick="filterByDashboard('急件')" data-dashboard-type="急件" class="dashboard-card quick-preset-chip">
+                  <span>今日急件</span><span id="countUrgent" class="font-mono text-xs">0</span>
+                </button>
+                <button type="button" onclick="filterByDashboard('卡關')" data-dashboard-type="卡關" class="dashboard-card quick-preset-chip">
+                  <span>卡關 / 等回覆</span><span id="countWaiting" class="font-mono text-xs">0</span>
+                </button>
+                <button type="button" onclick="filterByDashboard('待處理')" data-dashboard-type="待處理" class="dashboard-card quick-preset-chip">
+                  <span>待處理</span><span id="countTodo" class="font-mono text-xs">0</span>
+                </button>
+                <button type="button" onclick="filterByDashboard('進行中')" data-dashboard-type="進行中" class="dashboard-card quick-preset-chip">
+                  <span>進行中</span><span id="countDoing" class="font-mono text-xs">0</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- 細部條件下拉群組 -->
+            <div>
+              <div class="text-[11px] text-slate-500 mb-1.5 font-medium">細部條件</div>
+              <div class="grid grid-cols-2 gap-2">
+                <!-- 1. 狀態 -->
+                <div class="relative" id="statusDropdown">
+                  <button type="button" onclick="toggleDropdown('statusMenu')" class="w-full border border-slate-700 rounded px-2.5 py-1.5 text-xs font-medium text-left flex justify-between items-center">
+                    <span id="statusBtnText" class="truncate">狀態 (已選 4)</span>
+                    <span class="text-slate-500 text-[10px] ml-1">▾</span>
+                  </button>
+                  <div id="statusMenu" class="hidden absolute top-full left-0 mt-1 w-44 bg-white border border-slate-200 rounded-lg shadow-xl z-50 py-1">
+                    <div class="px-3 py-1.5 border-b border-slate-100 flex justify-between items-center">
+                      <span class="text-[11px] font-semibold text-slate-400">狀態</span>
+                      <button type="button" onclick="selectAllOptions('status', '狀態')" class="text-[11px] text-blue-500 font-medium">全選/清除</button>
+                    </div>
+                    <div class="max-h-48 overflow-y-auto p-1 text-xs">
+                      <label class="flex items-center gap-2 px-2 py-1.5 hover:bg-slate-50 rounded cursor-pointer"><input type="checkbox" value="待處理" class="filter-status-cb w-3.5 h-3.5 rounded" checked onchange="updateDropdownBtn('status', '狀態'); applyFilter()"><span>待處理</span></label>
+                      <label class="flex items-center gap-2 px-2 py-1.5 hover:bg-slate-50 rounded cursor-pointer"><input type="checkbox" value="進行中" class="filter-status-cb w-3.5 h-3.5 rounded" checked onchange="updateDropdownBtn('status', '狀態'); applyFilter()"><span>進行中</span></label>
+                      <label class="flex items-center gap-2 px-2 py-1.5 hover:bg-slate-50 rounded cursor-pointer"><input type="checkbox" value="卡關" class="filter-status-cb w-3.5 h-3.5 rounded" checked onchange="updateDropdownBtn('status', '狀態'); applyFilter()"><span>卡關</span></label>
+                      <label class="flex items-center gap-2 px-2 py-1.5 hover:bg-slate-50 rounded cursor-pointer"><input type="checkbox" value="等回覆" class="filter-status-cb w-3.5 h-3.5 rounded" checked onchange="updateDropdownBtn('status', '狀態'); applyFilter()"><span>等回覆</span></label>
+                      <label class="flex items-center gap-2 px-2 py-1.5 hover:bg-slate-50 rounded cursor-pointer"><input type="checkbox" value="結案" class="filter-status-cb w-3.5 h-3.5 rounded" onchange="updateDropdownBtn('status', '狀態'); applyFilter()"><span>結案</span></label>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- 2. 類別 -->
+                <div class="relative" id="categoryDropdown">
+                  <button type="button" onclick="toggleDropdown('categoryMenu')" class="w-full border border-slate-700 rounded px-2.5 py-1.5 text-xs font-medium text-left flex justify-between items-center">
+                    <span id="categoryBtnText" class="truncate">類別 (全部)</span>
+                    <span class="text-slate-500 text-[10px] ml-1">▾</span>
+                  </button>
+                  <div id="categoryMenu" class="hidden absolute top-full right-0 mt-1 w-48 bg-white border border-slate-200 rounded-lg shadow-xl z-50 py-1">
+                    <div class="px-3 py-1.5 border-b border-slate-100 flex justify-between items-center">
+                      <span class="text-[11px] font-semibold text-slate-400">類別</span>
+                      <button type="button" onclick="selectAllOptions('category', '類別')" class="text-[11px] text-blue-500 font-medium">全選/清除</button>
+                    </div>
+                    <div id="categoryFilterList" class="max-h-48 overflow-y-auto p-1 text-xs">
+                      <div class="text-center text-xs text-slate-400 py-2">載入中...</div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- 3. 廠商 -->
+                <div class="relative" id="vendorDropdown">
+                  <button type="button" onclick="toggleDropdown('vendorMenu')" class="w-full border border-slate-700 rounded px-2.5 py-1.5 text-xs font-medium text-left flex justify-between items-center">
+                    <span id="vendorBtnText" class="truncate">廠商 (全部)</span>
+                    <span class="text-slate-500 text-[10px] ml-1">▾</span>
+                  </button>
+                  <div id="vendorMenu" class="hidden absolute top-full left-0 mt-1 w-44 bg-white border border-slate-200 rounded-lg shadow-xl z-50 py-1">
+                    <div class="px-3 py-1.5 border-b border-slate-100 flex justify-between items-center">
+                      <span class="text-[11px] font-semibold text-slate-400">廠商</span>
+                      <button type="button" onclick="selectAllOptions('vendor', '廠商')" class="text-[11px] text-blue-500 font-medium">全選/清除</button>
+                    </div>
+                    <div id="vendorFilterList" class="max-h-48 overflow-y-auto p-1 text-xs">
+                      <label class="flex items-center gap-2 px-2 py-1.5 hover:bg-slate-50 rounded cursor-pointer"><input type="checkbox" value="DMS" class="filter-vendor-cb w-3.5 h-3.5 rounded" checked onchange="updateDropdownBtn('vendor', '廠商'); applyFilter()"><span>DMS</span></label>
+                      <label class="flex items-center gap-2 px-2 py-1.5 hover:bg-slate-50 rounded cursor-pointer"><input type="checkbox" value="三商" class="filter-vendor-cb w-3.5 h-3.5 rounded" checked onchange="updateDropdownBtn('vendor', '廠商'); applyFilter()"><span>三商</span></label>
+                      <label class="flex items-center gap-2 px-2 py-1.5 hover:bg-slate-50 rounded cursor-pointer"><input type="checkbox" value="迪堡多富" class="filter-vendor-cb w-3.5 h-3.5 rounded" checked onchange="updateDropdownBtn('vendor', '廠商'); applyFilter()"><span>迪堡多富</span></label>
+                      <label class="flex items-center gap-2 px-2 py-1.5 hover:bg-slate-50 rounded cursor-pointer"><input type="checkbox" value="國眾" class="filter-vendor-cb w-3.5 h-3.5 rounded" checked onchange="updateDropdownBtn('vendor', '廠商'); applyFilter()"><span>國眾</span></label>
+                      <label class="flex items-center gap-2 px-2 py-1.5 hover:bg-slate-50 rounded cursor-pointer"><input type="checkbox" value="無" class="filter-vendor-cb w-3.5 h-3.5 rounded" checked onchange="updateDropdownBtn('vendor', '廠商'); applyFilter()"><span>無 / 內部</span></label>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- 4. 處理人 -->
+                <div class="relative" id="assigneeDropdown">
+                  <button type="button" onclick="toggleDropdown('assigneeMenu')" class="w-full border border-slate-700 rounded px-2.5 py-1.5 text-xs font-medium text-left flex justify-between items-center">
+                    <span id="assigneeBtnText" class="truncate">處理人 (全部)</span>
+                    <span class="text-slate-500 text-[10px] ml-1">▾</span>
+                  </button>
+                  <div id="assigneeMenu" class="hidden absolute top-full right-0 mt-1 w-48 bg-white border border-slate-200 rounded-lg shadow-xl z-50 py-1">
+                    <div class="px-3 py-1.5 border-b border-slate-100 flex justify-between items-center">
+                      <span class="text-[11px] font-semibold text-slate-400">處理人</span>
+                      <button type="button" onclick="selectAllOptions('assignee', '處理人')" class="text-[11px] text-blue-500 font-medium">全選/清除</button>
+                    </div>
+                    <div id="assigneeFilterList" class="max-h-48 overflow-y-auto p-1 text-xs">
+                      <div class="text-center text-xs text-slate-400 py-2">載入中...</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- 額外顯示欄位 -->
+            <div class="pt-2 border-t border-slate-800">
+              <div class="text-[11px] text-slate-500 mb-1.5 font-medium">額外表格欄位</div>
+              <div class="flex items-center gap-4 flex-wrap text-xs text-slate-400">
+                <label class="flex items-center gap-1.5 cursor-pointer hover:text-slate-200">
+                  <input type="checkbox" onchange="toggleColumn('lastupdate', this)" class="w-3.5 h-3.5 rounded">
+                  <span>最後更新</span>
+                </label>
+                <label class="flex items-center gap-1.5 cursor-pointer hover:text-slate-200">
+                  <input type="checkbox" onchange="toggleColumn('contact', this)" class="w-3.5 h-3.5 rounded">
+                  <span>聯絡人</span>
+                </label>
+                <label class="flex items-center gap-1.5 cursor-pointer hover:text-slate-200">
+                  <input type="checkbox" onchange="toggleColumn('source', this)" class="w-3.5 h-3.5 rounded">
+                  <span>任務來源</span>
+                </label>
+              </div>
+            </div>
           </div>
         </div>
-        <button type="button" onclick="openSmartImportModal()" class="px-3 py-1.5 text-sm font-bold text-indigo-600 bg-indigo-50 rounded-md hover:bg-indigo-100 transition">✨ 智慧匯入</button>
-        <button type="button" onclick="openWorkPoolExport()" class="px-3 py-1.5 text-sm font-bold text-sky-600 bg-sky-50 rounded-md hover:bg-sky-100 transition">🌊 匯出工作水池</button>
-        <button type="button" onclick="openHandoverModal()" class="px-3 py-1.5 text-sm font-bold text-purple-600 bg-purple-50 rounded-md hover:bg-purple-100 transition">📤 工作交接</button>
-        <button class="px-3 py-1.5 text-sm font-bold text-emerald-600 bg-emerald-50 rounded-md hover:bg-emerald-100 transition">📥 匯出 Excel</button>
+
+        <!-- 整合式「工具」選單 -->
+        <div class="relative" id="toolsDropdownWrap">
+          <button type="button" id="toolsMenuBtn" onclick="toggleToolsMenu()" class="minimal-btn">
+            <span>工具</span>
+            <span class="text-[10px] text-slate-500">▾</span>
+          </button>
+          <div id="toolsMenu" class="hidden clean-popover absolute right-0 mt-2 w-44 p-1.5 z-50 space-y-0.5">
+            <button type="button" onclick="closeToolsMenu(); openSmartImportModal();" class="tools-menu-item">智慧匯入</button>
+            <button type="button" onclick="closeToolsMenu(); openWorkPoolExport();" class="tools-menu-item">匯出工作水池</button>
+            <button type="button" onclick="closeToolsMenu(); openHandoverModal();" class="tools-menu-item">工作交接表</button>
+            <button type="button" onclick="closeToolsMenu(); exportFilteredTasksToExcel();" class="tools-menu-item">匯出 Excel</button>
+            <div class="my-1 border-t border-slate-800"></div>
+            <button type="button" onclick="closeToolsMenu(); toggleGanttSection();" class="tools-menu-item">
+              <span id="ganttMenuLabel">顯示期限時間軸</span>
+            </button>
+          </div>
+        </div>
       </div>
-      
     </div>
 
-    <!-- 💡 標籤篩選中的提示條 -->
-    <div id="tagFilterBanner" class="hidden items-center gap-2 px-3 py-2 mb-3 bg-purple-50 border border-purple-200 rounded-lg text-sm text-purple-700 mx-4 mt-4">
-      🏷️ 篩選標籤：<span id="tagFilterLabel" class="font-bold"></span>
-      <button onclick="clearTagFilter()" class="ml-auto text-purple-500 hover:text-purple-700 font-bold transition">清除 ✕</button>
+    <!-- 標籤篩選中的提示條 -->
+    <div id="tagFilterBanner" class="hidden items-center gap-2 px-4 py-2 border-b border-slate-800 text-xs text-slate-300">
+      <span>篩選標籤：<b id="tagFilterLabel" class="text-[#83BFC0]"></b></span>
+      <button type="button" onclick="clearTagFilter()" class="ml-auto text-slate-400 hover:text-white transition">清除 ✕</button>
     </div>
 
     <div class="overflow-x-auto">
       <table class="w-full text-left border-collapse">
         <thead>
-          <tr class="bg-white text-slate-400 text-xs uppercase tracking-wider border-b border-slate-200">
-            <th class="px-3 py-4 font-semibold text-center whitespace-nowrap" data-col="delete">刪除</th>
-            <th class="px-3 py-4 font-semibold text-center whitespace-nowrap" data-col="edit">編輯</th>
-            <th class="px-6 py-4 font-bold whitespace-nowrap cursor-pointer select-none hover:text-slate-600" data-col="category" onclick="sortTable('category')">專案類別<span class="sort-arrow" data-sort-key="category"></span></th>
-            <th class="px-6 py-4 font-bold text-indigo-600 whitespace-nowrap cursor-pointer select-none hover:text-indigo-800" data-col="vendor" onclick="sortTable('vendor')">負責廠商<span class="sort-arrow" data-sort-key="vendor"></span></th>
-            <th class="px-6 py-4 font-semibold text-left min-w-[200px] cursor-pointer select-none hover:text-slate-600" data-col="title" onclick="sortTable('title')">任務摘要<span class="sort-arrow" data-sort-key="title"></span></th>
-            <th class="px-6 py-4 font-bold whitespace-nowrap cursor-pointer select-none hover:text-slate-600" data-col="status" onclick="sortTable('status')">狀態<span class="sort-arrow" data-sort-key="status"></span></th>
-            <th class="px-6 py-4 font-bold text-blue-600 whitespace-nowrap cursor-pointer select-none hover:text-blue-800" data-col="assignee" onclick="sortTable('assignee')">處理人<span class="sort-arrow" data-sort-key="assignee"></span></th>
-            <th class="px-6 py-4 font-semibold text-left whitespace-nowrap cursor-pointer select-none hover:text-slate-600" data-col="tags" onclick="sortTable('tags')">標籤<span class="sort-arrow" data-sort-key="tags"></span></th>
-            <th class="px-6 py-4 font-bold whitespace-nowrap cursor-pointer select-none hover:text-slate-600 text-blue-500" data-col="deadline" onclick="sortTable('deadline')">最後期限<span class="sort-arrow" data-sort-key="deadline"> ▲</span></th>
-            <th class="px-6 py-4 font-bold whitespace-nowrap cursor-pointer select-none hover:text-slate-600" data-col="lastupdate" onclick="sortTable('lastupdate')">最後更新<span class="sort-arrow" data-sort-key="lastupdate"></span></th>
-            <th class="px-6 py-4 font-bold whitespace-nowrap hidden" data-col="contact">聯絡人</th>
-            <th class="px-6 py-4 font-bold whitespace-nowrap hidden" data-col="source">任務來源</th>
+          <tr class="bg-white text-slate-400 text-xs tracking-wider border-b border-slate-200">
+            <th class="w-9 pl-3 pr-1 py-3 text-center" data-col="star"></th>
+            <th class="px-4 py-3 font-medium text-left min-w-[240px] cursor-pointer select-none" data-col="title" onclick="sortTable('title')">任務摘要<span class="sort-arrow" data-sort-key="title"></span></th>
+            <th class="px-4 py-3 font-medium whitespace-nowrap cursor-pointer select-none" data-col="category" onclick="sortTable('category')">類別<span class="sort-arrow" data-sort-key="category"></span></th>
+            <th class="px-4 py-3 font-medium whitespace-nowrap cursor-pointer select-none" data-col="vendor" onclick="sortTable('vendor')">廠商<span class="sort-arrow" data-sort-key="vendor"></span></th>
+            <th class="px-4 py-3 font-medium whitespace-nowrap cursor-pointer select-none" data-col="status" onclick="sortTable('status')">狀態<span class="sort-arrow" data-sort-key="status"></span></th>
+            <th class="px-4 py-3 font-medium whitespace-nowrap cursor-pointer select-none" data-col="deadline" onclick="sortTable('deadline')">期限<span class="sort-arrow" data-sort-key="deadline"> ▲</span></th>
+            <th class="px-4 py-3 font-medium whitespace-nowrap cursor-pointer select-none" data-col="assignee" onclick="sortTable('assignee')">處理人<span class="sort-arrow" data-sort-key="assignee"></span></th>
+            <th class="px-4 py-3 font-medium text-left whitespace-nowrap cursor-pointer select-none" data-col="tags" onclick="sortTable('tags')">標籤<span class="sort-arrow" data-sort-key="tags"></span></th>
+            <th class="px-4 py-3 font-medium whitespace-nowrap hidden cursor-pointer select-none" data-col="lastupdate" onclick="sortTable('lastupdate')">最後更新<span class="sort-arrow" data-sort-key="lastupdate"></span></th>
+            <th class="px-4 py-3 font-medium whitespace-nowrap hidden" data-col="contact">聯絡人</th>
+            <th class="px-4 py-3 font-medium whitespace-nowrap hidden" data-col="source">任務來源</th>
           </tr>
         </thead>
         <tbody id="taskTableBody" class="text-sm divide-y divide-slate-100">
           <tr>
-            <td colspan="12" class="px-6 py-10 text-center text-slate-400">請先登入以載入資料...</td>
+            <td colspan="11" class="px-6 py-12 text-center text-slate-400">
+              <span>請先登入以載入資料</span>
+              <button type="button" onclick="enterDemoPreviewMode()" class="ml-3 minimal-btn">預覽範例介面</button>
+            </td>
           </tr>
         </tbody>
       </table>
     </div>
-    <!-- 💡 分頁控制列 -->
-    <div id="paginationBar" class="flex items-center justify-between px-4 py-3 border-t border-slate-100 flex-wrap gap-3"></div>
+    <!-- 分頁與統計列 -->
+    <div id="paginationBar" class="flex items-center justify-between px-4 py-2.5 border-t border-slate-100 flex-wrap gap-3 rounded-b-xl"></div>
   </section>
 </main>
 
@@ -1427,12 +1735,20 @@ td[data-col="lastupdate"] {
 <!-- 案件處理與紀錄 Modal -->
 <div id="taskDetailModal" class="hidden fixed inset-0 bg-slate-900/50 flex items-center justify-center z-50 p-4 backdrop-blur-sm">
   <div class="bg-white rounded-xl shadow-2xl w-full max-w-lg overflow-hidden flex flex-col max-h-[90vh]">
-    <div class="px-6 py-4 border-b border-slate-100 flex justify-between items-center bg-slate-50">
-      <h3 class="font-bold text-lg text-slate-800">📝 案件處理與紀錄</h3>
-      <button onclick="closeTaskDetailModal()" class="text-slate-400 hover:text-rose-500 transition text-xl font-bold">&times;</button>
+    <div class="px-6 py-4 border-b border-slate-100 flex justify-between items-start gap-3 bg-slate-50">
+      <div class="min-w-0">
+        <div class="text-[11px] font-medium text-slate-400">案件詳情與紀錄</div>
+        <h3 id="detailModalTitle" class="font-semibold text-base text-slate-800 leading-snug mt-0.5 break-words">案件處理與紀錄</h3>
+      </div>
+      <button onclick="closeTaskDetailModal()" class="text-slate-400 hover:text-rose-500 transition text-xl font-bold shrink-0">&times;</button>
     </div>
     
     <div class="p-6 overflow-y-auto flex-1 space-y-5">
+      <div>
+        <label for="detailTitle" class="block text-sm font-bold text-slate-700 mb-2">案件標題（任務摘要）</label>
+        <input type="text" id="detailTitle" oninput="document.getElementById('detailModalTitle').textContent = this.value.trim() || '案件處理與紀錄';" placeholder="輸入案件標題..." class="w-full border border-slate-200 rounded-lg px-3 py-2 focus:ring-2 focus:ring-blue-500 outline-none text-slate-700 font-semibold text-sm">
+      </div>
+
       <div>
         <label class="block text-sm font-bold text-slate-700 mb-2">更新案件狀態</label>
         <select id="detailStatus" class="w-full border border-slate-200 rounded-lg px-3 py-2 focus:ring-2 focus:ring-blue-500 outline-none text-slate-700 font-medium">
@@ -1555,9 +1871,12 @@ td[data-col="lastupdate"] {
       </div>
     </div>
 
-    <div class="px-6 py-4 border-t border-slate-100 bg-slate-50 flex justify-end space-x-3">
-      <button onclick="closeTaskDetailModal()" class="px-4 py-2 text-slate-600 hover:bg-slate-200 rounded-lg transition font-medium">取消</button>
-      <button id="saveDetailBtn" class="px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-lg transition font-medium shadow-sm">儲存變更</button>
+    <div class="px-6 py-4 border-t border-slate-100 bg-slate-50 flex items-center justify-between gap-3">
+      <button type="button" onclick="deleteCurrentEditingTask()" class="text-xs text-slate-500 hover:text-rose-400 transition font-medium">刪除此案件</button>
+      <div class="flex items-center gap-2.5">
+        <button onclick="closeTaskDetailModal()" class="px-4 py-2 text-slate-600 hover:bg-slate-200 rounded-lg transition font-medium text-sm">取消</button>
+        <button id="saveDetailBtn" class="px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-lg transition font-medium shadow-sm text-sm">儲存變更</button>
+      </div>
     </div>
   </div>
 </div>
@@ -1787,6 +2106,12 @@ function handleTokenResponse(resp) {
     return;
   }
 
+  if (typeof exitDemoPreviewMode === "function" && isDemoPreviewMode) {
+    isDemoPreviewMode = false;
+    const banner = document.getElementById("demoPreviewBanner");
+    if (banner) banner.classList.add("hidden");
+  }
+
   saveTokenWithExpiry(resp.access_token, resp.expires_in);
   setLoggedInUI(true);
   startSilentTokenRefresh();
@@ -1797,14 +2122,18 @@ function handleTokenResponse(resp) {
 }
 
 window.addEventListener("load", () => {
+  if (typeof initGroupByModeUI === "function") initGroupByModeUI();
+
   const savedToken = localStorage.getItem("google_access_token");
   const savedExpiry = parseInt(localStorage.getItem("google_token_expiry") || "0", 10);
 
-  tokenClient = google.accounts.oauth2.initTokenClient({
-    client_id: CLIENT_ID,
-    scope: SCOPES,
-    callback: handleTokenResponse,
-  });
+  if (typeof google !== "undefined" && google.accounts && google.accounts.oauth2) {
+    tokenClient = google.accounts.oauth2.initTokenClient({
+      client_id: CLIENT_ID,
+      scope: SCOPES,
+      callback: handleTokenResponse,
+    });
+  }
 
   if (savedToken && savedExpiry > Date.now()) {
     // 💡 Token 還沒過期，直接沿用，不用重新登入
@@ -1814,19 +2143,24 @@ window.addEventListener("load", () => {
     startSilentTokenRefresh();
     loadSettingsFromSheets();
     loadTasksFromSheets();
-  } else if (savedToken) {
+  } else if (savedToken && tokenClient) {
     // 💡 Token 已經過期了：先顯示「登入中」的畫面，然後在背景嘗試悄悄換一個新的，
     //    通常只要瀏覽器裡的 Google 登入狀態還在，就不會跳出任何視窗，使用者完全不用重新按登入
     setLoggedInUI(true);
     tokenClient.requestAccessToken({ prompt: "" });
+  } else if (new URLSearchParams(window.location.search).get("demo") === "1" && typeof enterDemoPreviewMode === "function") {
+    enterDemoPreviewMode();
   }
 
-  document.getElementById("loginBtn").addEventListener("click", () => tokenClient.requestAccessToken({ prompt: "consent" }));
+  document.getElementById("loginBtn").addEventListener("click", () => {
+    if (!tokenClient) return alert("Google 登入元件尚未載入完成，請稍候再試。");
+    tokenClient.requestAccessToken({ prompt: "consent" });
+  });
   
   document.getElementById("logoutBtn").addEventListener("click", () => {
     const tokenToRevoke = accessToken;
     clearSavedToken();
-    if (tokenToRevoke) {
+    if (tokenToRevoke && typeof google !== "undefined" && google.accounts && google.accounts.oauth2) {
       google.accounts.oauth2.revoke(tokenToRevoke, () => { setLoggedInUI(false); });
     } else {
       setLoggedInUI(false);
@@ -1838,7 +2172,7 @@ function setLoggedInUI(loggedIn) {
   document.getElementById("loginBtn").classList.toggle("hidden", loggedIn);
   document.getElementById("logoutBtn").classList.toggle("hidden", !loggedIn);
   document.getElementById("openModalBtn").classList.toggle("hidden", !loggedIn);
-  document.getElementById("userStatus").textContent = loggedIn ? "✅ 已連線至資料庫" : "";
+  document.getElementById("userStatus").textContent = loggedIn ? "已連線" : "";
 }
 
 // 💡 核心 API：與 Google Tasks 同步 (建立 / 更新狀態 / 更新期限)
@@ -3387,28 +3721,88 @@ async function loadTasksFromSheets() {
   }
 }
 
+function computeDateBucket(deadline, status) {
+  const st = status || "";
+  if (st.includes("結案")) return "closed";
+  if (!deadline) return "no_deadline";
+
+  const today = new Date();
+  today.setHours(0, 0, 0, 0);
+  const todayStr = `${today.getFullYear()}/${String(today.getMonth() + 1).padStart(2, '0')}/${String(today.getDate()).padStart(2, '0')}`;
+
+  if (deadline < todayStr) return "overdue";
+  if (deadline === todayStr) return "today";
+
+  const currentDay = today.getDay();
+  const distanceToMonday = currentDay === 0 ? 6 : currentDay - 1;
+  const startOfWeek = new Date(today);
+  startOfWeek.setDate(today.getDate() - distanceToMonday);
+  const endOfWeek = new Date(startOfWeek);
+  endOfWeek.setDate(startOfWeek.getDate() + 6);
+  endOfWeek.setHours(23, 59, 59, 999);
+
+  const [y, m, d] = deadline.split('/').map(Number);
+  const dlDate = new Date(y, (m || 1) - 1, d || 1);
+  if (!isNaN(dlDate) && dlDate <= endOfWeek) return "this_week";
+  return "upcoming";
+}
+
+function syncDynamicVendorsToFilter(tasks) {
+  const wrap = document.getElementById("vendorFilterList");
+  if (!wrap || !Array.isArray(tasks)) return;
+  const existingCbs = Array.from(wrap.querySelectorAll(".filter-vendor-cb"));
+  const existingSet = new Set(existingCbs.map(cb => cb.value));
+  const wasAllChecked = existingCbs.length === 0 || existingCbs.every(cb => cb.checked);
+
+  let added = false;
+  tasks.forEach(t => {
+    const v = (t.vendor || "無").trim() || "無";
+    if (!existingSet.has(v)) {
+      existingSet.add(v);
+      added = true;
+      const label = document.createElement("label");
+      label.className = "flex items-center gap-2 px-2 py-2 hover:bg-slate-50 rounded cursor-pointer";
+      label.innerHTML = `<input type="checkbox" value="${escapeHtml(v)}" class="filter-vendor-cb w-4 h-4 rounded text-blue-600" ${wasAllChecked ? "checked" : ""} onchange="updateDropdownBtn('vendor', '廠商'); applyFilter()"><span class="text-sm font-medium text-slate-700">${escapeHtml(v)}</span>`;
+      wrap.appendChild(label);
+    }
+  });
+  if (added) updateDropdownBtn('vendor', '廠商');
+}
+
 function renderTable() {
   const tbody = document.getElementById("taskTableBody");
   tbody.innerHTML = ""; 
 
   if (allTasksData.length === 0) {
-    tbody.innerHTML = '<tr><td colspan="12" class="px-6 py-10 text-center text-slate-400">目前沒有任何案件！</td></tr>';
+    tbody.innerHTML = '<tr><td colspan="11" class="px-6 py-12 text-center text-slate-400">目前沒有任何案件</td></tr>';
+    renderViewLayout();
     return;
   }
 
-  allTasksData.forEach(task => {
+  syncDynamicVendorsToFilter(allTasksData);
+
+  const lastUpdateTh = document.querySelector('th[data-col="lastupdate"]');
+  const contactTh = document.querySelector('th[data-col="contact"]');
+  const sourceTh = document.querySelector('th[data-col="source"]');
+  const lastUpdateHiddenClass = (!lastUpdateTh || lastUpdateTh.classList.contains('hidden')) ? 'hidden' : '';
+  const contactHiddenClass = (!contactTh || contactTh.classList.contains('hidden')) ? 'hidden' : '';
+  const sourceHiddenClass = (!sourceTh || sourceTh.classList.contains('hidden')) ? 'hidden' : '';
+
+  const rowsHtml = allTasksData.map(task => {
     let statusColor = "bg-slate-100 text-slate-600";
     if (task.status.includes("待處理")) statusColor = "bg-amber-100 text-amber-700";
     else if (task.status.includes("進行中")) statusColor = "bg-blue-100 text-blue-700";
     else if (task.status.includes("結案")) statusColor = "bg-emerald-100 text-emerald-700";
 
+    const isStarred = hasImportantTag(task.tags);
     let tagsHtml = "";
     if (task.tags) {
-      tagsHtml = task.tags.split(',').map(t => {
-        const tagText = t.trim();
-        if (!tagText) return '';
-        return `<span onclick="filterByTag('${encodeURIComponent(tagText)}')" class="inline-block bg-purple-100 text-purple-700 hover:bg-purple-200 hover:scale-105 px-2 py-0.5 rounded-full text-xs font-medium mr-1 mb-1 transition cursor-pointer">${escapeHtml(tagText)}</span>`;
-      }).join('');
+      tagsHtml = task.tags
+        .split(/[,，]/)
+        .map(t => t.trim())
+        .filter(t => t && t !== IMPORTANT_TAG)
+        .map(tagText => `<span onclick="event.stopPropagation(); filterByTag('${encodeURIComponent(tagText)}')" class="inline-block transition cursor-pointer">${escapeHtml(tagText)}</span>`)
+        .join('');
     }
 
     const encLog = encodeURIComponent(task.historyLog);
@@ -3422,39 +3816,38 @@ function renderTable() {
     const encTitle = encodeURIComponent(task.title);
     const encTaskId = encodeURIComponent(task.taskId); 
     const encRecur = encodeURIComponent(task.recurFreq || "");
-    
-    const rowBgClass = task.isThisWeek ? "bg-sky-50 hover:bg-sky-100" : "hover:bg-slate-50";
+    const dateBucket = computeDateBucket(task.deadline, task.status);
 
-    tbody.innerHTML += `
-      <tr class="${rowBgClass} transition border-b border-slate-100 last:border-0 table-row-item" 
-          data-status="${task.status}" data-urgent="${task.isUrgent ? 'yes' : 'no'}" 
-          data-category="${task.category}" data-vendor="${task.vendor}" 
-          data-assignee="${task.assignee}" data-tags="${task.tags}"
+    return `
+      <tr onclick="openTaskDetail(${task.rowIndex}, '${escapeHtml(task.status)}', '${encLog}', '${encTags}', '${encCat}', '${encVendor}', '${encContact}', '${encSource}', '${encDeadline}', '${encAssignee}', '${encTitle}', '${encTaskId}', '${encRecur}')"
+          class="hover:bg-slate-50 transition table-row-item" 
+          data-row-index="${task.rowIndex}" data-date-bucket="${dateBucket}"
+          data-status="${escapeHtml(task.status)}" data-urgent="${task.isUrgent ? 'yes' : 'no'}" 
+          data-category="${escapeHtml(task.category)}" data-vendor="${escapeHtml(task.vendor)}" 
+          data-assignee="${escapeHtml(task.assignee)}" data-tags="${escapeHtml(task.tags)}"
           data-sort-category="${escapeHtml(task.category)}" data-sort-vendor="${escapeHtml(task.vendor)}" data-sort-title="${escapeHtml(task.title)}"
           data-sort-status="${escapeHtml(task.status)}" data-sort-assignee="${escapeHtml(task.assignee)}" data-sort-tags="${escapeHtml(task.tags)}"
           data-sort-deadline="${escapeHtml(task.deadline)}" data-sort-lastupdate="${escapeHtml(task.lastUpdate)}">
-        <td class="px-3 py-3 text-center whitespace-nowrap" data-col="delete">
-          <button onclick="deleteTask(${task.rowIndex}, '${encLog}', '${encTaskId}')" class="hover:scale-125 transition text-lg" title="刪除並完成任務">🗑️</button>
+        <td class="w-9 pl-3 pr-1 py-2.5 text-center whitespace-nowrap" data-col="star">
+          <button type="button" onclick="event.stopPropagation(); toggleImportant(${task.rowIndex})" class="row-star-btn ${isStarred ? 'is-starred' : ''}" title="${isStarred ? '取消重要標記' : '標為重要（匯出週報）'}">${isStarred ? '★' : '☆'}</button>
         </td>
-        <td class="px-3 py-3 text-center whitespace-nowrap" data-col="edit">
-          <button onclick="toggleImportant(${task.rowIndex})" class="hover:scale-125 transition text-lg mr-1 ${hasImportantTag(task.tags) ? '' : 'grayscale opacity-40'}" title="${hasImportantTag(task.tags) ? '已標為重要（點擊取消）' : '標為重要，會匯出到週報'}">⭐</button>
-          <button onclick="openTaskDetail(${task.rowIndex}, '${task.status}', '${encLog}', '${encTags}', '${encCat}', '${encVendor}', '${encContact}', '${encSource}', '${encDeadline}', '${encAssignee}', '${encTitle}', '${encTaskId}', '${encRecur}')" class="hover:scale-125 transition text-lg" title="編輯">✏️</button>
-        </td>
-        <td class="px-6 py-3 font-medium text-slate-700 whitespace-nowrap" data-col="category">${task.category}</td>
-        <td class="px-6 py-3 font-bold text-indigo-600 whitespace-nowrap" data-col="vendor">${task.vendor}</td>
-        <td class="px-6 py-3 font-bold text-slate-800" data-col="title">${task.title}</td>
-        <td class="px-6 py-3 whitespace-nowrap" data-col="status"><span class="px-2 py-1 rounded-md text-xs font-bold ${statusColor}">${task.status}</span></td>
-        <td class="px-6 py-3 font-bold text-blue-600 whitespace-nowrap" data-col="assignee">${task.assignee}</td>
-        <td class="px-6 py-3 max-w-[150px]" data-col="tags">${tagsHtml}</td> 
-        <td class="px-6 py-3 text-rose-500 font-medium text-sm whitespace-nowrap" data-col="deadline">${task.deadline || "-"}${task.recurFreq ? ` <span class="text-slate-400" title="重複性案件：${task.recurFreq}">🔁</span>` : ''}</td>
-        <td class="px-6 py-3 text-xs text-slate-400 whitespace-nowrap" data-col="lastupdate">${task.lastUpdate}</td>
-        <td class="px-6 py-3 text-slate-600 whitespace-nowrap hidden" data-col="contact">${task.contact}</td>
-        <td class="px-6 py-3 text-slate-400 text-xs whitespace-nowrap hidden" data-col="source">${task.source}</td>
+        <td class="px-4 py-2.5" data-col="title">${escapeHtml(task.title)}</td>
+        <td class="px-4 py-2.5 whitespace-nowrap" data-col="category">${escapeHtml(task.category || '—')}</td>
+        <td class="px-4 py-2.5 whitespace-nowrap" data-col="vendor">${escapeHtml(task.vendor === '無' ? '內部' : (task.vendor || '—'))}</td>
+        <td class="px-4 py-2.5 whitespace-nowrap" data-col="status"><span class="px-2 py-0.5 rounded text-xs font-medium ${statusColor}">${escapeHtml(task.status)}</span></td>
+        <td class="px-4 py-2.5 whitespace-nowrap" data-col="deadline">${escapeHtml(task.deadline || '—')}${task.recurFreq ? `<span class="text-slate-500 ml-1" title="重複：${escapeHtml(task.recurFreq)}">↻</span>` : ''}</td>
+        <td class="px-4 py-2.5 whitespace-nowrap" data-col="assignee">${escapeHtml(task.assignee || '—')}</td>
+        <td class="px-4 py-2.5 min-w-[110px] max-w-[190px]" data-col="tags">${tagsHtml}</td> 
+        <td class="px-4 py-2.5 whitespace-nowrap ${lastUpdateHiddenClass}" data-col="lastupdate">${escapeHtml(task.lastUpdate)}</td>
+        <td class="px-4 py-2.5 whitespace-nowrap ${contactHiddenClass}" data-col="contact">${escapeHtml(task.contact)}</td>
+        <td class="px-4 py-2.5 whitespace-nowrap ${sourceHiddenClass}" data-col="source">${escapeHtml(task.source)}</td>
       </tr>
     `;
   });
 
-  applyFilter(); 
+  tbody.innerHTML = rowsHtml.join('');
+  applyFilter();
+  reapplySort();
 }
 
 function sortTable(column) {
@@ -3493,7 +3886,7 @@ function reapplySort() {
 
   rows.forEach(r => tbody.appendChild(r));
   updateSortArrows();
-  renderPagination(); // 排序會改變順序，分頁要重新切一次(頁碼保留)
+  renderViewLayout(); // 重新依目前檢視模式（全部列表或分組摺疊列表）編排畫面
 }
 
 function updateSortArrows() {
@@ -3620,29 +4013,17 @@ function renderGanttChart(items) {
   chart.innerHTML = axisHtml + dotsHtml;
 }
 
-function toggleGanttChart() {
-  const wrapper = document.getElementById("ganttCollapseWrapper");
-  const icon = document.getElementById("ganttToggleIcon");
-  if (!wrapper) return;
-  const willExpand = wrapper.classList.contains("hidden");
-  wrapper.classList.toggle("hidden");
-  if (icon) icon.style.transform = willExpand ? "rotate(90deg)" : "rotate(0deg)";
-  try { localStorage.setItem("ganttCollapsed", willExpand ? "0" : "1"); } catch (e) {}
+function toggleGanttSection(forceShow) {
+  const sec = document.getElementById("ganttSection");
+  const label = document.getElementById("ganttMenuLabel");
+  if (!sec) return;
+  const shouldShow = (typeof forceShow === "boolean") ? forceShow : sec.classList.contains("hidden");
+  sec.classList.toggle("hidden", !shouldShow);
+  if (label) label.textContent = shouldShow ? "隱藏期限時間軸" : "顯示期限時間軸";
 }
 
-(function initGanttCollapseState() {
-  let collapsed = "1"; 
-  try { collapsed = localStorage.getItem("ganttCollapsed") || "1"; } catch (e) {}
-  if (collapsed === "0") {
-    const wrapper = document.getElementById("ganttCollapseWrapper");
-    const icon = document.getElementById("ganttToggleIcon");
-    if (wrapper) wrapper.classList.remove("hidden");
-    if (icon) icon.style.transform = "rotate(90deg)";
-  }
-})();
-
 // ========================================================================
-// 💡 子項目待辦提醒：把所有案件底下「逾期」或「今天到期」的子項目集中列出來
+// 💡 子項目待辦提醒：無到期項目時完全隱藏；有到期項目時預設收合為單行輕量提示
 // ========================================================================
 function toggleDueSubtasksSection() {
   const wrapper = document.getElementById("dueSubtasksCollapseWrapper");
@@ -3650,28 +4031,17 @@ function toggleDueSubtasksSection() {
   if (!wrapper) return;
   const willExpand = wrapper.classList.contains("hidden");
   wrapper.classList.toggle("hidden");
-  if (icon) icon.style.transform = willExpand ? "rotate(90deg)" : "rotate(0deg)";
-  try { localStorage.setItem("dueSubtasksCollapsed", willExpand ? "0" : "1"); } catch (e) {}
+  if (icon) icon.style.transform = willExpand ? "rotate(180deg)" : "rotate(0deg)";
 }
 
-(function initDueSubtasksCollapseState() {
-  // 💡 這個提醒區塊預設是「展開」的(跟甘特圖預設收合不同)，因為到期提醒比較急，希望一打開頁面就看得到
-  let collapsed = "0";
-  try { collapsed = localStorage.getItem("dueSubtasksCollapsed") || "0"; } catch (e) {}
-  if (collapsed === "1") {
-    const wrapper = document.getElementById("dueSubtasksCollapseWrapper");
-    const icon = document.getElementById("dueSubtasksToggleIcon");
-    if (wrapper) wrapper.classList.add("hidden");
-    if (icon) icon.style.transform = "rotate(0deg)";
-  }
-})();
-
 async function loadDueSubtasksWidget() {
+  const sec = document.getElementById('dueSubtasksSection');
   const wrap = document.getElementById('dueSubtasksList');
   if (!wrap) return;
-  if (!accessToken) { wrap.innerHTML = '<div class="text-center text-xs text-slate-400 py-4">請先登入</div>'; return; }
-
-  wrap.innerHTML = '<div class="text-center text-xs text-slate-400 py-4">載入中...</div>';
+  if (!accessToken) {
+    if (sec && !isDemoPreviewMode) sec.classList.add('hidden');
+    return;
+  }
 
   try {
     const res = await fetch(`https://sheets.googleapis.com/v4/spreadsheets/${SPREADSHEET_ID}/values/${encodeURIComponent(SUBTASK_SHEET)}!A2:E`, {
@@ -3687,10 +4057,10 @@ async function loadDueSubtasksWidget() {
       const caseId = row[0], content = row[1], deadline = row[2] || '';
       const done = (row[3] || '').toString().toUpperCase() === 'TRUE';
       if (!caseId || !content || done || !deadline) return;
-      if (deadline > todayStr) return; // 還沒到期，不用提醒
+      if (deadline > todayStr) return;
 
       const task = (allTasksData || []).find(t => t.taskId === caseId);
-      if (task && task.status.includes('結案')) return; // 案件都結案了，子項目就不用再提醒
+      if (task && task.status.includes('結案')) return;
 
       items.push({
         rowIndex: i + 2,
@@ -3706,36 +4076,31 @@ async function loadDueSubtasksWidget() {
     renderDueSubtasksList(items);
   } catch (err) {
     console.error('載入待辦子項目失敗:', err);
-    wrap.innerHTML = '<div class="text-center text-xs text-rose-400 py-4">載入失敗，請稍後再試</div>';
   }
 }
 
 function renderDueSubtasksList(items) {
+  const sec = document.getElementById('dueSubtasksSection');
   const wrap = document.getElementById('dueSubtasksList');
   const countEl = document.getElementById('dueSubtasksCount');
   if (!wrap) return;
 
-  if (countEl) {
-    if (items.length > 0) {
-      countEl.textContent = items.length;
-      countEl.classList.remove('hidden');
-    } else {
-      countEl.classList.add('hidden');
-    }
-  }
-
-  if (items.length === 0) {
-    wrap.innerHTML = '<div class="text-center text-xs text-slate-400 py-4">目前沒有逾期或今天到期的子項目 🎉</div>';
+  if (!items || items.length === 0) {
+    if (sec) sec.classList.add('hidden');
+    wrap.innerHTML = '';
     return;
   }
 
+  if (sec) sec.classList.remove('hidden');
+  if (countEl) countEl.textContent = items.length;
+
   wrap.innerHTML = items.map(item => `
-    <div class="flex items-center gap-2 px-3 py-2 rounded-lg hover:bg-slate-50 transition">
-      <input type="checkbox" onchange="markDueSubtaskDone(${item.rowIndex}, this)" class="w-4 h-4 rounded text-blue-600 shrink-0" title="標記完成">
-      <span class="shrink-0 text-xs font-bold px-2 py-0.5 rounded-full ${item.isOverdue ? 'bg-rose-50 text-rose-600' : 'bg-amber-50 text-amber-600'}">${item.isOverdue ? '逾期' : '今天'}</span>
-      <button type="button" onclick="openTaskDetailByTaskId('${encodeURIComponent(item.caseId)}')" class="shrink-0 text-xs text-slate-400 hover:text-blue-600 underline decoration-dotted max-w-[140px] truncate" title="開啟這個案件">${escapeHtml(item.caseTitle)}</button>
-      <span class="text-sm text-slate-700 flex-1 truncate">${escapeHtml(item.content)}</span>
-      <span class="text-xs text-slate-400 shrink-0">${escapeHtml(item.deadline)}</span>
+    <div class="flex items-center gap-2.5 px-2 py-1.5 rounded hover:bg-slate-50 transition text-xs">
+      <input type="checkbox" onchange="markDueSubtaskDone(${item.rowIndex}, this)" class="w-3.5 h-3.5 rounded shrink-0" title="標記完成">
+      <span class="shrink-0 font-medium px-1.5 py-0.5 rounded ${item.isOverdue ? 'bg-rose-50 text-rose-600' : 'bg-amber-50 text-amber-600'}">${item.isOverdue ? '逾期' : '今日'}</span>
+      <button type="button" onclick="openTaskDetailByTaskId('${encodeURIComponent(item.caseId)}')" class="shrink-0 text-slate-400 hover:text-slate-200 underline decoration-dotted max-w-[160px] truncate" title="開啟所屬案件">${escapeHtml(item.caseTitle)}</button>
+      <span class="text-slate-300 flex-1 truncate">${escapeHtml(item.content)}</span>
+      <span class="font-mono text-slate-500 shrink-0">${escapeHtml(item.deadline)}</span>
     </div>
   `).join('');
 }
@@ -3787,8 +4152,13 @@ function setImportantInTags(str, on) {
 async function toggleImportant(rowIndex) {
   const t = (allTasksData || []).find(x => x.rowIndex === rowIndex);
   if (!t) return;
-  if (!accessToken) { alert('請先登入 Google 帳號'); return; }
   const newTags = setImportantInTags(t.tags, !hasImportantTag(t.tags));
+  if (!accessToken && isDemoPreviewMode) {
+    t.tags = newTags;
+    renderTable();
+    return;
+  }
+  if (!accessToken) { alert('請先登入 Google 帳號'); return; }
   try {
     const res = await fetch(`https://sheets.googleapis.com/v4/spreadsheets/${SPREADSHEET_ID}/values/${encodeURIComponent('案件總表!K' + rowIndex)}?valueInputOption=USER_ENTERED`, {
       method: 'PUT',
@@ -4155,6 +4525,11 @@ function openTaskDetail(rowIndex, status, logEnc, tagsEnc, catEnc, vendorEnc, co
   currentEditingOriginalStatus = status;
   currentEditingTitle = titleEnc ? decodeURIComponent(titleEnc) : "";
   currentEditingTaskId = taskIdEnc ? decodeURIComponent(taskIdEnc) : "";
+
+  const modalTitleEl = document.getElementById("detailModalTitle");
+  if (modalTitleEl) modalTitleEl.textContent = currentEditingTitle || "案件處理與紀錄";
+  const detailTitleInput = document.getElementById("detailTitle");
+  if (detailTitleInput) detailTitleInput.value = currentEditingTitle;
   
   document.getElementById("detailStatus").value = status;
   document.getElementById("detailNote").value = ""; 
@@ -4194,6 +4569,9 @@ function closeTaskDetailModal() {
 
 document.getElementById("saveDetailBtn").addEventListener("click", async () => {
   if (!currentEditingRow) return;
+
+  const newTitle = (document.getElementById("detailTitle")?.value || "").trim();
+  if (!newTitle) { alert("案件標題不能是空的喔！"); return; }
   
   const newStatus = document.getElementById("detailStatus").value;
   const note = document.getElementById("detailNote").value.trim();
@@ -4222,17 +4600,49 @@ document.getElementById("saveDetailBtn").addEventListener("click", async () => {
   btn.textContent = "儲存中...";
   btn.disabled = true;
 
-  await updateTaskDetailAPI(currentEditingRow, newStatus, currentEditingOriginalStatus, note, currentEditingLog, tags, newCat, newVendor, newContact, newSource, newDeadline, newAssignee, currentEditingTitle, currentEditingTaskId, newNoteDeadline, recurFreq);
+  await updateTaskDetailAPI(currentEditingRow, newStatus, currentEditingOriginalStatus, note, currentEditingLog, tags, newCat, newVendor, newContact, newSource, newDeadline, newAssignee, newTitle, currentEditingTaskId, newNoteDeadline, recurFreq, currentEditingTitle);
   
   btn.textContent = "儲存變更";
   btn.disabled = false;
   closeTaskDetailModal();
 });
 
-async function updateTaskDetailAPI(rowIndex, newStatus, oldStatus, note, currentLog, tags, category, vendor, contact, source, deadline, assignee, title, taskId, noteDeadline, recurFreq) {
+async function updateTaskDetailAPI(rowIndex, newStatus, oldStatus, note, currentLog, tags, category, vendor, contact, source, deadline, assignee, title, taskId, noteDeadline, recurFreq, oldTitle = "") {
   try {
     const now = new Date();
     const timeString = `${now.getFullYear()}/${(now.getMonth()+1).toString().padStart(2,'0')}/${now.getDate().toString().padStart(2,'0')} ${now.getHours().toString().padStart(2,'0')}:${now.getMinutes().toString().padStart(2,'0')}`;
+
+    const fromStatus = oldStatus || newStatus;
+    const changeLabel = (fromStatus !== newStatus) ? "狀態變更" : "狀態確認";
+    let newLogEntry = `[${timeString}] ${changeLabel}：${fromStatus} → ${newStatus}`;
+    if (oldTitle && oldTitle !== title) newLogEntry += `。標題修改：「${oldTitle}」→「${title}」`;
+    if (note) newLogEntry += `。備註：${note}`;
+    const updatedLog = currentLog ? `${currentLog}\n\n${newLogEntry}` : newLogEntry;
+
+    // 範例預覽模式：直接更新記憶體中的模擬案件並重繪表格，不呼叫雲端 API
+    if (!accessToken && isDemoPreviewMode) {
+      const target = (allTasksData || []).find(t => t.rowIndex === rowIndex);
+      if (target) {
+        const today = new Date();
+        today.setHours(0, 0, 0, 0);
+        const todayStr = `${today.getFullYear()}/${String(today.getMonth() + 1).padStart(2, '0')}/${String(today.getDate()).padStart(2, '0')}`;
+        target.title = title;
+        target.status = newStatus;
+        target.category = category;
+        target.vendor = vendor || '無';
+        target.contact = contact;
+        target.source = source;
+        target.deadline = deadline;
+        target.assignee = assignee;
+        target.tags = tags;
+        target.recurFreq = recurFreq || "";
+        target.lastUpdate = timeString;
+        target.historyLog = updatedLog;
+        target.isUrgent = (deadline !== "" && deadline <= todayStr && !newStatus.includes("結案"));
+        renderTable();
+      }
+      return;
+    }
     
     // 💡 同步更新主任務到 Google Tasks
     const displayTitle = category ? `[${category}] ${title}` : title;
@@ -4243,17 +4653,11 @@ async function updateTaskDetailAPI(rowIndex, newStatus, oldStatus, note, current
       await createGoogleSubtask(newTaskId, note, noteDeadline, displayTitle);
     }
 
-    const fromStatus = oldStatus || newStatus;
-    const changeLabel = (fromStatus !== newStatus) ? "狀態變更" : "狀態確認";
-    let newLogEntry = `[${timeString}] ${changeLabel}：${fromStatus} → ${newStatus}`;
-    if (note) newLogEntry += `。備註：${note}`;
-    const updatedLog = currentLog ? `${currentLog}\n\n${newLogEntry}` : newLogEntry;
-
     const body = {
       valueInputOption: "USER_ENTERED",
       data: [
         { range: `案件總表!A${rowIndex}`, values: [[newStatus]] },
-        { range: `案件總表!B${rowIndex}:D${rowIndex}`, values: [[category, contact, source]] }, 
+        { range: `案件總表!B${rowIndex}:E${rowIndex}`, values: [[category, contact, source, title]] }, 
         { range: `案件總表!G${rowIndex}`, values: [[deadline]] }, 
         { range: `案件總表!I${rowIndex}:L${rowIndex}`, values: [[timeString, updatedLog, tags, vendor]] }, 
         { range: `案件總表!M${rowIndex}`, values: [[assignee]] },
@@ -4289,11 +4693,27 @@ async function updateTaskDetailAPI(rowIndex, newStatus, oldStatus, note, current
 }
   
 async function deleteTask(rowIndex, logEncoded, taskIdEnc) {
-  const confirmDelete = confirm("⚠️ 確定要刪除這筆案件嗎？\n(案件將會被標記為「已作廢」並從列表中隱藏)");
-  if (!confirmDelete) return;
+  const confirmDelete = confirm("確定要刪除這筆案件嗎？\n(案件將會被標記為「已作廢」並從列表中隱藏)");
+  if (!confirmDelete) return false;
+
+  if (!accessToken && isDemoPreviewMode) {
+    allTasksData = (allTasksData || []).filter(t => t.rowIndex !== rowIndex);
+    renderTable();
+    return true;
+  }
   
   const taskId = decodeURIComponent(taskIdEnc);
   await updateSheetData(rowIndex, "已作廢", decodeURIComponent(logEncoded), taskId);
+  return true;
+}
+
+async function deleteCurrentEditingTask() {
+  if (!currentEditingRow) return;
+  const rowIdx = currentEditingRow;
+  const logEnc = encodeURIComponent(currentEditingLog || "");
+  const taskIdEnc = encodeURIComponent(currentEditingTaskId || "");
+  const deleted = await deleteTask(rowIdx, logEnc, taskIdEnc);
+  if (deleted) closeTaskDetailModal();
 }
 
 async function updateSheetData(rowIndex, newStatus, currentLog, taskId) {
@@ -4339,11 +4759,500 @@ async function updateSheetData(rowIndex, newStatus, currentLog, taskId) {
 let dashboardFilter = null;
 let activeTagFilter = null;
 
+// 💡 分組檢視狀態：'none' (全部) | 'date' (日期) | 'category' (種類) | 'vendor' (廠商)
+let groupByMode = 'none';
+let currentRenderedGroupKeys = [];
+let isDemoPreviewMode = false;
+
+const collapsedGroupsStore = {
+  date: new Set(),
+  category: new Set(),
+  vendor: new Set()
+};
+
+(function loadGroupingStateFromStorage() {
+  try {
+    const savedMode = localStorage.getItem('taskGroupByMode');
+    if (['none', 'date', 'category', 'vendor'].includes(savedMode)) {
+      groupByMode = savedMode;
+    }
+    const savedCollapsed = JSON.parse(localStorage.getItem('taskCollapsedGroups_v1') || '{}');
+    ['date', 'category', 'vendor'].forEach(mode => {
+      if (Array.isArray(savedCollapsed[mode])) {
+        collapsedGroupsStore[mode] = new Set(savedCollapsed[mode]);
+      }
+    });
+  } catch (e) {}
+})();
+
+function persistCollapsedGroups() {
+  try {
+    const payload = {
+      date: Array.from(collapsedGroupsStore.date),
+      category: Array.from(collapsedGroupsStore.category),
+      vendor: Array.from(collapsedGroupsStore.vendor)
+    };
+    localStorage.setItem('taskCollapsedGroups_v1', JSON.stringify(payload));
+  } catch (e) {}
+}
+
+function initGroupByModeUI() {
+  document.querySelectorAll('[data-group-mode]').forEach(btn => {
+    btn.classList.toggle('is-active', btn.dataset.groupMode === groupByMode);
+  });
+  const controls = document.getElementById('groupCollapseControls');
+  if (controls) {
+    controls.classList.toggle('hidden', groupByMode === 'none');
+    controls.classList.toggle('flex', groupByMode !== 'none');
+  }
+}
+
+function setGroupByMode(mode) {
+  if (!['none', 'date', 'category', 'vendor'].includes(mode)) return;
+  groupByMode = mode;
+  try { localStorage.setItem('taskGroupByMode', mode); } catch (e) {}
+  initGroupByModeUI();
+  renderViewLayout();
+}
+
+function isGroupCollapsed(mode, key) {
+  const set = collapsedGroupsStore[mode];
+  return set ? set.has(key) : false;
+}
+
+function toggleGroupCollapse(encKey) {
+  const key = decodeURIComponent(encKey);
+  const set = collapsedGroupsStore[groupByMode];
+  if (!set) return;
+  if (set.has(key)) set.delete(key);
+  else set.add(key);
+  persistCollapsedGroups();
+  renderViewLayout();
+}
+
+function setAllGroupsCollapsed(collapse) {
+  const set = collapsedGroupsStore[groupByMode];
+  if (!set) return;
+  if (collapse) {
+    currentRenderedGroupKeys.forEach(k => set.add(k));
+  } else {
+    set.clear();
+  }
+  persistCollapsedGroups();
+  renderViewLayout();
+}
+
+function toggleAllGroupsCollapsed() {
+  const set = collapsedGroupsStore[groupByMode];
+  if (!set || currentRenderedGroupKeys.length === 0) return;
+  const allCollapsed = currentRenderedGroupKeys.every(k => set.has(k));
+  setAllGroupsCollapsed(!allCollapsed);
+}
+
+function syncRedundantColumnsByGroupMode() {
+  document.querySelectorAll('[data-col="vendor"]').forEach(el => {
+    el.classList.toggle('group-col-hidden', groupByMode === 'vendor');
+  });
+  document.querySelectorAll('[data-col="category"]').forEach(el => {
+    el.classList.toggle('group-col-hidden', groupByMode === 'category');
+  });
+}
+
+function buildTaskGroups(matchingRows, mode) {
+  if (mode === 'date') {
+    const bucketDefs = [
+      { key: 'overdue', label: '已逾期', tone: 'red' },
+      { key: 'today', label: '今日到期', tone: 'gold' },
+      { key: 'this_week', label: '本週到期', tone: 'cyan' },
+      { key: 'upcoming', label: '下週及未來', tone: 'blue' },
+      { key: 'no_deadline', label: '未設期限', tone: 'muted' },
+      { key: 'closed', label: '已結案', tone: 'green' }
+    ];
+    const map = new Map(bucketDefs.map(b => [b.key, []]));
+    matchingRows.forEach(row => {
+      const bKey = row.dataset.dateBucket || computeDateBucket(row.dataset.sortDeadline || '', row.dataset.status || '');
+      if (!map.has(bKey)) map.set(bKey, []);
+      map.get(bKey).push(row);
+    });
+    return bucketDefs
+      .map(def => ({ ...def, rows: map.get(def.key) || [] }))
+      .filter(g => g.rows.length > 0);
+  }
+
+  if (mode === 'vendor') {
+    const preferredOrder = ['DMS', '三商', '迪堡多富', '國眾'];
+    const map = new Map();
+    matchingRows.forEach(row => {
+      const v = (row.dataset.vendor || '無').trim() || '無';
+      if (!map.has(v)) map.set(v, []);
+      map.get(v).push(row);
+    });
+
+    const allKeys = Array.from(map.keys());
+    const orderedKeys = [
+      ...preferredOrder.filter(k => map.has(k)),
+      ...allKeys.filter(k => !preferredOrder.includes(k) && k !== '無').sort((a, b) => a.localeCompare(b, 'zh-Hant')),
+      ...(map.has('無') ? ['無'] : [])
+    ];
+
+    return orderedKeys.map(k => {
+      const rows = map.get(k) || [];
+      const hasOverdue = rows.some(r => r.dataset.dateBucket === 'overdue');
+      const hasToday = rows.some(r => r.dataset.dateBucket === 'today');
+      const tone = hasOverdue ? 'red' : (hasToday ? 'gold' : (k === '無' ? 'muted' : 'blue'));
+      return {
+        key: k,
+        label: k === '無' ? '內部處理' : k,
+        tone,
+        rows
+      };
+    });
+  }
+
+  if (mode === 'category') {
+    const settingCats = Array.from(document.querySelectorAll('#categorySelect option'))
+      .map(o => o.value.trim())
+      .filter(v => v && v !== '載入中...');
+    const UNCAT = '未分類';
+    const map = new Map();
+    matchingRows.forEach(row => {
+      const c = (row.dataset.category || '').trim() || UNCAT;
+      if (!map.has(c)) map.set(c, []);
+      map.get(c).push(row);
+    });
+
+    const allKeys = Array.from(map.keys());
+    const orderedKeys = [
+      ...settingCats.filter(k => map.has(k)),
+      ...allKeys.filter(k => !settingCats.includes(k) && k !== UNCAT).sort((a, b) => a.localeCompare(b, 'zh-Hant')),
+      ...(map.has(UNCAT) ? [UNCAT] : [])
+    ];
+
+    return orderedKeys.map(k => {
+      const rows = map.get(k) || [];
+      const hasOverdue = rows.some(r => r.dataset.dateBucket === 'overdue');
+      const hasToday = rows.some(r => r.dataset.dateBucket === 'today');
+      const tone = hasOverdue ? 'red' : (hasToday ? 'gold' : (k === UNCAT ? 'muted' : 'cyan'));
+      return {
+        key: k,
+        label: k,
+        tone,
+        rows
+      };
+    });
+  }
+
+  return [];
+}
+
+function renderViewLayout() {
+  const tbody = document.getElementById('taskTableBody');
+  if (!tbody) return;
+
+  syncRedundantColumnsByGroupMode();
+  tbody.querySelectorAll('tr.group-header-row, tr.group-empty-row').forEach(el => el.remove());
+
+  const allRows = Array.from(tbody.querySelectorAll('tr.table-row-item'));
+  const controls = document.getElementById('groupCollapseControls');
+  const toggleBtn = document.getElementById('toggleAllGroupsBtn');
+  const bar = document.getElementById('paginationBar');
+
+  if (allRows.length === 0) {
+    currentRenderedGroupKeys = [];
+    if (controls) { controls.classList.add('hidden'); controls.classList.remove('flex'); }
+    if (bar) bar.innerHTML = '';
+    return;
+  }
+
+  const matching = allRows.filter(r => !r.classList.contains('filter-hidden'));
+  const hidden = allRows.filter(r => r.classList.contains('filter-hidden'));
+
+  if (groupByMode === 'none') {
+    currentRenderedGroupKeys = [];
+    if (controls) { controls.classList.add('hidden'); controls.classList.remove('flex'); }
+    allRows.forEach(r => tbody.appendChild(r));
+
+    if (matching.length === 0) {
+      allRows.forEach(r => { r.style.display = 'none'; });
+      const emptyTr = document.createElement('tr');
+      emptyTr.className = 'group-empty-row';
+      emptyTr.innerHTML = '<td colspan="11" class="px-6 py-12 text-center text-slate-400">目前篩選條件下沒有符合的案件</td>';
+      tbody.appendChild(emptyTr);
+      if (bar) bar.innerHTML = '';
+      return;
+    }
+
+    renderPagination();
+    return;
+  }
+
+  // 分組摺疊模式（日期 / 種類 / 廠商）
+  if (controls) { controls.classList.remove('hidden'); controls.classList.add('flex'); }
+  hidden.forEach(r => { r.style.display = 'none'; });
+
+  if (matching.length === 0) {
+    currentRenderedGroupKeys = [];
+    hidden.forEach(r => tbody.appendChild(r));
+    const emptyTr = document.createElement('tr');
+    emptyTr.className = 'group-empty-row';
+    emptyTr.innerHTML = '<td colspan="11" class="px-6 py-12 text-center text-slate-400">目前篩選條件下沒有符合的案件</td>';
+    tbody.appendChild(emptyTr);
+    if (bar) bar.innerHTML = '';
+    return;
+  }
+
+  const groups = buildTaskGroups(matching, groupByMode);
+  currentRenderedGroupKeys = groups.map(g => g.key);
+  let collapsedCount = 0;
+
+  groups.forEach(group => {
+    const collapsed = isGroupCollapsed(groupByMode, group.key);
+    if (collapsed) collapsedCount++;
+    const encKey = encodeURIComponent(group.key);
+
+    const headerTr = document.createElement('tr');
+    headerTr.className = 'group-header-row';
+    headerTr.dataset.groupKey = group.key;
+    headerTr.onclick = () => toggleGroupCollapse(encKey);
+    headerTr.innerHTML = `
+      <td colspan="11">
+        <div class="flex items-center gap-2.5">
+          <span class="group-chevron ${collapsed ? 'is-collapsed' : ''}">▾</span>
+          <span class="group-dot tone-${group.tone}"></span>
+          <span class="group-title-text">${escapeHtml(group.label)}</span>
+          <span class="group-count-text">${group.rows.length}</span>
+        </div>
+      </td>
+    `;
+    tbody.appendChild(headerTr);
+
+    group.rows.forEach(row => {
+      row.style.display = collapsed ? 'none' : '';
+      tbody.appendChild(row);
+    });
+  });
+
+  hidden.forEach(r => tbody.appendChild(r));
+
+  if (toggleBtn) {
+    const allCollapsed = groups.length > 0 && collapsedCount === groups.length;
+    toggleBtn.textContent = allCollapsed ? '展開全部' : '收合全部';
+  }
+  if (bar) {
+    bar.innerHTML = `<span class="text-xs text-slate-500">共 ${groups.length} 組 · ${matching.length} 筆案件</span>`;
+  }
+}
+
+// 📥 匯出目前篩選與排列檢視下的案件至 Excel
+function exportFilteredTasksToExcel() {
+  if (!allTasksData || allTasksData.length === 0) {
+    alert('目前沒有可匯出的案件資料喔！');
+    return;
+  }
+  if (typeof XLSX === 'undefined') {
+    alert('Excel 匯出元件載入失敗，請確認網路連線後重新整理頁面。');
+    return;
+  }
+
+  const tbody = document.getElementById('taskTableBody');
+  const matchingRows = tbody
+    ? Array.from(tbody.querySelectorAll('tr.table-row-item')).filter(r => !r.classList.contains('filter-hidden'))
+    : [];
+
+  if (matchingRows.length === 0) {
+    alert('目前篩選條件下沒有符合的案件可匯出。');
+    return;
+  }
+
+  const taskByRowIndex = new Map(allTasksData.map(t => [String(t.rowIndex), t]));
+  const dateBucketLabels = {
+    overdue: '已逾期', today: '今日到期', this_week: '本週到期',
+    upcoming: '下週及未來', no_deadline: '未設期限', closed: '已結案'
+  };
+
+  const getGroupLabelForTask = (task, tr) => {
+    if (groupByMode === 'date') return dateBucketLabels[tr.dataset.dateBucket] || '';
+    if (groupByMode === 'vendor') return (task.vendor && task.vendor !== '無') ? task.vendor : '無 / 內部處理';
+    if (groupByMode === 'category') return task.category || '(未分類)';
+    return '';
+  };
+
+  const includeGroupCol = groupByMode !== 'none';
+  const headers = includeGroupCol
+    ? ['分組', '狀態', '專案類別', '負責廠商', '任務摘要', '處理人', '標籤', '最後期限', '最後更新', '聯絡人', '任務來源']
+    : ['狀態', '專案類別', '負責廠商', '任務摘要', '處理人', '標籤', '最後期限', '最後更新', '聯絡人', '任務來源'];
+
+  const aoa = [headers];
+  matchingRows.forEach(tr => {
+    const t = taskByRowIndex.get(String(tr.dataset.rowIndex));
+    if (!t) return;
+    const baseCols = [
+      t.status, t.category, t.vendor, t.title, t.assignee,
+      t.tags, t.deadline || '', t.lastUpdate || '', t.contact || '', t.source || ''
+    ];
+    aoa.push(includeGroupCol ? [getGroupLabelForTask(t, tr), ...baseCols] : baseCols);
+  });
+
+  const ws = XLSX.utils.aoa_to_sheet(aoa);
+  const wb = XLSX.utils.book_new();
+  const modeSuffixMap = { none: '全部列表', date: '依日期分組', category: '依種類分組', vendor: '依廠商分組' };
+  const sheetName = modeSuffixMap[groupByMode] || '案件清單';
+  XLSX.utils.book_append_sheet(wb, ws, sheetName);
+
+  const todayIso = new Date().toISOString().slice(0, 10);
+  XLSX.writeFile(wb, `ATM雜事追蹤_${sheetName}_${todayIso}.xlsx`);
+}
+
+// 🧪 未登入時的範例預覽模式（供預覽體驗日期／種類／廠商分組，不影響雲端正式資料）
+function enterDemoPreviewMode() {
+  if (accessToken) return;
+  isDemoPreviewMode = true;
+  const banner = document.getElementById('demoPreviewBanner');
+  if (banner) banner.classList.remove('hidden');
+
+  const demoCategories = ['硬體設備維護', '軟體與版更', '合約與法遵用印', '金庫與保全協調', '跨分行異常排除'];
+  const demoAssignees = ['ATM負責人', '資訊部協辦', '作業部窗口'];
+
+  const catSelect = document.getElementById('categorySelect');
+  const detailCat = document.getElementById('detailCategory');
+  const catOpts = '<option value="">請選擇...</option>' + demoCategories.map(c => `<option value="${c}">${c}</option>`).join('');
+  if (catSelect) catSelect.innerHTML = catOpts;
+  if (detailCat) detailCat.innerHTML = catOpts;
+  const catFilterList = document.getElementById('categoryFilterList');
+  if (catFilterList) {
+    catFilterList.innerHTML = demoCategories.map(c => `
+      <label class="flex items-center gap-2 px-2 py-2 hover:bg-slate-50 rounded cursor-pointer">
+        <input type="checkbox" value="${c}" class="filter-category-cb w-4 h-4 rounded text-blue-600" checked onchange="updateDropdownBtn('category', '類別'); applyFilter()">
+        <span class="text-sm font-medium text-slate-700">${c}</span>
+      </label>`).join('');
+    updateDropdownBtn('category', '類別');
+  }
+
+  const assSelect = document.getElementById('newTaskAssignee');
+  const detailAss = document.getElementById('detailAssignee');
+  const assOpts = '<option value="">請選擇...</option>' + demoAssignees.map(a => `<option value="${a}">${a}</option>`).join('');
+  if (assSelect) assSelect.innerHTML = assOpts;
+  if (detailAss) detailAss.innerHTML = assOpts;
+  const assFilterList = document.getElementById('assigneeFilterList');
+  if (assFilterList) {
+    assFilterList.innerHTML = demoAssignees.map(a => `
+      <label class="flex items-center gap-2 px-2 py-2 hover:bg-slate-50 rounded cursor-pointer">
+        <input type="checkbox" value="${a}" class="filter-assignee-cb w-4 h-4 rounded text-blue-600" checked onchange="updateDropdownBtn('assignee', '處理人'); applyFilter()">
+        <span class="text-sm font-medium text-slate-700">${a}</span>
+      </label>`).join('');
+    updateDropdownBtn('assignee', '處理人');
+  }
+
+  const base = new Date();
+  base.setHours(0, 0, 0, 0);
+  const fmtDate = (offsetDays) => {
+    const d = new Date(base);
+    d.setDate(d.getDate() + offsetDays);
+    return `${d.getFullYear()}/${String(d.getMonth() + 1).padStart(2, '0')}/${String(d.getDate()).padStart(2, '0')}`;
+  };
+  const todayStr = fmtDate(0);
+
+  const currentDay = base.getDay();
+  const distanceToMonday = currentDay === 0 ? 6 : currentDay - 1;
+  const startOfWeek = new Date(base);
+  startOfWeek.setDate(base.getDate() - distanceToMonday);
+  const endOfWeek = new Date(startOfWeek);
+  endOfWeek.setDate(startOfWeek.getDate() + 6);
+  endOfWeek.setHours(23, 59, 59, 999);
+
+  // 確保即使在週六或週日打開，也會有落在當週或近期的合理日期
+  const daysLeftInWeek = Math.max(1, Math.floor((endOfWeek - base) / 86400000));
+  const thisWeekOffset1 = Math.min(1, daysLeftInWeek);
+  const thisWeekOffset2 = Math.min(3, daysLeftInWeek);
+
+  const rawSamples = [
+    { rowIndex: 2, status: '卡關', category: '硬體設備維護', vendor: '三商', title: '營業部 ATM #03 讀卡機偶發吞卡模組更換與測試', assignee: 'ATM負責人', tags: '⭐重要, 急件, 分行通報', deadline: fmtDate(-2), lastUpdate: `${fmtDate(-1)} 16:40`, contact: '陳經理', source: 'Muse每日紀錄', recurFreq: '', log: `[${fmtDate(-1)} 16:40] 狀態變更：進行中 → 卡關。備註：待三商確認備品料號與夜間進場時段` },
+    { rowIndex: 3, status: '等回覆', category: '軟體與版更', vendor: '迪堡多富', title: 'ATM 端程式 v5.02 安全修補包 UAT 驗收結果確認', assignee: '資訊部協辦', tags: '⭐重要, 版更', deadline: fmtDate(-1), lastUpdate: `${fmtDate(-2)} 11:15`, contact: '林工程師', source: 'Email', recurFreq: '', log: `[${fmtDate(-2)} 11:15] 狀態確認：等回覆 → 等回覆。備註：已寄出測試報告，等待迪堡多富回覆正式上線排程` },
+    { rowIndex: 4, status: '進行中', category: '跨分行異常排除', vendor: 'DMS', title: '監控平台離線告警規則調整（排除凌晨例行重啟誤報）', assignee: 'ATM負責人', tags: '⭐重要, 監控優化', deadline: todayStr, lastUpdate: `${todayStr} 09:20`, contact: '王專員', source: 'Muse每日紀錄', recurFreq: '', log: `[${todayStr} 09:20] 狀態變更：待處理 → 進行中。備註：今日中午前與 DMS 核對白名單時段` },
+    { rowIndex: 5, status: '待處理', category: '金庫與保全協調', vendor: '無', title: '連假前全台重點分行 ATM 補鈔上限與警戒水位盤點', assignee: '作業部窗口', tags: '例行盤點', deadline: todayStr, lastUpdate: `${fmtDate(-1)} 17:05`, contact: '作業部周姐', source: 'Muse每日紀錄', recurFreq: '每月', log: `[${fmtDate(-1)} 17:05] 案件建立（狀態：待處理）` },
+    { rowIndex: 6, status: '進行中', category: '硬體設備維護', vendor: '國眾', title: '板橋分行穿牆式 ATM 螢幕觸控偏移校正與面板檢修', assignee: 'ATM負責人', tags: '分行報修', deadline: fmtDate(thisWeekOffset1), lastUpdate: `${todayStr} 10:00`, contact: '張襄理', source: '電話通報', recurFreq: '', log: `[${todayStr} 10:00] 狀態變更：待處理 → 進行中。備註：國眾已排定工程師前往現場` },
+    { rowIndex: 7, status: '等回覆', category: '合約與法遵用印', vendor: '三商', title: '年度 ATM 硬體維護續約合約法務審查意見回覆與用印', assignee: 'ATM負責人', tags: '⭐重要, 合約用印', deadline: fmtDate(thisWeekOffset2), lastUpdate: `${fmtDate(-1)} 14:30`, contact: '法務室李小姐', source: '公文簽核', recurFreq: '每年', log: `[${fmtDate(-1)} 14:30] 狀態變更：進行中 → 等回覆。備註：條款第 7 條罰則修訂待法務室複核` },
+    { rowIndex: 8, status: '待處理', category: '軟體與版更', vendor: 'DMS', title: '新版電子日誌（EJ）自動回收批次排程壓力測試', assignee: '資訊部協辦', tags: '版更, EJ日誌', deadline: fmtDate(8), lastUpdate: `${fmtDate(-1)} 15:10`, contact: '王專員', source: '專案會議', recurFreq: '', log: `[${fmtDate(-1)} 15:10] 案件建立（狀態：待處理）` },
+    { rowIndex: 9, status: '進行中', category: '硬體設備維護', vendor: '迪堡多富', title: '第一季老舊吐鈔模組預防性保養時程表核定', assignee: 'ATM負責人', tags: '例行保養', deadline: fmtDate(12), lastUpdate: `${fmtDate(-2)} 10:50`, contact: '林工程師', source: 'Email', recurFreq: '每季', log: `[${fmtDate(-2)} 10:50] 狀態確認：進行中。備註：彙整北區 14 家分行可配合時段中` },
+    { rowIndex: 10, status: '待處理', category: '合約與法遵用印', vendor: '國眾', title: '外部廠商駐點人員資安保密切結書年度換簽收齊', assignee: '作業部窗口', tags: '法遵稽核', deadline: fmtDate(19), lastUpdate: `${fmtDate(-3)} 09:40`, contact: '張襄理', source: '稽核要求', recurFreq: '每年', log: `[${fmtDate(-3)} 09:40] 案件建立（狀態：待處理）` },
+    { rowIndex: 11, status: '等回覆', category: '跨分行異常排除', vendor: '無', title: '整理常見跨行提款錯誤碼對照表供客服與分行速查', assignee: 'ATM負責人', tags: '知識庫', deadline: '', lastUpdate: `${fmtDate(-4)} 18:00`, contact: '客服中心', source: 'Muse每日紀錄', recurFreq: '', log: `[${fmtDate(-4)} 18:00] 狀態確認：等回覆。備註：等待財金規格書附錄確認` },
+    { rowIndex: 12, status: '待處理', category: '金庫與保全協調', vendor: '迪堡多富', title: '新設院區外點 ATM 裝機弱電線路與保全迴路會勘', assignee: 'ATM負責人', tags: '新裝機', deadline: '', lastUpdate: `${fmtDate(-1)} 13:25`, contact: '林工程師', source: '專案會議', recurFreq: '', log: `[${fmtDate(-1)} 13:25] 案件建立（狀態：待處理）` },
+    { rowIndex: 13, status: '結案', category: '硬體設備維護', vendor: '三商', title: '內湖分行 ATM 憑條印表機裁刀卡紙更換完成', assignee: 'ATM負責人', tags: '分行報修', deadline: fmtDate(-3), lastUpdate: `${fmtDate(-3)} 15:20`, contact: '陳經理', source: '電話通報', recurFreq: '', log: `[${fmtDate(-3)} 15:20] 狀態變更：進行中 → 結案` }
+  ];
+
+  allTasksData = rawSamples.map(s => {
+    let isThisWeek = false;
+    if (s.deadline && !s.status.includes('結案')) {
+      const [y, m, d] = s.deadline.split('/').map(Number);
+      const dlDate = new Date(y, m - 1, d);
+      if (dlDate >= startOfWeek && dlDate <= endOfWeek) isThisWeek = true;
+    }
+    return {
+      rowIndex: s.rowIndex,
+      status: s.status,
+      category: s.category,
+      contact: s.contact,
+      source: s.source,
+      title: s.title,
+      deadline: s.deadline,
+      lastUpdate: s.lastUpdate,
+      historyLog: s.log,
+      tags: s.tags,
+      vendor: s.vendor,
+      assignee: s.assignee,
+      taskId: 'DEMO-' + s.rowIndex,
+      recurFreq: s.recurFreq,
+      isUrgent: (s.deadline !== '' && s.deadline <= todayStr && !s.status.includes('結案')),
+      isVoid: false,
+      isThisWeek
+    };
+  });
+
+  let urgentCount = 0, todoCount = 0, doingCount = 0, waitingCount = 0;
+  const ganttItems = [];
+  allTasksData.forEach(t => {
+    if (t.status.includes('待處理')) todoCount++;
+    if (t.status.includes('進行中')) doingCount++;
+    if (t.status.includes('卡關') || t.status.includes('等回覆')) waitingCount++;
+    if (t.isUrgent) urgentCount++;
+    if (t.deadline !== '') ganttItems.push({ title: t.title, deadline: t.deadline, status: t.status });
+  });
+
+  if (document.getElementById('countUrgent')) document.getElementById('countUrgent').textContent = urgentCount;
+  if (document.getElementById('countTodo')) document.getElementById('countTodo').textContent = todoCount;
+  if (document.getElementById('countDoing')) document.getElementById('countDoing').textContent = doingCount;
+  if (document.getElementById('countWaiting')) document.getElementById('countWaiting').textContent = waitingCount;
+
+  renderGanttChart(ganttItems);
+  renderTable();
+  renderDueSubtasksList([
+    { rowIndex: 1, caseId: 'DEMO-3', content: '催促迪堡多富提供 v5.02 回退方案說明書', deadline: fmtDate(-1), isOverdue: true, caseTitle: 'ATM 端程式 v5.02 安全修補包 UAT 驗收結果確認' },
+    { rowIndex: 2, caseId: 'DEMO-4', content: '匯出本週凌晨 02:00-04:00 誤報紀錄清單給 DMS', deadline: todayStr, isOverdue: false, caseTitle: '監控平台離線告警規則調整（排除凌晨例行重啟誤報）' }
+  ]);
+}
+
+function exitDemoPreviewMode() {
+  isDemoPreviewMode = false;
+  allTasksData = [];
+  const banner = document.getElementById('demoPreviewBanner');
+  if (banner) banner.classList.add('hidden');
+  ['countUrgent', 'countTodo', 'countDoing', 'countWaiting'].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) el.textContent = '0';
+  });
+  renderGanttChart([]);
+  renderDueSubtasksList([]);
+  const tbody = document.getElementById('taskTableBody');
+  if (tbody) {
+    tbody.innerHTML = `<tr><td colspan="11" class="px-6 py-12 text-center text-slate-400"><span>請先登入以載入資料</span><button type="button" onclick="enterDemoPreviewMode()" class="ml-3 minimal-btn">預覽範例介面</button></td></tr>`;
+  }
+  renderViewLayout();
+}
+
 // 💡 分頁狀態
 let currentPage = 1;
-let pageSize = 20; // 可選 10/20/50/100，或 Infinity 代表「全部顯示」
+let pageSize = 20;
 
-// 依照目前的篩選結果(filter-hidden class)和分頁設定，決定每一列要不要顯示
 function renderPagination() {
   const tbody = document.getElementById('taskTableBody');
   if (!tbody) return;
@@ -4393,10 +5302,9 @@ function updatePaginationBar(total, totalPages, start, end) {
   }
 
   const rangeText = pageSize === Infinity
-    ? `顯示全部 ${total} 筆`
-    : `顯示第 ${start + 1}–${end} 筆，共 ${total} 筆`;
+    ? `共 ${total} 筆`
+    : `第 ${start + 1}–${end} 筆 / 共 ${total} 筆`;
 
-  // 頁碼按鈕：只顯示目前頁附近的幾頁，避免頁數太多時版面爆掉
   let pageBtns = '';
   if (totalPages > 1) {
     const maxBtns = 7;
@@ -4404,28 +5312,110 @@ function updatePaginationBar(total, totalPages, start, end) {
     let pEnd = Math.min(totalPages, pStart + maxBtns - 1);
     pStart = Math.max(1, pEnd - maxBtns + 1);
     for (let p = pStart; p <= pEnd; p++) {
-      pageBtns += `<button onclick="goToPage(${p})" class="w-8 h-8 rounded-lg text-sm font-bold transition ${p === currentPage ? 'bg-blue-600 text-white' : 'text-slate-500 hover:bg-slate-100'}">${p}</button>`;
+      pageBtns += `<button onclick="goToPage(${p})" class="w-7 h-7 rounded text-xs font-semibold transition ${p === currentPage ? 'bg-blue-600 text-white' : 'text-slate-500 hover:bg-slate-100'}">${p}</button>`;
     }
   }
 
   bar.innerHTML = `
-    <span class="text-xs text-slate-400">${rangeText}</span>
+    <span class="text-xs text-slate-500">${rangeText}</span>
     <div class="flex items-center gap-3 flex-wrap">
-      <select onchange="changePageSize(this.value)" class="text-xs border border-slate-200 rounded-md px-2 py-1.5 outline-none focus:ring-1 focus:ring-blue-500">
-        <option value="10" ${pageSize === 10 ? 'selected' : ''}>每頁 10 筆</option>
-        <option value="20" ${pageSize === 20 ? 'selected' : ''}>每頁 20 筆</option>
-        <option value="50" ${pageSize === 50 ? 'selected' : ''}>每頁 50 筆</option>
-        <option value="100" ${pageSize === 100 ? 'selected' : ''}>每頁 100 筆</option>
+      <select onchange="changePageSize(this.value)" class="text-xs border border-slate-200 rounded px-2 py-1 outline-none">
+        <option value="10" ${pageSize === 10 ? 'selected' : ''}>10 筆 / 頁</option>
+        <option value="20" ${pageSize === 20 ? 'selected' : ''}>20 筆 / 頁</option>
+        <option value="50" ${pageSize === 50 ? 'selected' : ''}>50 筆 / 頁</option>
+        <option value="100" ${pageSize === 100 ? 'selected' : ''}>100 筆 / 頁</option>
         <option value="all" ${pageSize === Infinity ? 'selected' : ''}>全部顯示</option>
       </select>
       ${totalPages > 1 ? `
       <div class="flex items-center gap-1">
-        <button onclick="goToPage(${currentPage - 1})" ${currentPage <= 1 ? 'disabled' : ''} class="w-8 h-8 rounded-lg text-sm text-slate-400 hover:bg-slate-100 disabled:opacity-30 disabled:cursor-not-allowed transition">‹</button>
+        <button onclick="goToPage(${currentPage - 1})" ${currentPage <= 1 ? 'disabled' : ''} class="w-7 h-7 rounded text-xs text-slate-400 hover:bg-slate-100 disabled:opacity-30 transition">‹</button>
         ${pageBtns}
-        <button onclick="goToPage(${currentPage + 1})" ${currentPage >= totalPages ? 'disabled' : ''} class="w-8 h-8 rounded-lg text-sm text-slate-400 hover:bg-slate-100 disabled:opacity-30 disabled:cursor-not-allowed transition">›</button>
+        <button onclick="goToPage(${currentPage + 1})" ${currentPage >= totalPages ? 'disabled' : ''} class="w-7 h-7 rounded text-xs text-slate-400 hover:bg-slate-100 disabled:opacity-30 transition">›</button>
       </div>` : ''}
     </div>
   `;
+}
+
+function updateActiveFilterBadge() {
+  const badge = document.getElementById('activeFilterBadge');
+  if (!badge) return;
+
+  let count = 0;
+  if (dashboardFilter) count++;
+  if (activeTagFilter) count++;
+
+  const statusCbs = Array.from(document.querySelectorAll('.filter-status-cb'));
+  const isDefaultStatus = statusCbs.every(cb => cb.value === '結案' ? !cb.checked : cb.checked);
+  if (!isDefaultStatus) count++;
+
+  ['category', 'vendor', 'assignee'].forEach(type => {
+    const all = document.querySelectorAll(`.filter-${type}-cb`).length;
+    const checked = document.querySelectorAll(`.filter-${type}-cb:checked`).length;
+    if (all > 0 && checked < all) count++;
+  });
+
+  if (count > 0) {
+    badge.textContent = count;
+    badge.classList.remove('hidden');
+  } else {
+    badge.classList.add('hidden');
+  }
+}
+
+function resetAllFilters() {
+  dashboardFilter = null;
+  activeTagFilter = null;
+  updateDashboardCardActiveState();
+  updateTagFilterBanner();
+
+  const searchEl = document.getElementById('titleSearchInput');
+  if (searchEl) searchEl.value = '';
+
+  document.querySelectorAll('.filter-status-cb').forEach(cb => {
+    cb.checked = (cb.value !== '結案');
+  });
+  updateDropdownBtn('status', '狀態');
+
+  [['category', '類別'], ['vendor', '廠商'], ['assignee', '處理人']].forEach(([type, label]) => {
+    document.querySelectorAll(`.filter-${type}-cb`).forEach(cb => { cb.checked = true; });
+    updateDropdownBtn(type, label);
+  });
+
+  applyFilter();
+}
+
+function toggleFilterPopover() {
+  const pop = document.getElementById('unifiedFilterPopover');
+  const btn = document.getElementById('filterPopoverBtn');
+  closeToolsMenu();
+  if (!pop) return;
+  const willOpen = pop.classList.contains('hidden');
+  pop.classList.toggle('hidden', !willOpen);
+  if (btn) btn.classList.toggle('is-open', willOpen);
+}
+
+function closeFilterPopover() {
+  const pop = document.getElementById('unifiedFilterPopover');
+  const btn = document.getElementById('filterPopoverBtn');
+  if (pop) pop.classList.add('hidden');
+  if (btn) btn.classList.remove('is-open');
+}
+
+function toggleToolsMenu() {
+  const menu = document.getElementById('toolsMenu');
+  const btn = document.getElementById('toolsMenuBtn');
+  closeFilterPopover();
+  if (!menu) return;
+  const willOpen = menu.classList.contains('hidden');
+  menu.classList.toggle('hidden', !willOpen);
+  if (btn) btn.classList.toggle('is-open', willOpen);
+}
+
+function closeToolsMenu() {
+  const menu = document.getElementById('toolsMenu');
+  const btn = document.getElementById('toolsMenuBtn');
+  if (menu) menu.classList.add('hidden');
+  if (btn) btn.classList.remove('is-open');
 }
 
 function applyFilter() {
@@ -4436,7 +5426,6 @@ function applyFilter() {
   const allCategoriesChecked = checkedCategories.length === document.querySelectorAll('.filter-category-cb').length;
   const allVendorsChecked = checkedVendors.length === document.querySelectorAll('.filter-vendor-cb').length;
   const allAssigneesChecked = checkedAssignees.length === document.querySelectorAll('.filter-assignee-cb').length;
-  // 💡 任務摘要關鍵字模糊比對(不分大小寫)
   const titleSearchEl = document.getElementById('titleSearchInput');
   const titleKeyword = titleSearchEl ? titleSearchEl.value.trim().toLowerCase() : "";
 
@@ -4454,11 +5443,10 @@ function applyFilter() {
     const isUrgent = row.dataset.urgent === 'yes';
 
     const matchStatus = checkedStatuses.some(s => statusText.includes(s));
-    // 💡 某個篩選器「全選」時視為不限制：這樣類別/廠商/處理人是空白、或不在選單清單裡的案件，也不會被默默藏起來
     const matchCategory = allCategoriesChecked || checkedCategories.includes(categoryText);
     const matchVendor = allVendorsChecked || checkedVendors.includes(vendorText);
     const matchAssignee = allAssigneesChecked || checkedAssignees.includes(assigneeText);
-    const matchTag = !activeTagFilter || tagsText.split(',').map(t => t.trim()).includes(activeTagFilter);
+    const matchTag = !activeTagFilter || tagsText.split(/[,，]/).map(t => t.trim()).includes(activeTagFilter);
     const matchTitle = !titleKeyword || titleText.toLowerCase().includes(titleKeyword);
 
     let matchDashboard = true;
@@ -4468,12 +5456,12 @@ function applyFilter() {
     else if (dashboardFilter === '卡關') matchDashboard = statusText.includes('卡關') || statusText.includes('等回覆');
 
     const isMatch = matchStatus && matchCategory && matchVendor && matchAssignee && matchTag && matchTitle && matchDashboard;
-    // 💡 不直接設定 display，改標記 class，交給分頁邏輯統一決定「篩選中的這些列，目前這一頁要顯示哪幾筆」
     row.classList.toggle('filter-hidden', !isMatch);
   });
 
-  currentPage = 1; // 篩選條件變了，回到第一頁比較合理
-  renderPagination();
+  currentPage = 1;
+  updateActiveFilterBadge();
+  renderViewLayout();
 }
 
 function filterByDashboard(type) {
@@ -4485,9 +5473,7 @@ function filterByDashboard(type) {
 function updateDashboardCardActiveState() {
   document.querySelectorAll('.dashboard-card').forEach(card => {
     const isActive = dashboardFilter && card.dataset.dashboardType === dashboardFilter;
-    card.classList.toggle('ring-2', !!isActive);
-    card.classList.toggle('ring-blue-400', !!isActive);
-    card.classList.toggle('bg-blue-50', !!isActive);
+    card.classList.toggle('is-active', !!isActive);
   });
 }
 
@@ -4518,11 +5504,6 @@ function updateTagFilterBanner() {
   }
 }
 
-function toggleColumnMenu() {
-  const menu = document.getElementById('columnMenu');
-  if (menu) menu.classList.toggle('hidden');
-}
-
 function toggleColumn(colKey, checkbox) {
   const show = checkbox.checked;
   document.querySelectorAll(`[data-col="${colKey}"]`).forEach(el => {
@@ -4530,24 +5511,21 @@ function toggleColumn(colKey, checkbox) {
   });
 }
 
-document.addEventListener('click', (e) => {
-  const wrap = document.getElementById('columnToggleDropdown');
-  const menu = document.getElementById('columnMenu');
-  if (wrap && menu && !wrap.contains(e.target)) menu.classList.add('hidden');
-});
-
 function toggleDropdown(menuId) {
   const allMenus = ['statusMenu', 'categoryMenu', 'vendorMenu', 'assigneeMenu'];
   allMenus.forEach(id => {
-    if (id !== menuId) document.getElementById(id).classList.add('hidden');
+    const el = document.getElementById(id);
+    if (el && id !== menuId) el.classList.add('hidden');
   });
-  document.getElementById(menuId).classList.toggle('hidden');
+  const target = document.getElementById(menuId);
+  if (target) target.classList.toggle('hidden');
 }
 
 function updateDropdownBtn(type, labelName) {
   const checkboxes = document.querySelectorAll(`.filter-${type}-cb`);
   const checkedBoxes = document.querySelectorAll(`.filter-${type}-cb:checked`);
   const btnText = document.getElementById(`${type}BtnText`);
+  if (!btnText) return;
   
   if (checkedBoxes.length === checkboxes.length) {
     btnText.textContent = `${labelName} (全部)`;
@@ -4572,10 +5550,20 @@ document.addEventListener('click', function(event) {
   dropdowns.forEach(type => {
     const wrap = document.getElementById(`${type}Dropdown`);
     const menu = document.getElementById(`${type}Menu`);
-    if (wrap && !wrap.contains(event.target)) {
+    if (wrap && menu && !wrap.contains(event.target)) {
       menu.classList.add('hidden');
     }
   });
+
+  const filterWrap = document.getElementById('filterPopoverWrap');
+  if (filterWrap && !filterWrap.contains(event.target)) {
+    closeFilterPopover();
+  }
+
+  const toolsWrap = document.getElementById('toolsDropdownWrap');
+  if (toolsWrap && !toolsWrap.contains(event.target)) {
+    closeToolsMenu();
+  }
 });
 </script>
 </body>
