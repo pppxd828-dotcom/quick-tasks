@@ -1305,6 +1305,294 @@ tr.group-header-row:hover .group-chevron {
   border-radius: var(--arctic-radius) !important;
 }
 
+/* =========================================================
+   19. WORKSPACE TABS, PROJECTS VIEW & MERGED DATE PILLS
+   ========================================================= */
+
+.workspace-tabs {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  padding: 0 16px;
+  background: var(--arctic-sidebar);
+  border-bottom: 1px solid var(--arctic-border);
+  border-top-left-radius: var(--arctic-radius-lg);
+  border-top-right-radius: var(--arctic-radius-lg);
+  overflow-x: auto;
+}
+
+.workspace-tab-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 11px 14px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--arctic-muted) !important;
+  background: transparent !important;
+  border: none !important;
+  border-bottom: 2px solid transparent !important;
+  white-space: nowrap;
+  position: relative;
+  margin-bottom: -1px;
+}
+
+.workspace-tab-btn:hover {
+  color: var(--arctic-text) !important;
+}
+
+.workspace-tab-btn.is-active {
+  color: var(--arctic-text) !important;
+  font-weight: 600;
+  border-bottom-color: var(--arctic-cyan) !important;
+}
+
+.workspace-tab-count {
+  font-family: var(--arctic-mono);
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--arctic-dim);
+}
+
+.workspace-tab-btn.is-active .workspace-tab-count {
+  color: var(--arctic-cyan);
+}
+
+/* Type pills for merged date view */
+.type-pill {
+  display: inline-flex;
+  align-items: center;
+  font-size: 10.5px;
+  font-weight: 600;
+  line-height: 1;
+  padding: 3px 6px;
+  border-radius: 4px;
+  margin-right: 7px;
+  vertical-align: middle;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+}
+
+.type-pill.is-project {
+  background: rgba(131, 191, 192, 0.13);
+  color: var(--arctic-cyan);
+  border: 1px solid rgba(131, 191, 192, 0.24);
+}
+
+.type-pill.is-step {
+  background: rgba(166, 183, 214, 0.12);
+  color: var(--arctic-blue);
+  border: 1px solid rgba(166, 183, 214, 0.22);
+}
+
+tr.date-subtask-row {
+  cursor: pointer;
+  border-bottom: 1px solid rgba(143, 166, 176, 0.08) !important;
+}
+
+tr.date-subtask-row td[data-col="title"] {
+  font-weight: 400 !important;
+}
+
+.date-parent-prefix {
+  color: var(--arctic-dim);
+  font-size: 12px;
+  margin-right: 4px;
+}
+
+/* Project Expandable List */
+.project-group-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 16px;
+  background: #091720;
+  border-top: 1px solid rgba(143, 166, 176, 0.16);
+  border-bottom: 1px solid rgba(143, 166, 176, 0.08);
+  cursor: pointer;
+  user-select: none;
+}
+
+.project-group-header:first-child {
+  border-top: none;
+}
+
+.project-group-header:hover {
+  background: #0E222E;
+}
+
+.project-card-row {
+  border-bottom: 1px solid rgba(143, 166, 176, 0.1);
+}
+
+.project-card-row:last-child {
+  border-bottom: none;
+}
+
+.project-card-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 16px;
+  background: var(--arctic-panel);
+  cursor: pointer;
+  transition: background-color 0.14s ease;
+}
+
+.project-card-header:hover {
+  background: #122936;
+}
+
+.project-progress-wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  flex-shrink: 0;
+}
+
+.project-progress-track {
+  width: 52px;
+  height: 4px;
+  border-radius: 999px;
+  background: rgba(143, 166, 176, 0.18);
+  overflow: hidden;
+}
+
+.project-progress-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: var(--arctic-cyan);
+  transition: width 0.2s ease;
+}
+
+.project-progress-fill.is-complete {
+  background: var(--arctic-green);
+}
+
+.project-progress-text {
+  font-family: var(--arctic-mono);
+  font-size: 11px;
+  color: var(--arctic-muted);
+  min-width: 28px;
+  text-align: right;
+}
+
+.project-meta-text {
+  font-size: 12.5px;
+  color: var(--arctic-muted);
+  white-space: nowrap;
+}
+
+.project-deadline-text {
+  font-family: var(--arctic-mono);
+  font-size: 12px;
+  color: var(--arctic-muted);
+  white-space: nowrap;
+  min-width: 82px;
+  text-align: right;
+}
+
+.project-deadline-text.is-overdue {
+  color: var(--arctic-red);
+  font-weight: 600;
+}
+
+.project-deadline-text.is-today {
+  color: var(--arctic-gold);
+  font-weight: 600;
+}
+
+.project-sop-panel {
+  background: #08151E;
+  border-top: 1px solid rgba(143, 166, 176, 0.1);
+  padding: 10px 16px 12px 46px;
+}
+
+.project-step-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 8px;
+  border-radius: 5px;
+  transition: background-color 0.12s ease;
+}
+
+.project-step-row:hover {
+  background: rgba(20, 44, 56, 0.65);
+}
+
+.step-date-input {
+  height: 26px !important;
+  font-size: 11.5px !important;
+  font-family: var(--arctic-mono) !important;
+  padding: 0 6px !important;
+  border-radius: 4px !important;
+  background: var(--arctic-panel) !important;
+  border: 1px solid rgba(143, 166, 176, 0.2) !important;
+  color: var(--arctic-muted) !important;
+  width: 126px;
+  flex-shrink: 0;
+}
+
+.step-date-input.is-overdue {
+  color: var(--arctic-red) !important;
+  border-color: rgba(203, 133, 136, 0.45) !important;
+}
+
+.step-date-input.is-today {
+  color: var(--arctic-gold) !important;
+  border-color: rgba(208, 173, 121, 0.45) !important;
+}
+
+.project-step-del {
+  color: var(--arctic-dim);
+  opacity: 0;
+  font-size: 12px;
+  padding: 2px 5px;
+  transition: opacity 0.12s ease, color 0.12s ease;
+}
+
+.project-step-row:hover .project-step-del {
+  opacity: 0.75;
+}
+
+.project-step-del:hover {
+  opacity: 1 !important;
+  color: var(--arctic-red) !important;
+}
+
+.project-add-step-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 8px;
+  padding-top: 8px;
+  border-top: 1px dashed rgba(143, 166, 176, 0.14);
+}
+
+@media (max-width: 768px) {
+  .project-card-header {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .project-meta-text {
+    display: none;
+  }
+
+  .project-sop-panel {
+    padding-left: 16px;
+  }
+
+  .project-step-del {
+    opacity: 0.6;
+  }
+
+  .project-add-step-row {
+    flex-wrap: wrap;
+  }
+}
+
 /* Responsive */
 @media (max-width: 768px) {
   main {
@@ -1397,19 +1685,40 @@ tr.group-header-row:hover .group-chevron {
   <!-- 主清單容器 -->
   <section class="bg-white rounded-xl border border-slate-200">
 
-    <!-- 單一極簡控制列：左側排列切換 ＋ 右側搜尋 / 篩選 / 工具 -->
-    <div id="mainControlBar" class="unified-toolbar px-4 py-2.5 flex items-center justify-between flex-wrap gap-3 rounded-t-xl">
-      <!-- 左側：排列切換 + 全部展開/收合 -->
-      <div class="flex items-center gap-2">
-        <div class="group-seg-wrap" role="tablist" aria-label="排列方式">
-          <button type="button" id="groupBtn-none" data-group-mode="none" onclick="setGroupByMode('none')" class="group-seg-btn is-active">全部</button>
-          <button type="button" id="groupBtn-date" data-group-mode="date" onclick="setGroupByMode('date')" class="group-seg-btn">日期</button>
-          <button type="button" id="groupBtn-category" data-group-mode="category" onclick="setGroupByMode('category')" class="group-seg-btn">種類</button>
-          <button type="button" id="groupBtn-vendor" data-group-mode="vendor" onclick="setGroupByMode('vendor')" class="group-seg-btn">廠商</button>
+    <!-- 頂部三視角分頁：日常雜事 / 需求案 / 日期總覽（全域合流） -->
+    <nav id="workspaceTabBar" class="workspace-tabs" role="tablist" aria-label="工作檢視切換">
+      <button type="button" id="wsTab-tasks" data-workspace="tasks" onclick="setWorkspace('tasks')" class="workspace-tab-btn is-active" role="tab" aria-selected="true">
+        <span>日常雜事</span>
+        <span id="wsCount-tasks" class="workspace-tab-count">0</span>
+      </button>
+      <button type="button" id="wsTab-projects" data-workspace="projects" onclick="setWorkspace('projects')" class="workspace-tab-btn" role="tab" aria-selected="false">
+        <span>需求案</span>
+        <span id="wsCount-projects" class="workspace-tab-count">0</span>
+      </button>
+      <button type="button" id="wsTab-date" data-workspace="date" onclick="setWorkspace('date')" class="workspace-tab-btn" role="tab" aria-selected="false">
+        <span>日期總覽</span>
+        <span id="wsCount-date" class="workspace-tab-count">0</span>
+      </button>
+    </nav>
+
+    <!-- 單一極簡控制列：左側依視角切換分組或範圍 ＋ 右側搜尋 / 篩選 / 工具 -->
+    <div id="mainControlBar" class="unified-toolbar px-4 py-2.5 flex items-center justify-between flex-wrap gap-3">
+      <!-- 左側：日常雜事/需求案分組切換 或 日期總覽範圍切換 -->
+      <div class="flex items-center gap-2 flex-wrap">
+        <div id="subGroupSegWrap" class="group-seg-wrap" role="tablist" aria-label="排列方式">
+          <button type="button" id="groupBtn-none" data-group-mode="none" onclick="setListGroupBy('none')" class="group-seg-btn is-active">全部</button>
+          <button type="button" id="groupBtn-category" data-group-mode="category" onclick="setListGroupBy('category')" class="group-seg-btn">種類</button>
+          <button type="button" id="groupBtn-vendor" data-group-mode="vendor" onclick="setListGroupBy('vendor')" class="group-seg-btn">廠商</button>
+        </div>
+        <div id="dateScopeSegWrap" class="group-seg-wrap hidden" role="tablist" aria-label="日期總覽範圍">
+          <button type="button" id="dateScopeBtn-all" data-date-scope="all" onclick="setDateScopeFilter('all')" class="group-seg-btn is-active">全部</button>
+          <button type="button" id="dateScopeBtn-tasks" data-date-scope="tasks" onclick="setDateScopeFilter('tasks')" class="group-seg-btn">僅雜事</button>
+          <button type="button" id="dateScopeBtn-projects" data-date-scope="projects" onclick="setDateScopeFilter('projects')" class="group-seg-btn">僅需求案</button>
         </div>
         <div id="groupCollapseControls" class="hidden items-center gap-1">
           <button type="button" id="toggleAllGroupsBtn" onclick="toggleAllGroupsCollapsed()" class="minimal-ghost-btn">收合全部</button>
         </div>
+        <button type="button" id="expandAllProjectsBtn" onclick="toggleAllProjectsExpanded()" class="hidden minimal-ghost-btn">展開步驟</button>
       </div>
 
       <!-- 右側：搜尋 ＋ 篩選選單 ＋ 工具選單 -->
@@ -1588,7 +1897,7 @@ tr.group-header-row:hover .group-chevron {
       <button type="button" onclick="clearTagFilter()" class="ml-auto text-slate-400 hover:text-white transition">清除 ✕</button>
     </div>
 
-    <div class="overflow-x-auto">
+    <div id="tasksTableWrap" class="overflow-x-auto">
       <table class="w-full text-left border-collapse">
         <thead>
           <tr class="bg-white text-slate-400 text-xs tracking-wider border-b border-slate-200">
@@ -1615,6 +1924,7 @@ tr.group-header-row:hover .group-chevron {
         </tbody>
       </table>
     </div>
+    <div id="projectsViewWrap" class="hidden"></div>
     <!-- 分頁與統計列 -->
     <div id="paginationBar" class="flex items-center justify-between px-4 py-2.5 border-t border-slate-100 flex-wrap gap-3 rounded-b-xl"></div>
   </section>
@@ -1679,6 +1989,12 @@ tr.group-header-row:hover .group-chevron {
       <div class="col-span-2 sm:col-span-1">
         <label class="block text-xs font-bold text-slate-500 mb-1">🏷️ 案件標籤 (逗號分隔)</label>
         <input type="text" id="newTaskTags" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-blue-500 outline-none text-slate-700 placeholder-slate-400" placeholder="例如：VIP, 急件">
+      </div>
+      <div class="col-span-2">
+        <label class="flex items-center gap-2 px-3 py-2 bg-slate-50 border border-slate-200 rounded-lg cursor-pointer text-sm font-medium text-slate-700">
+          <input type="checkbox" id="taskIsProject" class="w-4 h-4 rounded text-cyan-600">
+          <span>標記為需求案（獨立顯示於需求案專區，可套用 SOP 步驟並合流至日期總覽）</span>
+        </label>
       </div>
       <div class="col-span-2">
         <label class="block text-xs font-bold text-slate-500 mb-1">任務摘要</label>
@@ -1805,9 +2121,13 @@ tr.group-header-row:hover .group-chevron {
         </div>
       </div>
       <div>
-        <label class="flex items-center gap-2 mb-3 px-3 py-2 bg-amber-50 border border-amber-200 rounded-lg cursor-pointer">
+        <label class="flex items-center gap-2 mb-2 px-3 py-2 bg-amber-50 border border-amber-200 rounded-lg cursor-pointer">
           <input type="checkbox" id="detailImportant" class="w-4 h-4 accent-amber-500">
           <span class="text-sm font-bold text-amber-700">⭐ 重要（匯出到週報系統／工作水池）</span>
+        </label>
+        <label class="flex items-center gap-2 mb-3 px-3 py-2 bg-slate-50 border border-slate-200 rounded-lg cursor-pointer">
+          <input type="checkbox" id="detailIsProject" class="w-4 h-4 accent-cyan-500">
+          <span class="text-sm font-medium text-slate-700">標記為需求案（獨立顯示於需求案專區）</span>
         </label>
         <label class="block text-sm font-bold text-slate-700 mb-2">🏷️ 案件標籤 (多個標籤請用半形逗號 , 分隔)</label>
         <input type="text" id="detailTags" class="w-full border border-slate-200 rounded-lg px-3 py-2 focus:ring-2 focus:ring-blue-500 outline-none text-slate-700 placeholder-slate-400" placeholder="例如：VIP, 需要報價, 跨部門">
@@ -1815,7 +2135,10 @@ tr.group-header-row:hover .group-chevron {
 
       <!-- 💡 子項目清單 -->
       <div>
-        <label class="block text-sm font-bold text-slate-700 mb-2">✅ 子項目清單</label>
+        <div class="flex items-center justify-between gap-2 mb-2">
+          <label class="block text-sm font-bold text-slate-700">✅ 子項目清單</label>
+          <button type="button" onclick="openTemplatePickerForCase(currentEditingRow)" class="minimal-ghost-btn text-xs">套用範本</button>
+        </div>
         <div id="detailSubtaskList" class="space-y-1 mb-2">
           <div class="text-center text-xs text-slate-400 py-3">載入中...</div>
         </div>
@@ -1885,8 +2208,17 @@ tr.group-header-row:hover .group-chevron {
 <div id="templatePickerModal" class="hidden fixed inset-0 bg-slate-900/50 flex items-center justify-center z-[60] p-4">
   <div class="bg-white rounded-xl shadow-2xl w-full max-w-md overflow-hidden flex flex-col max-h-[85vh]">
     <div class="px-5 py-4 border-b border-slate-100 flex justify-between items-center bg-slate-50">
-      <h3 class="font-bold text-slate-800">📋 範本管理</h3>
+      <div class="min-w-0">
+        <h3 class="font-bold text-slate-800">範本管理與套用</h3>
+        <p id="templatePickerTargetLabel" class="hidden text-xs text-slate-400 mt-0.5 truncate"></p>
+      </div>
       <button onclick="closeTemplatePicker()" class="text-slate-400 hover:text-rose-500 transition text-xl font-bold">&times;</button>
+    </div>
+
+    <!-- 基準日設定列（清單畫面顯示，編輯範本時隱藏） -->
+    <div id="templateBaseDateBar" class="px-4 py-2.5 border-b border-slate-100 bg-slate-50 flex items-center justify-between gap-3 flex-wrap">
+      <label for="templateBaseDate" class="text-xs text-slate-400">基準日（用來換算範本相對天數，支援 +天 / -天）</label>
+      <input type="date" id="templateBaseDate" class="step-date-input">
     </div>
 
     <!-- 清單畫面：選擇要套用、編輯或刪除哪個範本 -->
@@ -2049,12 +2381,16 @@ const SUBTASK_SHEET = "子項目清單";
 const TEMPLATE_SHEET = "範本清單";
 
 let templatesCache = {};      // { 範本名稱: [{content, days}] }
+let allSubtasksData = [];     // 全域子項目快取：[{ rowIndex, caseId, content, deadline, done, createdAt }]
 let currentSubtasksCache = []; // 目前「案件處理」Modal 中，這個案件底下的子項目 (含 rowIndex)
 let subtaskRowSeq = 0;         // 新增任務 Modal 裡，子項目暫存列的流水號(僅前端用，避免 id 衝突)
+let demoSubtaskRowSeq = 1000;  // 範例預覽模式新增子項目的流水號
 
 const modal = document.getElementById("taskModal");
 document.getElementById("openModalBtn").addEventListener("click", () => {
   clearSubtaskRows();
+  const isProjChk = document.getElementById("taskIsProject");
+  if (isProjChk) isProjChk.checked = (typeof activeWorkspace !== "undefined" && activeWorkspace === "projects");
   document.getElementById("taskIsRecurring").checked = false;
   document.getElementById("taskRecurOptions").classList.add("hidden");
   modal.classList.remove("hidden");
@@ -2122,7 +2458,7 @@ function handleTokenResponse(resp) {
 }
 
 window.addEventListener("load", () => {
-  if (typeof initGroupByModeUI === "function") initGroupByModeUI();
+  if (typeof initWorkspaceUI === "function") initWorkspaceUI();
 
   const savedToken = localStorage.getItem("google_access_token");
   const savedExpiry = parseInt(localStorage.getItem("google_token_expiry") || "0", 10);
@@ -2409,19 +2745,24 @@ function getSubtaskRowsData() {
   return result;
 }
 
-// 把一筆子項目寫入「子項目清單」工作表
+// 把一筆子項目寫入「子項目清單」工作表，並回傳新增的列號（若 API 未回傳則為 null）
 async function appendSubtaskToSheet(caseId, content, deadline) {
-  if (!accessToken || !caseId) return;
+  if (!accessToken || !caseId) return null;
   const now = new Date();
   const createdStr = `${now.getFullYear()}/${(now.getMonth()+1).toString().padStart(2,'0')}/${now.getDate().toString().padStart(2,'0')} ${now.getHours().toString().padStart(2,'0')}:${now.getMinutes().toString().padStart(2,'0')}`;
   try {
-    await fetch(`https://sheets.googleapis.com/v4/spreadsheets/${SPREADSHEET_ID}/values/${encodeURIComponent(SUBTASK_SHEET)}!A:E:append?valueInputOption=USER_ENTERED`, {
+    const res = await fetch(`https://sheets.googleapis.com/v4/spreadsheets/${SPREADSHEET_ID}/values/${encodeURIComponent(SUBTASK_SHEET)}!A:E:append?valueInputOption=USER_ENTERED`, {
       method: "POST",
       headers: { "Authorization": `Bearer ${accessToken}`, "Content-Type": "application/json" },
       body: JSON.stringify({ values: [[caseId, content, deadline || "", "FALSE", createdStr]] })
     });
+    const data = await res.json();
+    const updatedRange = data?.updates?.updatedRange || "";
+    const match = updatedRange.match(/!A(\d+)/);
+    return { rowIndex: match ? parseInt(match[1], 10) : null, createdAt: createdStr };
   } catch (err) {
     console.error("寫入子項目失敗:", err);
+    return null;
   }
 }
 
@@ -2438,52 +2779,90 @@ async function saveSubtasksForNewCase(caseId, parentTitle = "") {
   clearSubtaskRows();
 }
 
-// --- 案件處理 Modal：載入 / 顯示 / 勾選完成 / 新增 / 刪除 子項目 ---
-async function loadSubtasksForCase(caseId) {
-  currentSubtasksCache = [];
-  if (!accessToken || !caseId) { renderSubtaskListInDetail(); return; }
+// --- 共用全域子項目資料層（日常雜事 / 需求案 / 日期總覽 / Modal 共用） ---
+async function loadAllSubtasks() {
+  if (!accessToken) {
+    if (!isDemoPreviewMode) allSubtasksData = [];
+    return allSubtasksData;
+  }
   try {
     const res = await fetch(`https://sheets.googleapis.com/v4/spreadsheets/${SPREADSHEET_ID}/values/${encodeURIComponent(SUBTASK_SHEET)}!A2:E`, {
-      headers: { Authorization: `Bearer ${accessToken}` }
+      headers: { Authorization: `Bearer ${accessToken}` },
+      cache: "no-store"
     });
     const data = await res.json();
+    const list = [];
     (data.values || []).forEach((row, i) => {
-      if (row[0] === caseId && row[1]) {
-        currentSubtasksCache.push({
-          rowIndex: i + 2,
-          content: row[1] || "",
-          deadline: row[2] || "",
-          done: (row[3] || "").toString().toUpperCase() === "TRUE"
-        });
-      }
+      const caseId = (row[0] || "").trim();
+      const content = (row[1] || "").trim();
+      if (!caseId || !content) return;
+      list.push({
+        rowIndex: i + 2,
+        caseId,
+        content,
+        deadline: (row[2] || "").trim(),
+        done: (row[3] || "").toString().toUpperCase() === "TRUE",
+        createdAt: row[4] || ""
+      });
+    });
+    allSubtasksData = list;
+  } catch (err) {
+    console.error("載入全域子項目失敗:", err);
+  }
+  return allSubtasksData;
+}
+
+// 若案件是 Muse 直接寫進試算表而沒有 taskId，先補齊並回寫 N 欄，才能掛載子項目/SOP 步驟
+async function ensureCaseTaskId(task) {
+  if (!task) return "";
+  if (task.taskId) return task.taskId;
+
+  if (!accessToken && isDemoPreviewMode) {
+    const generated = `DEMO-${task.rowIndex}`;
+    task.taskId = generated;
+    return generated;
+  }
+  if (!accessToken) return "";
+
+  const displayTitle = task.category ? `[${task.category}] ${task.title}` : task.title;
+  let newId = await syncGoogleTask("", displayTitle, "", task.deadline || "", task.status || "待處理");
+  if (!newId) {
+    newId = `LOCAL-${Date.now()}-${Math.floor(Math.random() * 1000)}`;
+  }
+  try {
+    await fetch(`https://sheets.googleapis.com/v4/spreadsheets/${SPREADSHEET_ID}/values/${encodeURIComponent('案件總表!N' + task.rowIndex)}?valueInputOption=USER_ENTERED`, {
+      method: "PUT",
+      headers: { "Authorization": `Bearer ${accessToken}`, "Content-Type": "application/json" },
+      body: JSON.stringify({ values: [[newId]] })
     });
   } catch (err) {
-    console.error("載入子項目清單失敗:", err);
+    console.error("回寫案件 ID 失敗:", err);
   }
-  renderSubtaskListInDetail();
+  task.taskId = newId;
+  if (currentEditingRow === task.rowIndex) currentEditingTaskId = newId;
+  return newId;
 }
 
-function renderSubtaskListInDetail() {
-  const wrap = document.getElementById("detailSubtaskList");
-  if (!wrap) return;
-  if (currentSubtasksCache.length === 0) {
-    wrap.innerHTML = '<div class="text-center text-xs text-slate-400 py-3">目前沒有子項目</div>';
-    return;
-  }
-  wrap.innerHTML = currentSubtasksCache.map(item => `
-    <div class="flex items-center gap-2 px-2 py-1.5 rounded hover:bg-slate-50 group">
-      <input type="checkbox" ${item.done ? 'checked' : ''} onchange="toggleSubtaskDone(${item.rowIndex}, this.checked)" class="w-4 h-4 rounded text-blue-600 shrink-0">
-      <span class="flex-1 text-sm ${item.done ? 'line-through text-slate-400' : 'text-slate-700'}">${escapeHtml(item.content)}</span>
-      ${item.deadline ? `<span class="text-xs text-rose-500 shrink-0 whitespace-nowrap">${escapeHtml(item.deadline)}</span>` : ''}
-      <button type="button" onclick="deleteSubtaskRow(${item.rowIndex})" class="text-slate-300 group-hover:text-rose-500 transition text-xs shrink-0" title="刪除">✕</button>
-    </div>
-  `).join('');
+function getSubtasksByCaseId(caseId) {
+  if (!caseId) return [];
+  return (allSubtasksData || []).filter(s => s.caseId === caseId);
 }
 
-async function toggleSubtaskDone(rowIndex, done) {
-  const item = currentSubtasksCache.find(i => i.rowIndex === rowIndex);
-  if (item) item.done = done;
-  renderSubtaskListInDetail();
+function syncSubtaskViewsAfterChange() {
+  if (currentEditingTaskId) {
+    currentSubtasksCache = getSubtasksByCaseId(currentEditingTaskId);
+    renderSubtaskListInDetail();
+  }
+  if (typeof renderDueSubtasksFromCache === "function") renderDueSubtasksFromCache();
+  if (typeof renderActiveWorkspace === "function") renderActiveWorkspace();
+}
+
+async function toggleGlobalSubtaskDone(rowIndex, done) {
+  const item = (allSubtasksData || []).find(i => i.rowIndex === rowIndex);
+  if (!item) return;
+  item.done = !!done;
+  syncSubtaskViewsAfterChange();
+
   if (!accessToken) return;
   try {
     await fetch(`https://sheets.googleapis.com/v4/spreadsheets/${SPREADSHEET_ID}/values/${encodeURIComponent(SUBTASK_SHEET)}!D${rowIndex}?valueInputOption=USER_ENTERED`, {
@@ -2496,10 +2875,30 @@ async function toggleSubtaskDone(rowIndex, done) {
   }
 }
 
-async function deleteSubtaskRow(rowIndex) {
-  if (!confirm("確定要刪除這個子項目嗎？")) return;
-  currentSubtasksCache = currentSubtasksCache.filter(i => i.rowIndex !== rowIndex);
-  renderSubtaskListInDetail();
+async function updateGlobalSubtaskDeadline(rowIndex, isoDateVal) {
+  const item = (allSubtasksData || []).find(i => i.rowIndex === rowIndex);
+  if (!item) return;
+  const deadlineSlash = isoDateVal ? isoDateVal.replace(/-/g, '/') : "";
+  item.deadline = deadlineSlash;
+  syncSubtaskViewsAfterChange();
+
+  if (!accessToken) return;
+  try {
+    await fetch(`https://sheets.googleapis.com/v4/spreadsheets/${SPREADSHEET_ID}/values/${encodeURIComponent(SUBTASK_SHEET)}!C${rowIndex}?valueInputOption=USER_ENTERED`, {
+      method: "PUT",
+      headers: { "Authorization": `Bearer ${accessToken}`, "Content-Type": "application/json" },
+      body: JSON.stringify({ values: [[deadlineSlash]] })
+    });
+  } catch (err) {
+    console.error("更新子項目期限失敗:", err);
+  }
+}
+
+async function deleteGlobalSubtask(rowIndex, skipConfirm = false) {
+  if (!skipConfirm && !confirm("確定要刪除這個子項目嗎？")) return;
+  allSubtasksData = (allSubtasksData || []).filter(i => i.rowIndex !== rowIndex);
+  syncSubtaskViewsAfterChange();
+
   if (!accessToken) return;
   try {
     // 💡 直接清空該列內容，比刪除整列安全(不會動到其他列的行號)
@@ -2513,6 +2912,97 @@ async function deleteSubtaskRow(rowIndex) {
   }
 }
 
+async function addGlobalSubtask(caseId, content, deadlineSlash = "", parentTitle = "", options = {}) {
+  const cleanContent = (content || "").trim();
+  if (!caseId || !cleanContent) return null;
+  const now = new Date();
+  const createdStr = `${now.getFullYear()}/${(now.getMonth()+1).toString().padStart(2,'0')}/${now.getDate().toString().padStart(2,'0')} ${now.getHours().toString().padStart(2,'0')}:${now.getMinutes().toString().padStart(2,'0')}`;
+
+  if (!accessToken && isDemoPreviewMode) {
+    const newItem = {
+      rowIndex: demoSubtaskRowSeq++,
+      caseId,
+      content: cleanContent,
+      deadline: deadlineSlash || "",
+      done: false,
+      createdAt: createdStr
+    };
+    allSubtasksData.push(newItem);
+    if (!options.silent) syncSubtaskViewsAfterChange();
+    return newItem;
+  }
+  if (!accessToken) return null;
+
+  const appended = await appendSubtaskToSheet(caseId, cleanContent, deadlineSlash);
+  if (deadlineSlash) {
+    await createGoogleSubtask(caseId, cleanContent, deadlineSlash, parentTitle);
+  }
+  const newItem = {
+    rowIndex: appended && appended.rowIndex ? appended.rowIndex : null,
+    caseId,
+    content: cleanContent,
+    deadline: deadlineSlash || "",
+    done: false,
+    createdAt: appended?.createdAt || createdStr
+  };
+  if (newItem.rowIndex) {
+    allSubtasksData.push(newItem);
+  } else {
+    await loadAllSubtasks();
+  }
+  if (!options.silent) syncSubtaskViewsAfterChange();
+  return newItem;
+}
+
+// --- 案件處理 Modal：載入 / 顯示 / 勾選完成 / 新增 / 刪除 子項目 ---
+async function loadSubtasksForCase(caseId) {
+  if (!caseId) {
+    currentSubtasksCache = [];
+    renderSubtaskListInDetail();
+    return;
+  }
+  if (accessToken && allSubtasksData.length === 0) {
+    await loadAllSubtasks();
+  }
+  currentSubtasksCache = getSubtasksByCaseId(caseId);
+  renderSubtaskListInDetail();
+}
+
+function renderSubtaskListInDetail() {
+  const wrap = document.getElementById("detailSubtaskList");
+  if (!wrap) return;
+  if (currentSubtasksCache.length === 0) {
+    wrap.innerHTML = '<div class="text-center text-xs text-slate-400 py-3">目前沒有子項目</div>';
+    return;
+  }
+  const todayIso = new Date();
+  todayIso.setHours(0, 0, 0, 0);
+  const todayStr = `${todayIso.getFullYear()}/${String(todayIso.getMonth()+1).padStart(2,'0')}/${String(todayIso.getDate()).padStart(2,'0')}`;
+
+  wrap.innerHTML = currentSubtasksCache.map(item => {
+    const iso = item.deadline ? item.deadline.replace(/\//g, '-') : '';
+    const dlClass = (!item.done && item.deadline)
+      ? (item.deadline < todayStr ? 'is-overdue' : (item.deadline === todayStr ? 'is-today' : ''))
+      : '';
+    return `
+      <div class="flex items-center gap-2 px-2 py-1.5 rounded hover:bg-slate-50 group">
+        <input type="checkbox" ${item.done ? 'checked' : ''} onchange="toggleSubtaskDone(${item.rowIndex}, this.checked)" class="w-4 h-4 rounded text-blue-600 shrink-0">
+        <span class="flex-1 text-sm ${item.done ? 'line-through text-slate-400' : 'text-slate-700'}">${escapeHtml(item.content)}</span>
+        <input type="date" value="${iso}" onchange="updateGlobalSubtaskDeadline(${item.rowIndex}, this.value)" class="step-date-input ${dlClass}" title="調整此步驟期限">
+        <button type="button" onclick="deleteSubtaskRow(${item.rowIndex})" class="text-slate-300 group-hover:text-rose-500 transition text-xs shrink-0" title="刪除">✕</button>
+      </div>
+    `;
+  }).join('');
+}
+
+async function toggleSubtaskDone(rowIndex, done) {
+  await toggleGlobalSubtaskDone(rowIndex, done);
+}
+
+async function deleteSubtaskRow(rowIndex) {
+  await deleteGlobalSubtask(rowIndex, false);
+}
+
 async function addSubtaskFromDetailModal() {
   const contentEl = document.getElementById("detailSubtaskNewContent");
   const deadlineEl = document.getElementById("detailSubtaskNewDeadline");
@@ -2520,21 +3010,25 @@ async function addSubtaskFromDetailModal() {
   if (!content) return;
   const deadline = deadlineEl.value ? deadlineEl.value.replace(/-/g, '/') : "";
 
-  if (!currentEditingTaskId) { alert("這筆案件尚未同步到 Google Tasks，暫時無法建立子項目。"); return; }
+  const task = (allTasksData || []).find(t => t.rowIndex === currentEditingRow);
+  let caseId = currentEditingTaskId;
+  if (!caseId && task) {
+    caseId = await ensureCaseTaskId(task);
+  }
+  if (!caseId) { alert("請先登入 Google 帳號或建立案件後再新增子項目。"); return; }
 
-  await appendSubtaskToSheet(currentEditingTaskId, content, deadline);
-  if (deadline) await createGoogleSubtask(currentEditingTaskId, content, deadline, currentEditingTitle);
-
+  await addGlobalSubtask(caseId, content, deadline, currentEditingTitle);
   contentEl.value = "";
   deadlineEl.value = "";
-  await loadSubtasksForCase(currentEditingTaskId);
 }
 
 // --- 範本功能 ---
 async function loadTemplates(force = false) {
   if (!force && Object.keys(templatesCache).length > 0) return templatesCache;
+  if (!accessToken) {
+    return templatesCache;
+  }
   templatesCache = {};
-  if (!accessToken) return templatesCache;
   try {
     const res = await fetch(`https://sheets.googleapis.com/v4/spreadsheets/${SPREADSHEET_ID}/values/${encodeURIComponent(TEMPLATE_SHEET)}!A2:C`, {
       headers: { Authorization: `Bearer ${accessToken}` }
@@ -2554,11 +3048,62 @@ async function loadTemplates(force = false) {
 
 let lastAppliedTemplateName = null;      // 目前套用中的範本名稱(用來快速回存更新)
 let editingTemplateOriginalName = null;  // 正在編輯畫面裡，原本的範本名稱(null 代表新增範本)
+let templateApplyTarget = { mode: 'newTask', rowIndex: null }; // 'newTask' | 'existingCase'
+
+function getTodayIsoString() {
+  const d = new Date();
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+}
+
+function parseIsoToLocalDate(isoStr) {
+  if (!isoStr || !/^\d{4}-\d{2}-\d{2}$/.test(isoStr)) {
+    const d = new Date();
+    d.setHours(0, 0, 0, 0);
+    return d;
+  }
+  const [y, m, d] = isoStr.split('-').map(Number);
+  return new Date(y, (m || 1) - 1, d || 1);
+}
 
 async function openTemplatePicker() {
+  templateApplyTarget = { mode: 'newTask', rowIndex: null };
+  const targetLabel = document.getElementById("templatePickerTargetLabel");
+  if (targetLabel) { targetLabel.textContent = ""; targetLabel.classList.add("hidden"); }
+
+  const baseDateInput = document.getElementById("templateBaseDate");
+  if (baseDateInput) {
+    const newDl = document.getElementById("newTaskDeadline")?.value || "";
+    baseDateInput.value = newDl || getTodayIsoString();
+  }
+
   const modalEl = document.getElementById("templatePickerModal");
   modalEl.classList.remove("hidden");
-  backToTemplateList(); // 每次打開都先回到清單畫面
+  backToTemplateList();
+  const listEl = document.getElementById("templatePickerList");
+  listEl.innerHTML = '<div class="text-center text-xs text-slate-400 py-6">載入中...</div>';
+
+  await loadTemplates(true);
+  renderTemplatePickerList();
+}
+
+async function openTemplatePickerForCase(rowIndex) {
+  const task = (allTasksData || []).find(t => t.rowIndex === rowIndex);
+  if (!task) return;
+  templateApplyTarget = { mode: 'existingCase', rowIndex };
+
+  const targetLabel = document.getElementById("templatePickerTargetLabel");
+  if (targetLabel) {
+    targetLabel.textContent = `套用至：${task.title}`;
+    targetLabel.classList.remove("hidden");
+  }
+  const baseDateInput = document.getElementById("templateBaseDate");
+  if (baseDateInput) {
+    baseDateInput.value = task.deadline ? task.deadline.replace(/\//g, '-') : getTodayIsoString();
+  }
+
+  const modalEl = document.getElementById("templatePickerModal");
+  modalEl.classList.remove("hidden");
+  backToTemplateList();
   const listEl = document.getElementById("templatePickerList");
   listEl.innerHTML = '<div class="text-center text-xs text-slate-400 py-6">載入中...</div>';
 
@@ -2575,16 +3120,24 @@ function renderTemplatePickerList() {
   if (names.length === 0) {
     html += '<div class="text-center text-xs text-slate-400 py-6">目前還沒有任何範本</div>';
   } else {
-    html += names.map(name => `
-      <div class="flex items-center gap-1 rounded-lg hover:bg-blue-50 transition group">
-        <button type="button" onclick="applyTemplate('${encodeURIComponent(name)}')" class="flex-1 min-w-0 text-left px-2 py-2.5 rounded-lg flex items-center justify-between">
-          <span class="font-bold text-sm text-slate-700 truncate">${escapeHtml(name)}</span>
-          <span class="text-xs text-slate-400 ml-2 shrink-0">${templatesCache[name].length} 項</span>
-        </button>
-        <button type="button" onclick="openTemplateEditor('${encodeURIComponent(name)}')" class="shrink-0 text-slate-300 group-hover:text-blue-500 transition px-1.5 py-1" title="編輯範本">✏️</button>
-        <button type="button" onclick="deleteTemplateCompletely('${encodeURIComponent(name)}')" class="shrink-0 text-slate-300 group-hover:text-rose-500 transition px-1.5 py-1" title="刪除範本">🗑️</button>
-      </div>
-    `).join('');
+    html += names.map(name => {
+      const steps = templatesCache[name] || [];
+      const offsets = steps.map(s => (s.days !== null && !isNaN(s.days)) ? (s.days >= 0 ? `D+${s.days}` : `D${s.days}`) : '無期限');
+      const preview = offsets.slice(0, 3).join(' · ') + (offsets.length > 3 ? ' …' : '');
+      return `
+        <div class="flex items-center gap-1 rounded-lg hover:bg-blue-50 transition group">
+          <button type="button" onclick="applyTemplate('${encodeURIComponent(name)}')" class="flex-1 min-w-0 text-left px-2 py-2.5 rounded-lg flex items-center justify-between gap-2">
+            <div class="min-w-0">
+              <div class="font-bold text-sm text-slate-700 truncate">${escapeHtml(name)}</div>
+              <div class="text-[11px] text-slate-400 font-mono truncate mt-0.5">${escapeHtml(preview)}</div>
+            </div>
+            <span class="text-xs text-slate-400 ml-2 shrink-0">${steps.length} 項</span>
+          </button>
+          <button type="button" onclick="openTemplateEditor('${encodeURIComponent(name)}')" class="shrink-0 text-slate-300 group-hover:text-blue-500 transition px-1.5 py-1" title="編輯範本">✏️</button>
+          <button type="button" onclick="deleteTemplateCompletely('${encodeURIComponent(name)}')" class="shrink-0 text-slate-300 group-hover:text-rose-500 transition px-1.5 py-1" title="刪除範本">🗑️</button>
+        </div>
+      `;
+    }).join('');
   }
   listEl.innerHTML = html;
 }
@@ -2594,19 +3147,62 @@ function closeTemplatePicker() {
   backToTemplateList();
 }
 
-function applyTemplate(encName) {
+async function applyTemplate(encName) {
   const name = decodeURIComponent(encName);
   const items = templatesCache[name] || [];
-  clearSubtaskRows();
-  const today = new Date();
-  items.forEach(item => {
-    let deadlineStr = "";
-    if (item.days !== null && !isNaN(item.days)) {
-      const d = new Date(today);
-      d.setDate(d.getDate() + item.days);
-      deadlineStr = `${d.getFullYear()}-${(d.getMonth()+1).toString().padStart(2,'0')}-${d.getDate().toString().padStart(2,'0')}`;
+  const baseDateIso = document.getElementById("templateBaseDate")?.value || getTodayIsoString();
+  const baseDate = parseIsoToLocalDate(baseDateIso);
+
+  const calcDateIso = (days) => {
+    if (days === null || days === undefined || isNaN(days)) return "";
+    const d = new Date(baseDate);
+    d.setDate(d.getDate() + Number(days));
+    return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+  };
+
+  if (templateApplyTarget.mode === 'existingCase' && templateApplyTarget.rowIndex) {
+    const task = (allTasksData || []).find(t => t.rowIndex === templateApplyTarget.rowIndex);
+    if (!task) { closeTemplatePicker(); return; }
+
+    const caseId = await ensureCaseTaskId(task);
+    if (!caseId) { alert("無法取得案件 ID，請先確認登入狀態。"); return; }
+
+    const existingContents = new Set(getSubtasksByCaseId(caseId).map(s => s.content.trim()));
+    const parentTitle = task.category ? `[${task.category}] ${task.title}` : task.title;
+
+    let addedCount = 0;
+    let skippedCount = 0;
+    for (const item of items) {
+      const content = (item.content || "").trim();
+      if (!content) continue;
+      if (existingContents.has(content)) {
+        skippedCount++;
+        continue;
+      }
+      const dlIso = calcDateIso(item.days);
+      const dlSlash = dlIso ? dlIso.replace(/-/g, '/') : "";
+      await addGlobalSubtask(caseId, content, dlSlash, parentTitle, { silent: true });
+      existingContents.add(content);
+      addedCount++;
     }
-    addSubtaskRow(item.content, deadlineStr);
+
+    if (typeof expandedProjectIds !== "undefined") {
+      expandedProjectIds.add(task.rowIndex);
+    }
+    syncSubtaskViewsAfterChange();
+    closeTemplatePicker();
+
+    const msg = skippedCount > 0
+      ? `已套用範本「${name}」（基準日 ${baseDateIso}）：新增 ${addedCount} 項，跳過 ${skippedCount} 項重複步驟。`
+      : `已套用範本「${name}」（基準日 ${baseDateIso}）：新增 ${addedCount} 個步驟。`;
+    alert(msg);
+    return;
+  }
+
+  // 預設模式：新增案件 Modal
+  clearSubtaskRows();
+  items.forEach(item => {
+    addSubtaskRow(item.content, calcDateIso(item.days));
   });
   lastAppliedTemplateName = name;
   updateTemplateQuickSaveHint();
@@ -2636,6 +3232,7 @@ function openTemplateEditor(encName) {
   items.forEach(item => addTemplateEditRow(item.content, item.days === null ? "" : item.days));
   if (items.length === 0) addTemplateEditRow(); // 至少留一行方便輸入
 
+  document.getElementById("templateBaseDateBar")?.classList.add("hidden");
   document.getElementById("templatePickerList").classList.add("hidden");
   document.getElementById("templateEditorView").classList.remove("hidden");
   document.getElementById("templateEditorFooter").classList.remove("hidden");
@@ -2644,6 +3241,7 @@ function openTemplateEditor(encName) {
 function backToTemplateList() {
   document.getElementById("templateEditorView").classList.add("hidden");
   document.getElementById("templateEditorFooter").classList.add("hidden");
+  document.getElementById("templateBaseDateBar")?.classList.remove("hidden");
   document.getElementById("templatePickerList").classList.remove("hidden");
 }
 
@@ -2655,7 +3253,7 @@ function addTemplateEditRow(content = "", days = "") {
   row.id = uid;
   row.innerHTML = `
     <input type="text" placeholder="項目內容..." value="${escapeHtml(content)}" class="template-edit-content flex-1 border border-slate-300 rounded px-2 py-1.5 text-sm outline-none focus:ring-1 focus:ring-blue-500">
-    <input type="number" placeholder="天數" value="${days === "" || days === null || days === undefined ? '' : days}" class="template-edit-days border border-slate-300 rounded px-2 py-1.5 text-sm outline-none focus:ring-1 focus:ring-blue-500 w-20" title="期限天數(選填)">
+    <input type="number" placeholder="天數" value="${days === "" || days === null || days === undefined ? '' : days}" class="template-edit-days border border-slate-300 rounded px-2 py-1.5 text-sm outline-none focus:ring-1 focus:ring-blue-500 w-20" title="相對於基準日的天數（支援正負數，選填）">
     <button type="button" onclick="document.getElementById('${uid}').remove()" class="text-rose-400 hover:text-rose-600 text-sm px-1" title="移除">✕</button>
   `;
   wrap.appendChild(row);
@@ -2710,6 +3308,18 @@ async function saveTemplateEditor() {
     if (!confirm(`已經有一個叫做「${newName}」的範本了，儲存後會被這次的內容覆蓋，確定要繼續嗎？`)) return;
   }
 
+  if (!accessToken && isDemoPreviewMode) {
+    if (editingTemplateOriginalName && editingTemplateOriginalName !== newName) {
+      delete templatesCache[editingTemplateOriginalName];
+    }
+    templatesCache[newName] = items.map(it => ({ content: it.content, days: it.days === "" ? null : Number(it.days) }));
+    if (lastAppliedTemplateName === editingTemplateOriginalName) lastAppliedTemplateName = newName;
+    backToTemplateList();
+    renderTemplatePickerList();
+    alert(`✅ 範本「${newName}」已儲存（範例模式）！`);
+    return;
+  }
+
   if (editingTemplateOriginalName) await deleteTemplateRows(editingTemplateOriginalName);
   if (newName !== editingTemplateOriginalName) await deleteTemplateRows(newName);
 
@@ -2735,6 +3345,12 @@ async function saveTemplateEditor() {
 async function deleteTemplateCompletely(encName) {
   const name = decodeURIComponent(encName);
   if (!confirm(`確定要刪除範本「${name}」嗎？此動作無法復原。`)) return;
+  if (!accessToken && isDemoPreviewMode) {
+    delete templatesCache[name];
+    if (lastAppliedTemplateName === name) { lastAppliedTemplateName = null; updateTemplateQuickSaveHint(); }
+    renderTemplatePickerList();
+    return;
+  }
   await deleteTemplateRows(name);
   if (lastAppliedTemplateName === name) { lastAppliedTemplateName = null; updateTemplateQuickSaveHint(); }
   templatesCache = {};
@@ -2759,6 +3375,12 @@ async function updateAppliedTemplate() {
     }
     return [lastAppliedTemplateName, item.content, days];
   });
+
+  if (!accessToken && isDemoPreviewMode) {
+    templatesCache[lastAppliedTemplateName] = rows.map(r => ({ content: r[1], days: r[2] === "" ? null : Number(r[2]) }));
+    alert(`✅ 範本「${lastAppliedTemplateName}」已更新（範例模式）！`);
+    return;
+  }
 
   await deleteTemplateRows(lastAppliedTemplateName);
   try {
@@ -2795,6 +3417,14 @@ async function promptSaveTemplate() {
     }
     return [templateName, item.content, days];
   });
+
+  if (!accessToken && isDemoPreviewMode) {
+    templatesCache[templateName] = rows.map(r => ({ content: r[1], days: r[2] === "" ? null : Number(r[2]) }));
+    lastAppliedTemplateName = templateName;
+    updateTemplateQuickSaveHint();
+    alert(`✅ 已另存為範本「${templateName}」（範例模式）！`);
+    return;
+  }
 
   try {
     await fetch(`https://sheets.googleapis.com/v4/spreadsheets/${SPREADSHEET_ID}/values/${encodeURIComponent(TEMPLATE_SHEET)}!A:C:append?valueInputOption=USER_ENTERED`, {
@@ -3532,15 +4162,17 @@ async function loadSettingsFromSheets() {
 }
 
 document.getElementById("saveTaskBtn").addEventListener("click", async () => {
-  if (!accessToken) return alert("請先登入！");
+  if (!accessToken && !isDemoPreviewMode) return alert("請先登入！");
 
   const category = document.getElementById("categorySelect").value;
   const vendor = document.getElementById("vendorSelect").value;      
   const assignee = document.getElementById("newTaskAssignee").value; 
   const contact = document.getElementById("contactSelect").value;
   const source = document.getElementById("taskSource").value;        
-  const title = document.getElementById("taskTitle").value;
-  const newTags = document.getElementById("newTaskTags").value.trim();
+  const title = document.getElementById("taskTitle").value.trim();
+  const isProject = !!document.getElementById("taskIsProject")?.checked;
+  const rawTags = document.getElementById("newTaskTags").value.trim();
+  const newTags = setProjectInTags(rawTags, isProject);
   let newDeadline = document.getElementById("newTaskDeadline").value;
   if (newDeadline) newDeadline = newDeadline.replace(/-/g, '/'); 
   const details = document.getElementById("taskDetails").value;
@@ -3551,6 +4183,72 @@ document.getElementById("saveTaskBtn").addEventListener("click", async () => {
   if (isRecurring && !newDeadline) return alert("設定為重複性案件時，要先填「最後期限」，之後才能算出下一期的日期喔！");
   
   if (!title) return alert("任務摘要不能是空的喔！");
+
+  const resetNewTaskForm = () => {
+    document.getElementById("categorySelect").value = "";
+    document.getElementById("vendorSelect").value = "無"; 
+    setComboValue("contactSelect", "");
+    document.getElementById("taskSource").value = ""; 
+    document.getElementById("newTaskAssignee").value = ""; 
+    document.getElementById("newTaskDeadline").value = "";
+    document.getElementById("newTaskTags").value = "";
+    if (document.getElementById("taskIsProject")) document.getElementById("taskIsProject").checked = false;
+    document.getElementById("taskTitle").value = "";
+    document.getElementById("taskDetails").value = "";
+    clearSubtaskRows();
+    document.getElementById("taskIsRecurring").checked = false;
+    document.getElementById("taskRecurOptions").classList.add("hidden");
+  };
+
+  if (!accessToken && isDemoPreviewMode) {
+    const now = new Date();
+    const createdTimeStr = `${now.getFullYear()}/${(now.getMonth()+1).toString().padStart(2,'0')}/${now.getDate().toString().padStart(2,'0')} ${now.getHours().toString().padStart(2,'0')}:${now.getMinutes().toString().padStart(2,'0')}`;
+    const today = new Date();
+    today.setHours(0, 0, 0, 0);
+    const todayStr = `${today.getFullYear()}/${String(today.getMonth() + 1).padStart(2, '0')}/${String(today.getDate()).padStart(2, '0')}`;
+    const nextRowIndex = Math.max(1, ...(allTasksData || []).map(t => t.rowIndex || 1)) + 1;
+    const taskId = `DEMO-${nextRowIndex}`;
+    const newTask = {
+      rowIndex: nextRowIndex,
+      status: "待處理",
+      category,
+      contact,
+      source,
+      title,
+      deadline: newDeadline,
+      lastUpdate: createdTimeStr,
+      historyLog: `[${createdTimeStr}] 案件建立（狀態：待處理）`,
+      tags: newTags,
+      vendor: vendor || "無",
+      assignee,
+      taskId,
+      recurFreq,
+      isUrgent: (newDeadline !== "" && newDeadline <= todayStr),
+      isVoid: false,
+      isThisWeek: false
+    };
+    allTasksData.push(newTask);
+    const draftSteps = getSubtaskRowsData();
+    draftSteps.forEach(s => {
+      allSubtasksData.push({
+        rowIndex: demoSubtaskRowSeq++,
+        caseId: taskId,
+        content: s.content,
+        deadline: s.deadline || "",
+        done: false,
+        createdAt: createdTimeStr
+      });
+    });
+    if (isProject && typeof expandedProjectIds !== "undefined") {
+      expandedProjectIds.add(nextRowIndex);
+    }
+    resetNewTaskForm();
+    modal.classList.add("hidden");
+    refreshDashboardCountersAndGantt();
+    renderTable();
+    renderDueSubtasksFromCache();
+    return;
+  }
 
   const btn = document.getElementById("saveTaskBtn");
   btn.textContent = "儲存中...";
@@ -3582,19 +4280,7 @@ document.getElementById("saveTaskBtn").addEventListener("click", async () => {
       if (taskId) await saveSubtasksForNewCase(taskId, displayTitle);
 
       alert("✅ 案件儲存成功！已同步至 Google Tasks。");
-      document.getElementById("categorySelect").value = "";
-      document.getElementById("vendorSelect").value = "無"; 
-      setComboValue("contactSelect", "");
-      document.getElementById("taskSource").value = ""; 
-      document.getElementById("newTaskAssignee").value = ""; 
-      document.getElementById("newTaskDeadline").value = "";
-      document.getElementById("newTaskTags").value = "";
-      document.getElementById("taskTitle").value = "";
-      document.getElementById("taskDetails").value = "";
-      clearSubtaskRows();
-      document.getElementById("taskIsRecurring").checked = false;
-      document.getElementById("taskRecurOptions").classList.add("hidden");
-      
+      resetNewTaskForm();
       modal.classList.add("hidden");
       loadTasksFromSheets(); 
     } else {
@@ -3607,6 +4293,23 @@ document.getElementById("saveTaskBtn").addEventListener("click", async () => {
     btn.disabled = false;
   }
 });
+
+function refreshDashboardCountersAndGantt() {
+  let urgentCount = 0, todoCount = 0, doingCount = 0, waitingCount = 0;
+  const ganttItems = [];
+  (allTasksData || []).forEach(t => {
+    if (t.status.includes("待處理")) todoCount++;
+    if (t.status.includes("進行中")) doingCount++;
+    if (t.status.includes("卡關") || t.status.includes("等回覆")) waitingCount++;
+    if (t.isUrgent) urgentCount++;
+    if (t.deadline !== "") ganttItems.push({ title: t.title, deadline: t.deadline, status: t.status });
+  });
+  if (document.getElementById("countUrgent")) document.getElementById("countUrgent").textContent = urgentCount;
+  if (document.getElementById("countTodo")) document.getElementById("countTodo").textContent = todoCount;
+  if (document.getElementById("countDoing")) document.getElementById("countDoing").textContent = doingCount;
+  if (document.getElementById("countWaiting")) document.getElementById("countWaiting").textContent = waitingCount;
+  renderGanttChart(ganttItems);
+}
 
 async function loadTasksFromSheets() {
   try {
@@ -3622,8 +4325,11 @@ async function loadTasksFromSheets() {
 
     if (!data.values || data.values.length === 0) {
       allTasksData = [];
-      tbody.innerHTML = '<tr><td colspan="12" class="px-6 py-10 text-center text-slate-400">目前沒有任何案件！</td></tr>';
+      allSubtasksData = [];
+      tbody.innerHTML = '<tr><td colspan="11" class="px-6 py-10 text-center text-slate-400">目前沒有任何案件！</td></tr>';
       renderGanttChart([]);
+      renderDueSubtasksFromCache();
+      if (typeof renderActiveWorkspace === "function") renderActiveWorkspace();
       return;
     }
 
@@ -3697,24 +4403,10 @@ async function loadTasksFromSheets() {
     const sortIcon = document.getElementById('sort-deadline');
     if (sortIcon) sortIcon.textContent = " ▲";
 
-    let urgentCount = 0, todoCount = 0, doingCount = 0, waitingCount = 0;
-    const ganttItems = [];
-    allTasksData.forEach(t => {
-      if (t.status.includes("待處理")) todoCount++;
-      if (t.status.includes("進行中")) doingCount++;
-      if (t.status.includes("卡關") || t.status.includes("等回覆")) waitingCount++;
-      if (t.isUrgent) urgentCount++; 
-      if (t.deadline !== "") ganttItems.push({ title: t.title, deadline: t.deadline, status: t.status });
-    });
-    
-    if (document.getElementById("countUrgent")) document.getElementById("countUrgent").textContent = urgentCount;
-    if (document.getElementById("countTodo")) document.getElementById("countTodo").textContent = todoCount;
-    if (document.getElementById("countDoing")) document.getElementById("countDoing").textContent = doingCount;
-    if (document.getElementById("countWaiting")) document.getElementById("countWaiting").textContent = waitingCount;
-
-    renderGanttChart(ganttItems);
+    await loadAllSubtasks();
+    refreshDashboardCountersAndGantt();
     renderTable();
-    loadDueSubtasksWidget(); // 💡 主表格資料重新整理後，子項目待辦提醒也跟著更新
+    renderDueSubtasksFromCache(); // 💡 主表格與子項目快取載入完成後更新到期提醒
 
   } catch (error) {
     console.error("載入失敗:", error);
@@ -3775,7 +4467,7 @@ function renderTable() {
 
   if (allTasksData.length === 0) {
     tbody.innerHTML = '<tr><td colspan="11" class="px-6 py-12 text-center text-slate-400">目前沒有任何案件</td></tr>';
-    renderViewLayout();
+    renderActiveWorkspace();
     return;
   }
 
@@ -3795,12 +4487,13 @@ function renderTable() {
     else if (task.status.includes("結案")) statusColor = "bg-emerald-100 text-emerald-700";
 
     const isStarred = hasImportantTag(task.tags);
+    const isProj = hasProjectTag(task.tags);
     let tagsHtml = "";
     if (task.tags) {
       tagsHtml = task.tags
         .split(/[,，]/)
         .map(t => t.trim())
-        .filter(t => t && t !== IMPORTANT_TAG)
+        .filter(t => t && t !== IMPORTANT_TAG && !isProjectTag(t))
         .map(tagText => `<span onclick="event.stopPropagation(); filterByTag('${encodeURIComponent(tagText)}')" class="inline-block transition cursor-pointer">${escapeHtml(tagText)}</span>`)
         .join('');
     }
@@ -3821,7 +4514,7 @@ function renderTable() {
     return `
       <tr onclick="openTaskDetail(${task.rowIndex}, '${escapeHtml(task.status)}', '${encLog}', '${encTags}', '${encCat}', '${encVendor}', '${encContact}', '${encSource}', '${encDeadline}', '${encAssignee}', '${encTitle}', '${encTaskId}', '${encRecur}')"
           class="hover:bg-slate-50 transition table-row-item" 
-          data-row-index="${task.rowIndex}" data-date-bucket="${dateBucket}"
+          data-row-index="${task.rowIndex}" data-date-bucket="${dateBucket}" data-is-project="${isProj ? 'yes' : 'no'}"
           data-status="${escapeHtml(task.status)}" data-urgent="${task.isUrgent ? 'yes' : 'no'}" 
           data-category="${escapeHtml(task.category)}" data-vendor="${escapeHtml(task.vendor)}" 
           data-assignee="${escapeHtml(task.assignee)}" data-tags="${escapeHtml(task.tags)}"
@@ -3831,7 +4524,7 @@ function renderTable() {
         <td class="w-9 pl-3 pr-1 py-2.5 text-center whitespace-nowrap" data-col="star">
           <button type="button" onclick="event.stopPropagation(); toggleImportant(${task.rowIndex})" class="row-star-btn ${isStarred ? 'is-starred' : ''}" title="${isStarred ? '取消重要標記' : '標為重要（匯出週報）'}">${isStarred ? '★' : '☆'}</button>
         </td>
-        <td class="px-4 py-2.5" data-col="title">${escapeHtml(task.title)}</td>
+        <td class="px-4 py-2.5" data-col="title">${isProj ? `<span class="type-pill is-project hidden" data-role="project-pill">需求案</span>` : ''}${escapeHtml(task.title)}</td>
         <td class="px-4 py-2.5 whitespace-nowrap" data-col="category">${escapeHtml(task.category || '—')}</td>
         <td class="px-4 py-2.5 whitespace-nowrap" data-col="vendor">${escapeHtml(task.vendor === '無' ? '內部' : (task.vendor || '—'))}</td>
         <td class="px-4 py-2.5 whitespace-nowrap" data-col="status"><span class="px-2 py-0.5 rounded text-xs font-medium ${statusColor}">${escapeHtml(task.status)}</span></td>
@@ -3886,7 +4579,7 @@ function reapplySort() {
 
   rows.forEach(r => tbody.appendChild(r));
   updateSortArrows();
-  renderViewLayout(); // 重新依目前檢視模式（全部列表或分組摺疊列表）編排畫面
+  renderActiveWorkspace(); // 重新依目前視角編排畫面
 }
 
 function updateSortArrows() {
@@ -4035,48 +4728,54 @@ function toggleDueSubtasksSection() {
 }
 
 async function loadDueSubtasksWidget() {
+  if (accessToken) {
+    await loadAllSubtasks();
+  }
+  renderDueSubtasksFromCache();
+  if (typeof renderActiveWorkspace === "function") renderActiveWorkspace();
+}
+
+function renderDueSubtasksFromCache() {
   const sec = document.getElementById('dueSubtasksSection');
   const wrap = document.getElementById('dueSubtasksList');
   if (!wrap) return;
-  if (!accessToken) {
-    if (sec && !isDemoPreviewMode) sec.classList.add('hidden');
+
+  // 在「日期總覽」視角中已全域合流所有未完成且有期限的步驟，隱藏上方重複提醒列
+  if (typeof activeWorkspace !== 'undefined' && activeWorkspace === 'date') {
+    if (sec) sec.classList.add('hidden');
     return;
   }
 
-  try {
-    const res = await fetch(`https://sheets.googleapis.com/v4/spreadsheets/${SPREADSHEET_ID}/values/${encodeURIComponent(SUBTASK_SHEET)}!A2:E`, {
-      headers: { Authorization: `Bearer ${accessToken}` }
-    });
-    const data = await res.json();
-
-    const now = new Date();
-    const todayStr = `${now.getFullYear()}/${(now.getMonth()+1).toString().padStart(2,'0')}/${now.getDate().toString().padStart(2,'0')}`;
-
-    const items = [];
-    (data.values || []).forEach((row, i) => {
-      const caseId = row[0], content = row[1], deadline = row[2] || '';
-      const done = (row[3] || '').toString().toUpperCase() === 'TRUE';
-      if (!caseId || !content || done || !deadline) return;
-      if (deadline > todayStr) return;
-
-      const task = (allTasksData || []).find(t => t.taskId === caseId);
-      if (task && task.status.includes('結案')) return;
-
-      items.push({
-        rowIndex: i + 2,
-        caseId,
-        content,
-        deadline,
-        isOverdue: deadline < todayStr,
-        caseTitle: task ? task.title : '(案件已刪除或找不到)'
-      });
-    });
-
-    items.sort((a, b) => (a.deadline < b.deadline ? -1 : (a.deadline > b.deadline ? 1 : 0)));
-    renderDueSubtasksList(items);
-  } catch (err) {
-    console.error('載入待辦子項目失敗:', err);
+  if (!accessToken && !isDemoPreviewMode) {
+    if (sec) sec.classList.add('hidden');
+    wrap.innerHTML = '';
+    return;
   }
+
+  const now = new Date();
+  now.setHours(0, 0, 0, 0);
+  const todayStr = `${now.getFullYear()}/${(now.getMonth()+1).toString().padStart(2,'0')}/${now.getDate().toString().padStart(2,'0')}`;
+
+  const items = [];
+  (allSubtasksData || []).forEach(sub => {
+    if (!sub.caseId || !sub.content || sub.done || !sub.deadline) return;
+    if (sub.deadline > todayStr) return;
+
+    const task = (allTasksData || []).find(t => t.taskId === sub.caseId);
+    if (task && task.status.includes('結案')) return;
+
+    items.push({
+      rowIndex: sub.rowIndex,
+      caseId: sub.caseId,
+      content: sub.content,
+      deadline: sub.deadline,
+      isOverdue: sub.deadline < todayStr,
+      caseTitle: task ? task.title : '(案件已刪除或找不到)'
+    });
+  });
+
+  items.sort((a, b) => (a.deadline < b.deadline ? -1 : (a.deadline > b.deadline ? 1 : 0)));
+  renderDueSubtasksList(items);
 }
 
 function renderDueSubtasksList(items) {
@@ -4085,9 +4784,9 @@ function renderDueSubtasksList(items) {
   const countEl = document.getElementById('dueSubtasksCount');
   if (!wrap) return;
 
-  if (!items || items.length === 0) {
+  if (!items || items.length === 0 || (typeof activeWorkspace !== 'undefined' && activeWorkspace === 'date')) {
     if (sec) sec.classList.add('hidden');
-    wrap.innerHTML = '';
+    if (!items || items.length === 0) wrap.innerHTML = '';
     return;
   }
 
@@ -4108,16 +4807,7 @@ function renderDueSubtasksList(items) {
 async function markDueSubtaskDone(rowIndex, checkboxEl) {
   const row = checkboxEl.closest('div');
   if (row) row.classList.add('opacity-40', 'line-through');
-  try {
-    await fetch(`https://sheets.googleapis.com/v4/spreadsheets/${SPREADSHEET_ID}/values/${encodeURIComponent(SUBTASK_SHEET)}!D${rowIndex}?valueInputOption=USER_ENTERED`, {
-      method: 'PUT',
-      headers: { 'Authorization': `Bearer ${accessToken}`, 'Content-Type': 'application/json' },
-      body: JSON.stringify({ values: [['TRUE']] })
-    });
-    setTimeout(() => loadDueSubtasksWidget(), 400);
-  } catch (err) {
-    console.error('更新子項目完成狀態失敗:', err);
-  }
+  await toggleGlobalSubtaskDone(rowIndex, true);
 }
 
 // 從子項目提醒清單點案件標題，直接開啟該案件的「案件處理」Modal
@@ -4134,13 +4824,22 @@ function openTaskDetailByTaskId(encTaskId) {
   );
 }
 
-// ===== ⭐ 重要標註（以標籤「⭐重要」儲存在案件總表 K 欄，不改試算表結構）=====
+// ===== ⭐ 重要標註 & 📌 需求案標註（皆儲存於案件總表 K 欄標籤，不改試算表結構）=====
 const IMPORTANT_TAG = '⭐重要';
+const PROJECT_TAG = '需求案';
 function splitTags(str) { return (str || '').split(/[,，]/).map(t => t.trim()).filter(Boolean); }
 function hasImportantTag(str) { return splitTags(str).includes(IMPORTANT_TAG); }
+function isProjectTag(tag) { return tag === PROJECT_TAG || tag === '📌需求案'; }
+function hasProjectTag(str) { return splitTags(str).some(isProjectTag); }
+function isSystemTag(tag) { return tag === IMPORTANT_TAG || isProjectTag(tag); }
 function setImportantInTags(str, on) {
   const list = splitTags(str).filter(t => t !== IMPORTANT_TAG);
   if (on) list.unshift(IMPORTANT_TAG);
+  return list.join(', ');
+}
+function setProjectInTags(str, on) {
+  const list = splitTags(str).filter(t => !isProjectTag(t));
+  if (on) list.push(PROJECT_TAG);
   return list.join(', ');
 }
 (function bindImportantSync() {
@@ -4148,6 +4847,12 @@ function setImportantInTags(str, on) {
   if (!chk || !inp) return;
   chk.addEventListener('change', () => { inp.value = setImportantInTags(inp.value, chk.checked); });
   inp.addEventListener('input', () => { chk.checked = hasImportantTag(inp.value); });
+})();
+(function bindProjectSync() {
+  const chk = document.getElementById('detailIsProject'), inp = document.getElementById('detailTags');
+  if (!chk || !inp) return;
+  chk.addEventListener('change', () => { inp.value = setProjectInTags(inp.value, chk.checked); });
+  inp.addEventListener('input', () => { chk.checked = hasProjectTag(inp.value); });
 })();
 async function toggleImportant(rowIndex) {
   const t = (allTasksData || []).find(x => x.rowIndex === rowIndex);
@@ -4186,7 +4891,7 @@ function wpBuildCard(t) {
     t.category && `專案類別：${t.category}`,
     t.contact && `聯絡人：${t.contact}`,
     t.source && `任務來源：${t.source}`,
-    splitTags(t.tags).filter(x => x !== IMPORTANT_TAG).length && `標籤：${splitTags(t.tags).filter(x => x !== IMPORTANT_TAG).join('、')}`,
+    splitTags(t.tags).filter(x => !isSystemTag(x)).length && `標籤：${splitTags(t.tags).filter(x => !isSystemTag(x)).join('、')}`,
     lastLog && `最近進度：${lastLog}`
   ].filter(Boolean).join('\n');
   return {
@@ -4536,6 +5241,8 @@ function openTaskDetail(rowIndex, status, logEnc, tagsEnc, catEnc, vendorEnc, co
   document.getElementById("detailNoteDeadline").value = ""; // 💡 每次打開清空備註期限
   document.getElementById("detailTags").value = tagsEnc ? decodeURIComponent(tagsEnc) : ""; 
   document.getElementById("detailImportant").checked = hasImportantTag(document.getElementById("detailTags").value);
+  const detailProjChk = document.getElementById("detailIsProject");
+  if (detailProjChk) detailProjChk.checked = hasProjectTag(document.getElementById("detailTags").value);
   
   document.getElementById("detailCategory").value = decodeURIComponent(catEnc);
   document.getElementById("detailVendor").value = decodeURIComponent(vendorEnc);
@@ -4639,6 +5346,8 @@ async function updateTaskDetailAPI(rowIndex, newStatus, oldStatus, note, current
         target.lastUpdate = timeString;
         target.historyLog = updatedLog;
         target.isUrgent = (deadline !== "" && deadline <= todayStr && !newStatus.includes("結案"));
+        refreshDashboardCountersAndGantt();
+        renderDueSubtasksFromCache();
         renderTable();
       }
       return;
@@ -4698,6 +5407,8 @@ async function deleteTask(rowIndex, logEncoded, taskIdEnc) {
 
   if (!accessToken && isDemoPreviewMode) {
     allTasksData = (allTasksData || []).filter(t => t.rowIndex !== rowIndex);
+    refreshDashboardCountersAndGantt();
+    renderDueSubtasksFromCache();
     renderTable();
     return true;
   }
@@ -4759,9 +5470,13 @@ async function updateSheetData(rowIndex, newStatus, currentLog, taskId) {
 let dashboardFilter = null;
 let activeTagFilter = null;
 
-// 💡 分組檢視狀態：'none' (全部) | 'date' (日期) | 'category' (種類) | 'vendor' (廠商)
-let groupByMode = 'none';
+// 💡 Plan A 三視角狀態：'tasks' (日常雜事) | 'projects' (需求案) | 'date' (日期總覽全域合流)
+let activeWorkspace = 'tasks';
+let listGroupBy = 'none';       // 'none' | 'category' | 'vendor'（套用於日常雜事與需求案）
+let dateScopeFilter = 'all';    // 'all' | 'tasks' | 'projects'（僅套用於日期總覽）
+const expandedProjectIds = new Set();
 let currentRenderedGroupKeys = [];
+let currentVisibleProjectsIds = [];
 let isDemoPreviewMode = false;
 
 const collapsedGroupsStore = {
@@ -4770,12 +5485,23 @@ const collapsedGroupsStore = {
   vendor: new Set()
 };
 
-(function loadGroupingStateFromStorage() {
+(function loadWorkspaceStateFromStorage() {
   try {
-    const savedMode = localStorage.getItem('taskGroupByMode');
-    if (['none', 'date', 'category', 'vendor'].includes(savedMode)) {
-      groupByMode = savedMode;
+    const legacyMode = localStorage.getItem('taskGroupByMode');
+    const savedWs = localStorage.getItem('taskActiveWorkspace');
+    if (['tasks', 'projects', 'date'].includes(savedWs)) {
+      activeWorkspace = savedWs;
+    } else if (legacyMode === 'date') {
+      activeWorkspace = 'date';
     }
+
+    const savedListGroup = localStorage.getItem('taskListGroupBy');
+    if (['none', 'category', 'vendor'].includes(savedListGroup)) {
+      listGroupBy = savedListGroup;
+    } else if (['category', 'vendor'].includes(legacyMode)) {
+      listGroupBy = legacyMode;
+    }
+
     const savedCollapsed = JSON.parse(localStorage.getItem('taskCollapsedGroups_v1') || '{}');
     ['date', 'category', 'vendor'].forEach(mode => {
       if (Array.isArray(savedCollapsed[mode])) {
@@ -4796,23 +5522,67 @@ function persistCollapsedGroups() {
   } catch (e) {}
 }
 
-function initGroupByModeUI() {
-  document.querySelectorAll('[data-group-mode]').forEach(btn => {
-    btn.classList.toggle('is-active', btn.dataset.groupMode === groupByMode);
+function getActiveCollapseBucketKey() {
+  if (activeWorkspace === 'date') return 'date';
+  return listGroupBy === 'none' ? null : listGroupBy;
+}
+
+function initWorkspaceUI() {
+  document.querySelectorAll('[data-workspace]').forEach(btn => {
+    const active = btn.dataset.workspace === activeWorkspace;
+    btn.classList.toggle('is-active', active);
+    btn.setAttribute('aria-selected', active ? 'true' : 'false');
   });
+
+  const subGroupWrap = document.getElementById('subGroupSegWrap');
+  const dateScopeWrap = document.getElementById('dateScopeSegWrap');
+  if (subGroupWrap) subGroupWrap.classList.toggle('hidden', activeWorkspace === 'date');
+  if (dateScopeWrap) dateScopeWrap.classList.toggle('hidden', activeWorkspace !== 'date');
+
+  document.querySelectorAll('[data-group-mode]').forEach(btn => {
+    btn.classList.toggle('is-active', btn.dataset.groupMode === listGroupBy);
+  });
+  document.querySelectorAll('[data-date-scope]').forEach(btn => {
+    btn.classList.toggle('is-active', btn.dataset.dateScope === dateScopeFilter);
+  });
+
+  const showCollapse = (activeWorkspace === 'date') || (listGroupBy !== 'none');
   const controls = document.getElementById('groupCollapseControls');
   if (controls) {
-    controls.classList.toggle('hidden', groupByMode === 'none');
-    controls.classList.toggle('flex', groupByMode !== 'none');
+    controls.classList.toggle('hidden', !showCollapse);
+    controls.classList.toggle('flex', showCollapse);
+  }
+
+  const expandProjBtn = document.getElementById('expandAllProjectsBtn');
+  if (expandProjBtn) {
+    expandProjBtn.classList.toggle('hidden', activeWorkspace !== 'projects');
   }
 }
 
-function setGroupByMode(mode) {
-  if (!['none', 'date', 'category', 'vendor'].includes(mode)) return;
-  groupByMode = mode;
-  try { localStorage.setItem('taskGroupByMode', mode); } catch (e) {}
-  initGroupByModeUI();
-  renderViewLayout();
+function setWorkspace(ws) {
+  if (!['tasks', 'projects', 'date'].includes(ws)) return;
+  activeWorkspace = ws;
+  currentPage = 1;
+  try { localStorage.setItem('taskActiveWorkspace', ws); } catch (e) {}
+  initWorkspaceUI();
+  renderDueSubtasksFromCache();
+  renderActiveWorkspace();
+}
+
+function setListGroupBy(mode) {
+  if (!['none', 'category', 'vendor'].includes(mode)) return;
+  listGroupBy = mode;
+  currentPage = 1;
+  try { localStorage.setItem('taskListGroupBy', mode); } catch (e) {}
+  initWorkspaceUI();
+  renderActiveWorkspace();
+}
+
+function setDateScopeFilter(scope) {
+  if (!['all', 'tasks', 'projects'].includes(scope)) return;
+  dateScopeFilter = scope;
+  initWorkspaceUI();
+  renderActiveWorkspace();
 }
 
 function isGroupCollapsed(mode, key) {
@@ -4822,16 +5592,18 @@ function isGroupCollapsed(mode, key) {
 
 function toggleGroupCollapse(encKey) {
   const key = decodeURIComponent(encKey);
-  const set = collapsedGroupsStore[groupByMode];
+  const bucketKey = getActiveCollapseBucketKey();
+  const set = bucketKey ? collapsedGroupsStore[bucketKey] : null;
   if (!set) return;
   if (set.has(key)) set.delete(key);
   else set.add(key);
   persistCollapsedGroups();
-  renderViewLayout();
+  renderActiveWorkspace();
 }
 
 function setAllGroupsCollapsed(collapse) {
-  const set = collapsedGroupsStore[groupByMode];
+  const bucketKey = getActiveCollapseBucketKey();
+  const set = bucketKey ? collapsedGroupsStore[bucketKey] : null;
   if (!set) return;
   if (collapse) {
     currentRenderedGroupKeys.forEach(k => set.add(k));
@@ -4839,73 +5611,167 @@ function setAllGroupsCollapsed(collapse) {
     set.clear();
   }
   persistCollapsedGroups();
-  renderViewLayout();
+  renderActiveWorkspace();
 }
 
 function toggleAllGroupsCollapsed() {
-  const set = collapsedGroupsStore[groupByMode];
+  const bucketKey = getActiveCollapseBucketKey();
+  const set = bucketKey ? collapsedGroupsStore[bucketKey] : null;
   if (!set || currentRenderedGroupKeys.length === 0) return;
   const allCollapsed = currentRenderedGroupKeys.every(k => set.has(k));
   setAllGroupsCollapsed(!allCollapsed);
 }
 
+function toggleProjectExpanded(rowIndex) {
+  if (expandedProjectIds.has(rowIndex)) expandedProjectIds.delete(rowIndex);
+  else expandedProjectIds.add(rowIndex);
+  renderActiveWorkspace();
+}
+
+function toggleAllProjectsExpanded() {
+  if (currentVisibleProjectsIds.length === 0) return;
+  const allExpanded = currentVisibleProjectsIds.every(id => expandedProjectIds.has(id));
+  if (allExpanded) {
+    currentVisibleProjectsIds.forEach(id => expandedProjectIds.delete(id));
+  } else {
+    currentVisibleProjectsIds.forEach(id => expandedProjectIds.add(id));
+  }
+  renderActiveWorkspace();
+}
+
+async function addSubtaskFromProjectCard(rowIndex) {
+  const textEl = document.getElementById(`projStepInput-${rowIndex}`);
+  const dateEl = document.getElementById(`projStepDate-${rowIndex}`);
+  if (!textEl) return;
+  const content = textEl.value.trim();
+  if (!content) return;
+
+  const task = (allTasksData || []).find(t => t.rowIndex === rowIndex);
+  if (!task) return;
+  const caseId = await ensureCaseTaskId(task);
+  if (!caseId) { alert("請先登入 Google 帳號後再新增步驟。"); return; }
+
+  const deadlineSlash = dateEl && dateEl.value ? dateEl.value.replace(/-/g, '/') : "";
+  const parentTitle = task.category ? `[${task.category}] ${task.title}` : task.title;
+  expandedProjectIds.add(rowIndex);
+  await addGlobalSubtask(caseId, content, deadlineSlash, parentTitle);
+}
+
+function getCurrentFilterState() {
+  const checkedStatuses = Array.from(document.querySelectorAll('.filter-status-cb:checked')).map(cb => cb.value);
+  const checkedCategories = Array.from(document.querySelectorAll('.filter-category-cb:checked')).map(cb => cb.value);
+  const checkedVendors = Array.from(document.querySelectorAll('.filter-vendor-cb:checked')).map(cb => cb.value);
+  const checkedAssignees = Array.from(document.querySelectorAll('.filter-assignee-cb:checked')).map(cb => cb.value);
+  const allCategoriesChecked = checkedCategories.length === document.querySelectorAll('.filter-category-cb').length;
+  const allVendorsChecked = checkedVendors.length === document.querySelectorAll('.filter-vendor-cb').length;
+  const allAssigneesChecked = checkedAssignees.length === document.querySelectorAll('.filter-assignee-cb').length;
+  const titleSearchEl = document.getElementById('titleSearchInput');
+  const titleKeyword = titleSearchEl ? titleSearchEl.value.trim().toLowerCase() : "";
+  return {
+    checkedStatuses, checkedCategories, checkedVendors, checkedAssignees,
+    allCategoriesChecked, allVendorsChecked, allAssigneesChecked,
+    titleKeyword, activeTagFilter, dashboardFilter
+  };
+}
+
+function doesTaskMatchBaseFilters(task, fs) {
+  if (!task) return false;
+  const state = fs || getCurrentFilterState();
+  const statusText = task.status || "";
+  const categoryText = task.category || "";
+  const vendorText = task.vendor || "無";
+  const assigneeText = task.assignee || "";
+  const tagsText = task.tags || "";
+  const titleText = task.title || "";
+  const isUrgent = !!task.isUrgent;
+
+  const matchStatus = state.checkedStatuses.some(s => statusText.includes(s));
+  const matchCategory = state.allCategoriesChecked || state.checkedCategories.includes(categoryText);
+  const matchVendor = state.allVendorsChecked || state.checkedVendors.includes(vendorText);
+  const matchAssignee = state.allAssigneesChecked || state.checkedAssignees.includes(assigneeText);
+  const matchTag = !state.activeTagFilter || tagsText.split(/[,，]/).map(t => t.trim()).includes(state.activeTagFilter);
+  const matchTitle = !state.titleKeyword || titleText.toLowerCase().includes(state.titleKeyword);
+
+  let matchDashboard = true;
+  if (state.dashboardFilter === '急件') matchDashboard = isUrgent;
+  else if (state.dashboardFilter === '待處理') matchDashboard = statusText.includes('待處理');
+  else if (state.dashboardFilter === '進行中') matchDashboard = statusText.includes('進行中');
+  else if (state.dashboardFilter === '卡關') matchDashboard = statusText.includes('卡關') || statusText.includes('等回覆');
+
+  return matchStatus && matchCategory && matchVendor && matchAssignee && matchTag && matchTitle && matchDashboard;
+}
+
+function updateWorkspaceTabCounts(fs) {
+  const state = fs || getCurrentFilterState();
+  let taskCount = 0;
+  let projCount = 0;
+  const matchingByCaseId = new Map();
+
+  (allTasksData || []).forEach(t => {
+    if (!doesTaskMatchBaseFilters(t, state)) return;
+    if (hasProjectTag(t.tags)) projCount++;
+    else taskCount++;
+    if (t.taskId && !t.status.includes('結案')) {
+      matchingByCaseId.set(t.taskId, t);
+    }
+  });
+
+  let datedSubtaskCount = 0;
+  (allSubtasksData || []).forEach(sub => {
+    if (sub.done || !sub.deadline || !sub.caseId) return;
+    if (matchingByCaseId.has(sub.caseId)) datedSubtaskCount++;
+  });
+
+  const elTasks = document.getElementById('wsCount-tasks');
+  const elProjects = document.getElementById('wsCount-projects');
+  const elDate = document.getElementById('wsCount-date');
+  if (elTasks) elTasks.textContent = taskCount;
+  if (elProjects) elProjects.textContent = projCount;
+  if (elDate) elDate.textContent = taskCount + projCount + datedSubtaskCount;
+}
+
 function syncRedundantColumnsByGroupMode() {
+  const hideVendor = (activeWorkspace !== 'date') && (listGroupBy === 'vendor');
+  const hideCategory = (activeWorkspace !== 'date') && (listGroupBy === 'category');
   document.querySelectorAll('[data-col="vendor"]').forEach(el => {
-    el.classList.toggle('group-col-hidden', groupByMode === 'vendor');
+    el.classList.toggle('group-col-hidden', hideVendor);
   });
   document.querySelectorAll('[data-col="category"]').forEach(el => {
-    el.classList.toggle('group-col-hidden', groupByMode === 'category');
+    el.classList.toggle('group-col-hidden', hideCategory);
   });
 }
 
-function buildTaskGroups(matchingRows, mode) {
-  if (mode === 'date') {
-    const bucketDefs = [
-      { key: 'overdue', label: '已逾期', tone: 'red' },
-      { key: 'today', label: '今日到期', tone: 'gold' },
-      { key: 'this_week', label: '本週到期', tone: 'cyan' },
-      { key: 'upcoming', label: '下週及未來', tone: 'blue' },
-      { key: 'no_deadline', label: '未設期限', tone: 'muted' },
-      { key: 'closed', label: '已結案', tone: 'green' }
-    ];
-    const map = new Map(bucketDefs.map(b => [b.key, []]));
-    matchingRows.forEach(row => {
-      const bKey = row.dataset.dateBucket || computeDateBucket(row.dataset.sortDeadline || '', row.dataset.status || '');
-      if (!map.has(bKey)) map.set(bKey, []);
-      map.get(bKey).push(row);
-    });
-    return bucketDefs
-      .map(def => ({ ...def, rows: map.get(def.key) || [] }))
-      .filter(g => g.rows.length > 0);
-  }
+function getTodaySlashString() {
+  const d = new Date();
+  return `${d.getFullYear()}/${String(d.getMonth() + 1).padStart(2, '0')}/${String(d.getDate()).padStart(2, '0')}`;
+}
+
+function buildTaskGroups(items, mode, isDomRows = true) {
+  const getField = (item, key) => {
+    if (isDomRows) return item.dataset[key] || '';
+    return item[key] || '';
+  };
 
   if (mode === 'vendor') {
     const preferredOrder = ['DMS', '三商', '迪堡多富', '國眾'];
     const map = new Map();
-    matchingRows.forEach(row => {
-      const v = (row.dataset.vendor || '無').trim() || '無';
+    items.forEach(item => {
+      const v = (getField(item, 'vendor') || '無').trim() || '無';
       if (!map.has(v)) map.set(v, []);
-      map.get(v).push(row);
+      map.get(v).push(item);
     });
-
     const allKeys = Array.from(map.keys());
     const orderedKeys = [
       ...preferredOrder.filter(k => map.has(k)),
       ...allKeys.filter(k => !preferredOrder.includes(k) && k !== '無').sort((a, b) => a.localeCompare(b, 'zh-Hant')),
       ...(map.has('無') ? ['無'] : [])
     ];
-
     return orderedKeys.map(k => {
       const rows = map.get(k) || [];
-      const hasOverdue = rows.some(r => r.dataset.dateBucket === 'overdue');
-      const hasToday = rows.some(r => r.dataset.dateBucket === 'today');
+      const hasOverdue = rows.some(r => getField(r, 'dateBucket') === 'overdue');
+      const hasToday = rows.some(r => getField(r, 'dateBucket') === 'today');
       const tone = hasOverdue ? 'red' : (hasToday ? 'gold' : (k === '無' ? 'muted' : 'blue'));
-      return {
-        key: k,
-        label: k === '無' ? '內部處理' : k,
-        tone,
-        rows
-      };
+      return { key: k, label: k === '無' ? '內部處理' : k, tone, rows };
     });
   }
 
@@ -4915,59 +5781,142 @@ function buildTaskGroups(matchingRows, mode) {
       .filter(v => v && v !== '載入中...');
     const UNCAT = '未分類';
     const map = new Map();
-    matchingRows.forEach(row => {
-      const c = (row.dataset.category || '').trim() || UNCAT;
+    items.forEach(item => {
+      const c = (getField(item, 'category') || '').trim() || UNCAT;
       if (!map.has(c)) map.set(c, []);
-      map.get(c).push(row);
+      map.get(c).push(item);
     });
-
     const allKeys = Array.from(map.keys());
     const orderedKeys = [
       ...settingCats.filter(k => map.has(k)),
       ...allKeys.filter(k => !settingCats.includes(k) && k !== UNCAT).sort((a, b) => a.localeCompare(b, 'zh-Hant')),
       ...(map.has(UNCAT) ? [UNCAT] : [])
     ];
-
     return orderedKeys.map(k => {
       const rows = map.get(k) || [];
-      const hasOverdue = rows.some(r => r.dataset.dateBucket === 'overdue');
-      const hasToday = rows.some(r => r.dataset.dateBucket === 'today');
+      const hasOverdue = rows.some(r => getField(r, 'dateBucket') === 'overdue');
+      const hasToday = rows.some(r => getField(r, 'dateBucket') === 'today');
       const tone = hasOverdue ? 'red' : (hasToday ? 'gold' : (k === UNCAT ? 'muted' : 'cyan'));
-      return {
-        key: k,
-        label: k,
-        tone,
-        rows
-      };
+      return { key: k, label: k, tone, rows };
     });
   }
 
   return [];
 }
 
-function renderViewLayout() {
+function openTaskDetailFromRow(rowIndex) {
+  const task = (allTasksData || []).find(t => t.rowIndex === rowIndex);
+  if (!task) return;
+  openTaskDetail(
+    task.rowIndex, task.status,
+    encodeURIComponent(task.historyLog), encodeURIComponent(task.tags), encodeURIComponent(task.category),
+    encodeURIComponent(task.vendor), encodeURIComponent(task.contact), encodeURIComponent(task.source),
+    encodeURIComponent(task.deadline), encodeURIComponent(task.assignee), encodeURIComponent(task.title),
+    encodeURIComponent(task.taskId), encodeURIComponent(task.recurFreq || '')
+  );
+}
+
+function buildDateSubtaskTr(sub, parentTask, todayStr) {
+  const lastUpdateTh = document.querySelector('th[data-col="lastupdate"]');
+  const contactTh = document.querySelector('th[data-col="contact"]');
+  const sourceTh = document.querySelector('th[data-col="source"]');
+  const lastUpdateHiddenClass = (!lastUpdateTh || lastUpdateTh.classList.contains('hidden')) ? 'hidden' : '';
+  const contactHiddenClass = (!contactTh || contactTh.classList.contains('hidden')) ? 'hidden' : '';
+  const sourceHiddenClass = (!sourceTh || sourceTh.classList.contains('hidden')) ? 'hidden' : '';
+
+  const isOverdue = sub.deadline && sub.deadline < todayStr;
+  const isToday = sub.deadline && sub.deadline === todayStr;
+  const dlColor = isOverdue ? 'text-[#CB8588] font-semibold' : (isToday ? 'text-[#D0AD79] font-semibold' : '');
+  const tr = document.createElement('tr');
+  tr.className = 'date-subtask-row hover:bg-slate-50 transition';
+  tr.dataset.dateBucket = computeDateBucket(sub.deadline, '');
+  tr.onclick = () => openTaskDetailFromRow(parentTask.rowIndex);
+  tr.innerHTML = `
+    <td class="w-9 pl-3 pr-1 py-2 text-center whitespace-nowrap" data-col="star" onclick="event.stopPropagation()">
+      <input type="checkbox" onchange="toggleGlobalSubtaskDone(${sub.rowIndex}, this.checked)" class="w-3.5 h-3.5 rounded shrink-0 cursor-pointer" title="標記步驟完成">
+    </td>
+    <td class="px-4 py-2" data-col="title">
+      <span class="type-pill is-step">步驟</span><span class="date-parent-prefix" title="點擊開啟所屬案件">${escapeHtml(parentTask.title)} ›</span>${escapeHtml(sub.content)}
+    </td>
+    <td class="px-4 py-2 whitespace-nowrap text-slate-400" data-col="category">${escapeHtml(parentTask.category || '—')}</td>
+    <td class="px-4 py-2 whitespace-nowrap text-slate-400" data-col="vendor">${escapeHtml(parentTask.vendor === '無' ? '內部' : (parentTask.vendor || '—'))}</td>
+    <td class="px-4 py-2 whitespace-nowrap" data-col="status"><span class="px-2 py-0.5 rounded text-xs font-medium bg-slate-100 text-slate-500">待辦步驟</span></td>
+    <td class="px-4 py-2 whitespace-nowrap font-mono ${dlColor}" data-col="deadline">${escapeHtml(sub.deadline || '—')}</td>
+    <td class="px-4 py-2 whitespace-nowrap text-slate-400" data-col="assignee">${escapeHtml(parentTask.assignee || '—')}</td>
+    <td class="px-4 py-2" data-col="tags"></td>
+    <td class="px-4 py-2 whitespace-nowrap ${lastUpdateHiddenClass}" data-col="lastupdate"></td>
+    <td class="px-4 py-2 whitespace-nowrap ${contactHiddenClass}" data-col="contact">${escapeHtml(parentTask.contact || '')}</td>
+    <td class="px-4 py-2 whitespace-nowrap ${sourceHiddenClass}" data-col="source"></td>
+  `;
+  return tr;
+}
+
+function renderActiveWorkspace() {
+  initWorkspaceUI();
+  const fs = getCurrentFilterState();
+  updateWorkspaceTabCounts(fs);
+
+  const tableWrap = document.getElementById('tasksTableWrap');
+  const projectsWrap = document.getElementById('projectsViewWrap');
   const tbody = document.getElementById('taskTableBody');
-  if (!tbody) return;
-
-  syncRedundantColumnsByGroupMode();
-  tbody.querySelectorAll('tr.group-header-row, tr.group-empty-row').forEach(el => el.remove());
-
-  const allRows = Array.from(tbody.querySelectorAll('tr.table-row-item'));
   const controls = document.getElementById('groupCollapseControls');
   const toggleBtn = document.getElementById('toggleAllGroupsBtn');
   const bar = document.getElementById('paginationBar');
 
-  if (allRows.length === 0) {
+  if (!tbody) return;
+
+  tbody.querySelectorAll('tr.group-header-row, tr.group-empty-row, tr.date-subtask-row').forEach(el => el.remove());
+  syncRedundantColumnsByGroupMode();
+
+  const allRows = Array.from(tbody.querySelectorAll('tr.table-row-item'));
+
+  // 尚未登入且非範例模式
+  if (allTasksData.length === 0 && allRows.length === 0) {
     currentRenderedGroupKeys = [];
+    currentVisibleProjectsIds = [];
     if (controls) { controls.classList.add('hidden'); controls.classList.remove('flex'); }
+    if (activeWorkspace === 'projects') {
+      if (tableWrap) tableWrap.classList.add('hidden');
+      if (projectsWrap) {
+        projectsWrap.classList.remove('hidden');
+        projectsWrap.innerHTML = `<div class="px-6 py-12 text-center text-slate-400"><span>${isDemoPreviewMode ? '目前沒有需求案' : '請先登入以載入需求案資料'}</span>${(!isDemoPreviewMode && !accessToken) ? '<button type="button" onclick="enterDemoPreviewMode()" class="ml-3 minimal-btn">預覽範例介面</button>' : ''}</div>`;
+      }
+    } else {
+      if (tableWrap) tableWrap.classList.remove('hidden');
+      if (projectsWrap) projectsWrap.classList.add('hidden');
+    }
     if (bar) bar.innerHTML = '';
     return;
   }
 
-  const matching = allRows.filter(r => !r.classList.contains('filter-hidden'));
-  const hidden = allRows.filter(r => r.classList.contains('filter-hidden'));
+  // ---------- 視角 2：需求案（可展開 SOP 步驟清單） ----------
+  if (activeWorkspace === 'projects') {
+    if (tableWrap) tableWrap.classList.add('hidden');
+    if (projectsWrap) projectsWrap.classList.remove('hidden');
+    renderProjectsWorkspace(fs);
+    return;
+  }
 
-  if (groupByMode === 'none') {
+  if (tableWrap) tableWrap.classList.remove('hidden');
+  if (projectsWrap) projectsWrap.classList.add('hidden');
+
+  // 切換標題欄前的「需求案」類型標記（僅在日期總覽顯示）
+  tbody.querySelectorAll('[data-role="project-pill"]').forEach(el => {
+    el.classList.toggle('hidden', activeWorkspace !== 'date');
+  });
+
+  // ---------- 視角 3：日期總覽（全域合流：日常雜事 + 需求案主期限 + 未完成步驟） ----------
+  if (activeWorkspace === 'date') {
+    renderDateMergedWorkspace(allRows, fs);
+    return;
+  }
+
+  // ---------- 視角 1：日常雜事（排除需求案） ----------
+  const matching = allRows.filter(r => !r.classList.contains('filter-hidden') && r.dataset.isProject !== 'yes');
+  const otherRows = allRows.filter(r => r.classList.contains('filter-hidden') || r.dataset.isProject === 'yes');
+  otherRows.forEach(r => { r.style.display = 'none'; });
+
+  if (listGroupBy === 'none') {
     currentRenderedGroupKeys = [];
     if (controls) { controls.classList.add('hidden'); controls.classList.remove('flex'); }
     allRows.forEach(r => tbody.appendChild(r));
@@ -4976,37 +5925,34 @@ function renderViewLayout() {
       allRows.forEach(r => { r.style.display = 'none'; });
       const emptyTr = document.createElement('tr');
       emptyTr.className = 'group-empty-row';
-      emptyTr.innerHTML = '<td colspan="11" class="px-6 py-12 text-center text-slate-400">目前篩選條件下沒有符合的案件</td>';
+      emptyTr.innerHTML = '<td colspan="11" class="px-6 py-12 text-center text-slate-400">目前篩選條件下沒有符合的日常雜事</td>';
       tbody.appendChild(emptyTr);
       if (bar) bar.innerHTML = '';
       return;
     }
 
-    renderPagination();
+    renderPagination(matching);
     return;
   }
 
-  // 分組摺疊模式（日期 / 種類 / 廠商）
   if (controls) { controls.classList.remove('hidden'); controls.classList.add('flex'); }
-  hidden.forEach(r => { r.style.display = 'none'; });
-
   if (matching.length === 0) {
     currentRenderedGroupKeys = [];
-    hidden.forEach(r => tbody.appendChild(r));
+    otherRows.forEach(r => tbody.appendChild(r));
     const emptyTr = document.createElement('tr');
     emptyTr.className = 'group-empty-row';
-    emptyTr.innerHTML = '<td colspan="11" class="px-6 py-12 text-center text-slate-400">目前篩選條件下沒有符合的案件</td>';
+    emptyTr.innerHTML = '<td colspan="11" class="px-6 py-12 text-center text-slate-400">目前篩選條件下沒有符合的日常雜事</td>';
     tbody.appendChild(emptyTr);
     if (bar) bar.innerHTML = '';
     return;
   }
 
-  const groups = buildTaskGroups(matching, groupByMode);
+  const groups = buildTaskGroups(matching, listGroupBy, true);
   currentRenderedGroupKeys = groups.map(g => g.key);
   let collapsedCount = 0;
 
   groups.forEach(group => {
-    const collapsed = isGroupCollapsed(groupByMode, group.key);
+    const collapsed = isGroupCollapsed(listGroupBy, group.key);
     if (collapsed) collapsedCount++;
     const encKey = encodeURIComponent(group.key);
 
@@ -5032,18 +5978,321 @@ function renderViewLayout() {
     });
   });
 
-  hidden.forEach(r => tbody.appendChild(r));
+  otherRows.forEach(r => tbody.appendChild(r));
 
   if (toggleBtn) {
     const allCollapsed = groups.length > 0 && collapsedCount === groups.length;
     toggleBtn.textContent = allCollapsed ? '展開全部' : '收合全部';
   }
   if (bar) {
-    bar.innerHTML = `<span class="text-xs text-slate-500">共 ${groups.length} 組 · ${matching.length} 筆案件</span>`;
+    bar.innerHTML = `<span class="text-xs text-slate-500">共 ${groups.length} 組 · ${matching.length} 筆日常雜事</span>`;
   }
 }
 
-// 📥 匯出目前篩選與排列檢視下的案件至 Excel
+function renderDateMergedWorkspace(allRows, fs) {
+  const tbody = document.getElementById('taskTableBody');
+  const controls = document.getElementById('groupCollapseControls');
+  const toggleBtn = document.getElementById('toggleAllGroupsBtn');
+  const bar = document.getElementById('paginationBar');
+  const todayStr = getTodaySlashString();
+
+  if (controls) { controls.classList.remove('hidden'); controls.classList.add('flex'); }
+  allRows.forEach(r => { r.style.display = 'none'; });
+
+  const bucketDefs = [
+    { key: 'overdue', label: '已逾期', tone: 'red' },
+    { key: 'today', label: '今日到期', tone: 'gold' },
+    { key: 'this_week', label: '本週到期', tone: 'cyan' },
+    { key: 'upcoming', label: '下週及未來', tone: 'blue' },
+    { key: 'no_deadline', label: '未設期限', tone: 'muted' },
+    { key: 'closed', label: '已結案', tone: 'green' }
+  ];
+  const bucketMap = new Map(bucketDefs.map(b => [b.key, []]));
+
+  const rowByTaskIndex = new Map(allRows.map(r => [String(r.dataset.rowIndex), r]));
+  const matchingParentByCaseId = new Map();
+  let taskEntryCount = 0;
+  let stepEntryCount = 0;
+
+  (allTasksData || []).forEach(task => {
+    if (!doesTaskMatchBaseFilters(task, fs)) return;
+    const isProj = hasProjectTag(task.tags);
+
+    if (task.taskId && !task.status.includes('結案')) {
+      matchingParentByCaseId.set(task.taskId, { task, isProj });
+    }
+
+    const inScope = (dateScopeFilter === 'all') ||
+      (dateScopeFilter === 'projects' && isProj) ||
+      (dateScopeFilter === 'tasks' && !isProj);
+    if (!inScope) return;
+
+    const tr = rowByTaskIndex.get(String(task.rowIndex));
+    if (!tr) return;
+    const bKey = computeDateBucket(task.deadline, task.status);
+    if (!bucketMap.has(bKey)) bucketMap.set(bKey, []);
+    bucketMap.get(bKey).push({ deadline: task.deadline || '', isStep: false, el: tr });
+    taskEntryCount++;
+  });
+
+  (allSubtasksData || []).forEach(sub => {
+    if (sub.done || !sub.deadline || !sub.caseId) return;
+    const parentInfo = matchingParentByCaseId.get(sub.caseId);
+    if (!parentInfo) return;
+    const inScope = (dateScopeFilter === 'all') ||
+      (dateScopeFilter === 'projects' && parentInfo.isProj) ||
+      (dateScopeFilter === 'tasks' && !parentInfo.isProj);
+    if (!inScope) return;
+
+    const bKey = computeDateBucket(sub.deadline, '');
+    if (!bucketMap.has(bKey)) bucketMap.set(bKey, []);
+    const tr = buildDateSubtaskTr(sub, parentInfo.task, todayStr);
+    bucketMap.get(bKey).push({ deadline: sub.deadline, isStep: true, el: tr });
+    stepEntryCount++;
+  });
+
+  const groups = bucketDefs
+    .map(def => {
+      const entries = bucketMap.get(def.key) || [];
+      entries.sort((a, b) => {
+        if (!a.deadline && b.deadline) return 1;
+        if (a.deadline && !b.deadline) return -1;
+        if (a.deadline < b.deadline) return -1;
+        if (a.deadline > b.deadline) return 1;
+        return Number(a.isStep) - Number(b.isStep);
+      });
+      return { ...def, entries };
+    })
+    .filter(g => g.entries.length > 0);
+
+  if (groups.length === 0) {
+    currentRenderedGroupKeys = [];
+    const emptyTr = document.createElement('tr');
+    emptyTr.className = 'group-empty-row';
+    emptyTr.innerHTML = '<td colspan="11" class="px-6 py-12 text-center text-slate-400">目前篩選條件下沒有符合的案件或步驟</td>';
+    tbody.appendChild(emptyTr);
+    if (bar) bar.innerHTML = '';
+    return;
+  }
+
+  currentRenderedGroupKeys = groups.map(g => g.key);
+  let collapsedCount = 0;
+
+  groups.forEach(group => {
+    const collapsed = isGroupCollapsed('date', group.key);
+    if (collapsed) collapsedCount++;
+    const encKey = encodeURIComponent(group.key);
+
+    const headerTr = document.createElement('tr');
+    headerTr.className = 'group-header-row';
+    headerTr.dataset.groupKey = group.key;
+    headerTr.onclick = () => toggleGroupCollapse(encKey);
+    headerTr.innerHTML = `
+      <td colspan="11">
+        <div class="flex items-center gap-2.5">
+          <span class="group-chevron ${collapsed ? 'is-collapsed' : ''}">▾</span>
+          <span class="group-dot tone-${group.tone}"></span>
+          <span class="group-title-text">${escapeHtml(group.label)}</span>
+          <span class="group-count-text">${group.entries.length}</span>
+        </div>
+      </td>
+    `;
+    tbody.appendChild(headerTr);
+
+    group.entries.forEach(entry => {
+      entry.el.style.display = collapsed ? 'none' : '';
+      tbody.appendChild(entry.el);
+    });
+  });
+
+  if (toggleBtn) {
+    const allCollapsed = groups.length > 0 && collapsedCount === groups.length;
+    toggleBtn.textContent = allCollapsed ? '展開全部' : '收合全部';
+  }
+  if (bar) {
+    const stepText = stepEntryCount > 0 ? ` · ${stepEntryCount} 項待辦步驟` : '';
+    bar.innerHTML = `<span class="text-xs text-slate-500">共 ${groups.length} 組 · ${taskEntryCount} 筆案件${stepText}</span>`;
+  }
+}
+
+function buildProjectCardHtml(task, todayStr) {
+  const steps = task.taskId ? getSubtasksByCaseId(task.taskId) : [];
+  const totalSteps = steps.length;
+  const doneSteps = steps.filter(s => s.done).length;
+  const pct = totalSteps > 0 ? Math.round((doneSteps / totalSteps) * 100) : 0;
+  const isExpanded = expandedProjectIds.has(task.rowIndex);
+  const isStarred = hasImportantTag(task.tags);
+
+  const pendingDatedSteps = steps
+    .filter(s => !s.done && s.deadline)
+    .sort((a, b) => (a.deadline < b.deadline ? -1 : (a.deadline > b.deadline ? 1 : 0)));
+  const displayDeadline = pendingDatedSteps.length > 0 ? pendingDatedSteps[0].deadline : (task.deadline || '');
+  const isNextStepDate = pendingDatedSteps.length > 0;
+  const isClosed = (task.status || '').includes('結案');
+  const dlToneClass = (!isClosed && displayDeadline)
+    ? (displayDeadline < todayStr ? 'is-overdue' : (displayDeadline === todayStr ? 'is-today' : ''))
+    : '';
+
+  let statusColor = 'bg-slate-100 text-slate-600';
+  if (task.status.includes('待處理')) statusColor = 'bg-amber-100 text-amber-700';
+  else if (task.status.includes('進行中')) statusColor = 'bg-blue-100 text-blue-700';
+  else if (task.status.includes('結案')) statusColor = 'bg-emerald-100 text-emerald-700';
+
+  const showVendorMeta = listGroupBy !== 'vendor';
+  const showCategoryMeta = listGroupBy !== 'category';
+  const vendorLabel = task.vendor === '無' ? '內部' : (task.vendor || '');
+
+  const metaParts = [];
+  if (showVendorMeta && vendorLabel) metaParts.push(escapeHtml(vendorLabel));
+  if (showCategoryMeta && task.category) metaParts.push(escapeHtml(task.category));
+
+  const sortedSteps = [...steps].sort((a, b) => {
+    if (a.done !== b.done) return Number(a.done) - Number(b.done);
+    if (!a.deadline && b.deadline) return 1;
+    if (a.deadline && !b.deadline) return -1;
+    if (a.deadline < b.deadline) return -1;
+    if (a.deadline > b.deadline) return 1;
+    return 0;
+  });
+
+  const stepsHtml = sortedSteps.length > 0
+    ? sortedSteps.map(step => {
+        const iso = step.deadline ? step.deadline.replace(/\//g, '-') : '';
+        const stepTone = (!step.done && step.deadline)
+          ? (step.deadline < todayStr ? 'is-overdue' : (step.deadline === todayStr ? 'is-today' : ''))
+          : '';
+        return `
+          <div class="project-step-row">
+            <input type="checkbox" ${step.done ? 'checked' : ''} onchange="toggleGlobalSubtaskDone(${step.rowIndex}, this.checked)" class="w-4 h-4 rounded shrink-0 cursor-pointer" title="標記步驟完成">
+            <span class="flex-1 min-w-0 text-sm ${step.done ? 'line-through text-slate-500' : 'text-slate-200'} break-words">${escapeHtml(step.content)}</span>
+            <input type="date" value="${iso}" onchange="updateGlobalSubtaskDeadline(${step.rowIndex}, this.value)" class="step-date-input ${stepTone}" title="調整此步驟期限（會同步出現在日期總覽）">
+            <button type="button" onclick="deleteGlobalSubtask(${step.rowIndex})" class="project-step-del" title="刪除步驟">✕</button>
+          </div>
+        `;
+      }).join('')
+    : '<div class="text-xs text-slate-500 py-2 px-2">尚未建立 SOP 步驟，可直接套用範本或在下方新增步驟。</div>';
+
+  return `
+    <div class="project-card-row" data-project-row="${task.rowIndex}">
+      <div class="project-card-header" onclick="toggleProjectExpanded(${task.rowIndex})">
+        <button type="button" onclick="event.stopPropagation(); toggleImportant(${task.rowIndex})" class="row-star-btn ${isStarred ? 'is-starred' : ''}" title="${isStarred ? '取消重要標記' : '標為重要'}">${isStarred ? '★' : '☆'}</button>
+        <span class="group-chevron ${isExpanded ? '' : 'is-collapsed'}">▾</span>
+        <div class="flex-1 min-w-0">
+          <div class="text-sm font-medium text-[#EBF1F2] truncate">${escapeHtml(task.title)}</div>
+        </div>
+        ${metaParts.length > 0 ? `<span class="project-meta-text">${metaParts.join(' · ')}</span>` : ''}
+        <span class="px-2 py-0.5 rounded text-xs font-medium shrink-0 ${statusColor}">${escapeHtml(task.status)}</span>
+        <div class="project-progress-wrap" title="已完成 ${doneSteps} / ${totalSteps} 項步驟">
+          <div class="project-progress-track">
+            <div class="project-progress-fill ${totalSteps > 0 && doneSteps === totalSteps ? 'is-complete' : ''}" style="width:${pct}%"></div>
+          </div>
+          <span class="project-progress-text">${doneSteps}/${totalSteps}</span>
+        </div>
+        <span class="project-deadline-text ${dlToneClass}" title="${isNextStepDate ? '最近待辦步驟期限' : '需求案主期限'}">${displayDeadline ? escapeHtml(displayDeadline) : '—'}</span>
+        <button type="button" onclick="event.stopPropagation(); openTaskDetailFromRow(${task.rowIndex})" class="minimal-ghost-btn text-xs shrink-0">詳情</button>
+      </div>
+      ${isExpanded ? `
+        <div class="project-sop-panel">
+          <div class="flex items-center justify-between gap-2 pb-2 mb-1 border-b border-slate-800/70">
+            <span class="text-xs text-slate-400">SOP 執行步驟（有填期限的未完成步驟會同步至日期總覽）</span>
+            <div class="flex items-center gap-1.5 shrink-0">
+              <button type="button" onclick="openTemplatePickerForCase(${task.rowIndex})" class="minimal-btn text-xs">套用範本</button>
+            </div>
+          </div>
+          <div>${stepsHtml}</div>
+          <div class="project-add-step-row">
+            <input type="text" id="projStepInput-${task.rowIndex}" placeholder="新增步驟內容，按 Enter 快速加入..." onkeydown="if(event.key==='Enter'){event.preventDefault(); addSubtaskFromProjectCard(${task.rowIndex});}" class="clean-search-input flex-1 min-w-[180px]" style="padding-left:10px;">
+            <input type="date" id="projStepDate-${task.rowIndex}" class="step-date-input" title="步驟期限（選填）">
+            <button type="button" onclick="addSubtaskFromProjectCard(${task.rowIndex})" class="minimal-ghost-btn text-xs shrink-0">新增步驟</button>
+          </div>
+        </div>
+      ` : ''}
+    </div>
+  `;
+}
+
+function renderProjectsWorkspace(fs) {
+  const wrap = document.getElementById('projectsViewWrap');
+  const controls = document.getElementById('groupCollapseControls');
+  const toggleBtn = document.getElementById('toggleAllGroupsBtn');
+  const expandProjBtn = document.getElementById('expandAllProjectsBtn');
+  const bar = document.getElementById('paginationBar');
+  if (!wrap) return;
+
+  const todayStr = getTodaySlashString();
+  const projectTasks = (allTasksData || [])
+    .filter(t => hasProjectTag(t.tags) && doesTaskMatchBaseFilters(t, fs))
+    .map(t => ({ ...t, dateBucket: computeDateBucket(t.deadline, t.status) }))
+    .sort((a, b) => {
+      if (!a.deadline && b.deadline) return 1;
+      if (a.deadline && !b.deadline) return -1;
+      if (a.deadline < b.deadline) return -1;
+      if (a.deadline > b.deadline) return 1;
+      return 0;
+    });
+
+  currentVisibleProjectsIds = projectTasks.map(t => t.rowIndex);
+  if (expandProjBtn) {
+    const allExpanded = currentVisibleProjectsIds.length > 0 && currentVisibleProjectsIds.every(id => expandedProjectIds.has(id));
+    expandProjBtn.textContent = allExpanded ? '收合步驟' : '展開步驟';
+    expandProjBtn.classList.toggle('hidden', projectTasks.length === 0);
+  }
+
+  let pendingStepsTotal = 0;
+  projectTasks.forEach(t => {
+    if (!t.taskId || t.status.includes('結案')) return;
+    pendingStepsTotal += getSubtasksByCaseId(t.taskId).filter(s => !s.done).length;
+  });
+
+  if (projectTasks.length === 0) {
+    currentRenderedGroupKeys = [];
+    if (controls) { controls.classList.add('hidden'); controls.classList.remove('flex'); }
+    wrap.innerHTML = `<div class="px-6 py-12 text-center text-slate-400">目前沒有符合條件的需求案。新增案件時勾選「標記為需求案」即可集中管理。</div>`;
+    if (bar) bar.innerHTML = '';
+    return;
+  }
+
+  if (listGroupBy === 'none') {
+    currentRenderedGroupKeys = [];
+    if (controls) { controls.classList.add('hidden'); controls.classList.remove('flex'); }
+    wrap.innerHTML = projectTasks.map(t => buildProjectCardHtml(t, todayStr)).join('');
+    if (bar) {
+      bar.innerHTML = `<span class="text-xs text-slate-500">共 ${projectTasks.length} 個需求案 · ${pendingStepsTotal} 項待完成步驟</span>`;
+    }
+    return;
+  }
+
+  if (controls) { controls.classList.remove('hidden'); controls.classList.add('flex'); }
+  const groups = buildTaskGroups(projectTasks, listGroupBy, false);
+  currentRenderedGroupKeys = groups.map(g => g.key);
+  let collapsedCount = 0;
+
+  wrap.innerHTML = groups.map(group => {
+    const collapsed = isGroupCollapsed(listGroupBy, group.key);
+    if (collapsed) collapsedCount++;
+    const encKey = encodeURIComponent(group.key);
+    const cardsHtml = collapsed ? '' : group.rows.map(t => buildProjectCardHtml(t, todayStr)).join('');
+    return `
+      <div class="project-group-header" onclick="toggleGroupCollapse('${encKey}')">
+        <span class="group-chevron ${collapsed ? 'is-collapsed' : ''}">▾</span>
+        <span class="group-dot tone-${group.tone}"></span>
+        <span class="group-title-text">${escapeHtml(group.label)}</span>
+        <span class="group-count-text">${group.rows.length}</span>
+      </div>
+      ${cardsHtml}
+    `;
+  }).join('');
+
+  if (toggleBtn) {
+    const allCollapsed = groups.length > 0 && collapsedCount === groups.length;
+    toggleBtn.textContent = allCollapsed ? '展開全部' : '收合全部';
+  }
+  if (bar) {
+    bar.innerHTML = `<span class="text-xs text-slate-500">共 ${groups.length} 組 · ${projectTasks.length} 個需求案 · ${pendingStepsTotal} 項待完成步驟</span>`;
+  }
+}
+
+// 📥 匯出目前視角與篩選條件下的案件至 Excel
 function exportFilteredTasksToExcel() {
   if (!allTasksData || allTasksData.length === 0) {
     alert('目前沒有可匯出的案件資料喔！');
@@ -5054,56 +6303,60 @@ function exportFilteredTasksToExcel() {
     return;
   }
 
-  const tbody = document.getElementById('taskTableBody');
-  const matchingRows = tbody
-    ? Array.from(tbody.querySelectorAll('tr.table-row-item')).filter(r => !r.classList.contains('filter-hidden'))
-    : [];
-
-  if (matchingRows.length === 0) {
-    alert('目前篩選條件下沒有符合的案件可匯出。');
-    return;
-  }
-
-  const taskByRowIndex = new Map(allTasksData.map(t => [String(t.rowIndex), t]));
+  const fs = getCurrentFilterState();
   const dateBucketLabels = {
     overdue: '已逾期', today: '今日到期', this_week: '本週到期',
     upcoming: '下週及未來', no_deadline: '未設期限', closed: '已結案'
   };
 
-  const getGroupLabelForTask = (task, tr) => {
-    if (groupByMode === 'date') return dateBucketLabels[tr.dataset.dateBucket] || '';
-    if (groupByMode === 'vendor') return (task.vendor && task.vendor !== '無') ? task.vendor : '無 / 內部處理';
-    if (groupByMode === 'category') return task.category || '(未分類)';
+  let matchingTasks = (allTasksData || []).filter(t => doesTaskMatchBaseFilters(t, fs));
+  if (activeWorkspace === 'tasks') matchingTasks = matchingTasks.filter(t => !hasProjectTag(t.tags));
+  else if (activeWorkspace === 'projects') matchingTasks = matchingTasks.filter(t => hasProjectTag(t.tags));
+  else if (activeWorkspace === 'date') {
+    if (dateScopeFilter === 'tasks') matchingTasks = matchingTasks.filter(t => !hasProjectTag(t.tags));
+    else if (dateScopeFilter === 'projects') matchingTasks = matchingTasks.filter(t => hasProjectTag(t.tags));
+  }
+
+  if (matchingTasks.length === 0) {
+    alert('目前篩選條件下沒有符合的案件可匯出。');
+    return;
+  }
+
+  const activeGroupKey = activeWorkspace === 'date' ? 'date' : listGroupBy;
+  const includeGroupCol = activeGroupKey !== 'none';
+  const getGroupLabelForTask = (task) => {
+    const bKey = computeDateBucket(task.deadline, task.status);
+    if (activeGroupKey === 'date') return dateBucketLabels[bKey] || '';
+    if (activeGroupKey === 'vendor') return (task.vendor && task.vendor !== '無') ? task.vendor : '無 / 內部處理';
+    if (activeGroupKey === 'category') return task.category || '(未分類)';
     return '';
   };
 
-  const includeGroupCol = groupByMode !== 'none';
   const headers = includeGroupCol
-    ? ['分組', '狀態', '專案類別', '負責廠商', '任務摘要', '處理人', '標籤', '最後期限', '最後更新', '聯絡人', '任務來源']
-    : ['狀態', '專案類別', '負責廠商', '任務摘要', '處理人', '標籤', '最後期限', '最後更新', '聯絡人', '任務來源'];
+    ? ['分組', '類型', '狀態', '專案類別', '負責廠商', '任務摘要', '處理人', '標籤', '最後期限', '最後更新', '聯絡人', '任務來源']
+    : ['類型', '狀態', '專案類別', '負責廠商', '任務摘要', '處理人', '標籤', '最後期限', '最後更新', '聯絡人', '任務來源'];
 
   const aoa = [headers];
-  matchingRows.forEach(tr => {
-    const t = taskByRowIndex.get(String(tr.dataset.rowIndex));
-    if (!t) return;
+  matchingTasks.forEach(t => {
+    const typeLabel = hasProjectTag(t.tags) ? '需求案' : '日常雜事';
     const baseCols = [
-      t.status, t.category, t.vendor, t.title, t.assignee,
+      typeLabel, t.status, t.category, t.vendor, t.title, t.assignee,
       t.tags, t.deadline || '', t.lastUpdate || '', t.contact || '', t.source || ''
     ];
-    aoa.push(includeGroupCol ? [getGroupLabelForTask(t, tr), ...baseCols] : baseCols);
+    aoa.push(includeGroupCol ? [getGroupLabelForTask(t), ...baseCols] : baseCols);
   });
 
   const ws = XLSX.utils.aoa_to_sheet(aoa);
   const wb = XLSX.utils.book_new();
-  const modeSuffixMap = { none: '全部列表', date: '依日期分組', category: '依種類分組', vendor: '依廠商分組' };
-  const sheetName = modeSuffixMap[groupByMode] || '案件清單';
+  const wsNameMap = { tasks: '日常雜事', projects: '需求案', date: '日期總覽' };
+  const sheetName = wsNameMap[activeWorkspace] || '案件清單';
   XLSX.utils.book_append_sheet(wb, ws, sheetName);
 
   const todayIso = new Date().toISOString().slice(0, 10);
   XLSX.writeFile(wb, `ATM雜事追蹤_${sheetName}_${todayIso}.xlsx`);
 }
 
-// 🧪 未登入時的範例預覽模式（供預覽體驗日期／種類／廠商分組，不影響雲端正式資料）
+// 🧪 未登入時的範例預覽模式（供體驗日常雜事／需求案 SOP／日期總覽合流）
 function enterDemoPreviewMode() {
   if (accessToken) return;
   isDemoPreviewMode = true;
@@ -5160,24 +6413,26 @@ function enterDemoPreviewMode() {
   endOfWeek.setDate(startOfWeek.getDate() + 6);
   endOfWeek.setHours(23, 59, 59, 999);
 
-  // 確保即使在週六或週日打開，也會有落在當週或近期的合理日期
   const daysLeftInWeek = Math.max(1, Math.floor((endOfWeek - base) / 86400000));
   const thisWeekOffset1 = Math.min(1, daysLeftInWeek);
   const thisWeekOffset2 = Math.min(3, daysLeftInWeek);
 
   const rawSamples = [
+    // 日常雜事（8 筆）
     { rowIndex: 2, status: '卡關', category: '硬體設備維護', vendor: '三商', title: '營業部 ATM #03 讀卡機偶發吞卡模組更換與測試', assignee: 'ATM負責人', tags: '⭐重要, 急件, 分行通報', deadline: fmtDate(-2), lastUpdate: `${fmtDate(-1)} 16:40`, contact: '陳經理', source: 'Muse每日紀錄', recurFreq: '', log: `[${fmtDate(-1)} 16:40] 狀態變更：進行中 → 卡關。備註：待三商確認備品料號與夜間進場時段` },
-    { rowIndex: 3, status: '等回覆', category: '軟體與版更', vendor: '迪堡多富', title: 'ATM 端程式 v5.02 安全修補包 UAT 驗收結果確認', assignee: '資訊部協辦', tags: '⭐重要, 版更', deadline: fmtDate(-1), lastUpdate: `${fmtDate(-2)} 11:15`, contact: '林工程師', source: 'Email', recurFreq: '', log: `[${fmtDate(-2)} 11:15] 狀態確認：等回覆 → 等回覆。備註：已寄出測試報告，等待迪堡多富回覆正式上線排程` },
     { rowIndex: 4, status: '進行中', category: '跨分行異常排除', vendor: 'DMS', title: '監控平台離線告警規則調整（排除凌晨例行重啟誤報）', assignee: 'ATM負責人', tags: '⭐重要, 監控優化', deadline: todayStr, lastUpdate: `${todayStr} 09:20`, contact: '王專員', source: 'Muse每日紀錄', recurFreq: '', log: `[${todayStr} 09:20] 狀態變更：待處理 → 進行中。備註：今日中午前與 DMS 核對白名單時段` },
     { rowIndex: 5, status: '待處理', category: '金庫與保全協調', vendor: '無', title: '連假前全台重點分行 ATM 補鈔上限與警戒水位盤點', assignee: '作業部窗口', tags: '例行盤點', deadline: todayStr, lastUpdate: `${fmtDate(-1)} 17:05`, contact: '作業部周姐', source: 'Muse每日紀錄', recurFreq: '每月', log: `[${fmtDate(-1)} 17:05] 案件建立（狀態：待處理）` },
     { rowIndex: 6, status: '進行中', category: '硬體設備維護', vendor: '國眾', title: '板橋分行穿牆式 ATM 螢幕觸控偏移校正與面板檢修', assignee: 'ATM負責人', tags: '分行報修', deadline: fmtDate(thisWeekOffset1), lastUpdate: `${todayStr} 10:00`, contact: '張襄理', source: '電話通報', recurFreq: '', log: `[${todayStr} 10:00] 狀態變更：待處理 → 進行中。備註：國眾已排定工程師前往現場` },
-    { rowIndex: 7, status: '等回覆', category: '合約與法遵用印', vendor: '三商', title: '年度 ATM 硬體維護續約合約法務審查意見回覆與用印', assignee: 'ATM負責人', tags: '⭐重要, 合約用印', deadline: fmtDate(thisWeekOffset2), lastUpdate: `${fmtDate(-1)} 14:30`, contact: '法務室李小姐', source: '公文簽核', recurFreq: '每年', log: `[${fmtDate(-1)} 14:30] 狀態變更：進行中 → 等回覆。備註：條款第 7 條罰則修訂待法務室複核` },
     { rowIndex: 8, status: '待處理', category: '軟體與版更', vendor: 'DMS', title: '新版電子日誌（EJ）自動回收批次排程壓力測試', assignee: '資訊部協辦', tags: '版更, EJ日誌', deadline: fmtDate(8), lastUpdate: `${fmtDate(-1)} 15:10`, contact: '王專員', source: '專案會議', recurFreq: '', log: `[${fmtDate(-1)} 15:10] 案件建立（狀態：待處理）` },
-    { rowIndex: 9, status: '進行中', category: '硬體設備維護', vendor: '迪堡多富', title: '第一季老舊吐鈔模組預防性保養時程表核定', assignee: 'ATM負責人', tags: '例行保養', deadline: fmtDate(12), lastUpdate: `${fmtDate(-2)} 10:50`, contact: '林工程師', source: 'Email', recurFreq: '每季', log: `[${fmtDate(-2)} 10:50] 狀態確認：進行中。備註：彙整北區 14 家分行可配合時段中` },
     { rowIndex: 10, status: '待處理', category: '合約與法遵用印', vendor: '國眾', title: '外部廠商駐點人員資安保密切結書年度換簽收齊', assignee: '作業部窗口', tags: '法遵稽核', deadline: fmtDate(19), lastUpdate: `${fmtDate(-3)} 09:40`, contact: '張襄理', source: '稽核要求', recurFreq: '每年', log: `[${fmtDate(-3)} 09:40] 案件建立（狀態：待處理）` },
     { rowIndex: 11, status: '等回覆', category: '跨分行異常排除', vendor: '無', title: '整理常見跨行提款錯誤碼對照表供客服與分行速查', assignee: 'ATM負責人', tags: '知識庫', deadline: '', lastUpdate: `${fmtDate(-4)} 18:00`, contact: '客服中心', source: 'Muse每日紀錄', recurFreq: '', log: `[${fmtDate(-4)} 18:00] 狀態確認：等回覆。備註：等待財金規格書附錄確認` },
-    { rowIndex: 12, status: '待處理', category: '金庫與保全協調', vendor: '迪堡多富', title: '新設院區外點 ATM 裝機弱電線路與保全迴路會勘', assignee: 'ATM負責人', tags: '新裝機', deadline: '', lastUpdate: `${fmtDate(-1)} 13:25`, contact: '林工程師', source: '專案會議', recurFreq: '', log: `[${fmtDate(-1)} 13:25] 案件建立（狀態：待處理）` },
-    { rowIndex: 13, status: '結案', category: '硬體設備維護', vendor: '三商', title: '內湖分行 ATM 憑條印表機裁刀卡紙更換完成', assignee: 'ATM負責人', tags: '分行報修', deadline: fmtDate(-3), lastUpdate: `${fmtDate(-3)} 15:20`, contact: '陳經理', source: '電話通報', recurFreq: '', log: `[${fmtDate(-3)} 15:20] 狀態變更：進行中 → 結案` }
+    { rowIndex: 13, status: '結案', category: '硬體設備維護', vendor: '三商', title: '內湖分行 ATM 憑條印表機裁刀卡紙更換完成', assignee: 'ATM負責人', tags: '分行報修', deadline: fmtDate(-3), lastUpdate: `${fmtDate(-3)} 15:20`, contact: '陳經理', source: '電話通報', recurFreq: '', log: `[${fmtDate(-3)} 15:20] 狀態變更：進行中 → 結案` },
+
+    // 需求案 / 專案（4 筆）
+    { rowIndex: 3, status: '進行中', category: '軟體與版更', vendor: '迪堡多富', title: 'ATM 端程式 v5.02 全行安全修補版更', assignee: '資訊部協辦', tags: '⭐重要, 需求案, 版更', deadline: fmtDate(4), lastUpdate: `${fmtDate(-1)} 11:15`, contact: '林工程師', source: 'Email', recurFreq: '', log: `[${fmtDate(-1)} 11:15] 狀態確認：進行中。備註：待迪堡多富補送回退方案後排程派送` },
+    { rowIndex: 7, status: '等回覆', category: '合約與法遵用印', vendor: '三商', title: '2027 年度 ATM 硬體維護續約與議價案', assignee: 'ATM負責人', tags: '⭐重要, 需求案, 合約用印', deadline: fmtDate(thisWeekOffset2 + 12), lastUpdate: `${fmtDate(-1)} 14:30`, contact: '法務室李小姐', source: '公文簽核', recurFreq: '每年', log: `[${fmtDate(-1)} 14:30] 狀態變更：進行中 → 等回覆。備註：條款第 7 條罰則修訂待法務室複核` },
+    { rowIndex: 9, status: '進行中', category: '硬體設備維護', vendor: '迪堡多富', title: '北區老舊吐鈔模組預防性更換專案', assignee: 'ATM負責人', tags: '需求案, 專案保養', deadline: fmtDate(22), lastUpdate: `${fmtDate(-2)} 10:50`, contact: '林工程師', source: 'Email', recurFreq: '每季', log: `[${fmtDate(-2)} 10:50] 狀態確認：進行中。備註：彙整北區 14 家分行可配合時段中` },
+    { rowIndex: 12, status: '待處理', category: '金庫與保全協調', vendor: '國眾', title: '新設科技園區外點 ATM 裝機案', assignee: 'ATM負責人', tags: '需求案, 新裝機', deadline: fmtDate(12), lastUpdate: `${fmtDate(-1)} 13:25`, contact: '張襄理', source: '專案會議', recurFreq: '', log: `[${fmtDate(-1)} 13:25] 案件建立（狀態：待處理）` }
   ];
 
   allTasksData = rawSamples.map(s => {
@@ -5208,32 +6463,66 @@ function enterDemoPreviewMode() {
     };
   });
 
-  let urgentCount = 0, todoCount = 0, doingCount = 0, waitingCount = 0;
-  const ganttItems = [];
-  allTasksData.forEach(t => {
-    if (t.status.includes('待處理')) todoCount++;
-    if (t.status.includes('進行中')) doingCount++;
-    if (t.status.includes('卡關') || t.status.includes('等回覆')) waitingCount++;
-    if (t.isUrgent) urgentCount++;
-    if (t.deadline !== '') ganttItems.push({ title: t.title, deadline: t.deadline, status: t.status });
-  });
+  // 範例全域子項目 / SOP 步驟資料（涵蓋已完成、逾期、今日、本週、未來、無期限）
+  allSubtasksData = [
+    // 需求案 1：ATM 端程式 v5.02 全行安全修補版更 (DEMO-3)
+    { rowIndex: 101, caseId: 'DEMO-3', content: '收集弱點修補說明與測試環境部署', deadline: fmtDate(-3), done: true, createdAt: fmtDate(-6) },
+    { rowIndex: 102, caseId: 'DEMO-3', content: '催促迪堡多富提供 v5.02 回退方案說明書', deadline: fmtDate(-1), done: false, createdAt: fmtDate(-5) },
+    { rowIndex: 103, caseId: 'DEMO-3', content: '確認 3 家試點分行 UAT 驗收簽核完成', deadline: todayStr, done: false, createdAt: fmtDate(-5) },
+    { rowIndex: 104, caseId: 'DEMO-3', content: '提交變更申請單與夜間派送公告', deadline: fmtDate(thisWeekOffset1), done: false, createdAt: fmtDate(-4) },
+    { rowIndex: 105, caseId: 'DEMO-3', content: '彙整全行派送後首日交易成功率', deadline: fmtDate(6), done: false, createdAt: fmtDate(-4) },
 
-  if (document.getElementById('countUrgent')) document.getElementById('countUrgent').textContent = urgentCount;
-  if (document.getElementById('countTodo')) document.getElementById('countTodo').textContent = todoCount;
-  if (document.getElementById('countDoing')) document.getElementById('countDoing').textContent = doingCount;
-  if (document.getElementById('countWaiting')) document.getElementById('countWaiting').textContent = waitingCount;
+    // 需求案 2：2027 年度 ATM 硬體維護續約與議價案 (DEMO-7)
+    { rowIndex: 106, caseId: 'DEMO-7', content: '整理去年全行報修次數與 SLA 達成統計', deadline: fmtDate(-2), done: false, createdAt: fmtDate(-7) },
+    { rowIndex: 107, caseId: 'DEMO-7', content: '確認法務室對第 7 條罰則的修訂意見', deadline: fmtDate(thisWeekOffset2), done: false, createdAt: fmtDate(-4) },
+    { rowIndex: 108, caseId: 'DEMO-7', content: '用印完成後掃描歸檔與通知採購系統', deadline: '', done: false, createdAt: fmtDate(-3) },
 
-  renderGanttChart(ganttItems);
+    // 需求案 3：北區老舊吐鈔模組預防性更換專案 (DEMO-9)
+    { rowIndex: 109, caseId: 'DEMO-9', content: '盤點北區故障率前 14 名機台清冊', deadline: fmtDate(-4), done: true, createdAt: fmtDate(-8) },
+    { rowIndex: 110, caseId: 'DEMO-9', content: '核定分批進場更換排程表並通知保全', deadline: fmtDate(11), done: false, createdAt: fmtDate(-3) },
+
+    // 需求案 4：新設科技園區外點 ATM 裝機案 (DEMO-12)
+    { rowIndex: 111, caseId: 'DEMO-12', content: '現場弱電線路與保全迴路初勘', deadline: fmtDate(-2), done: true, createdAt: fmtDate(-6) },
+    { rowIndex: 112, caseId: 'DEMO-12', content: '確認機台吊掛動線與園區管委會施工許可', deadline: fmtDate(5), done: false, createdAt: fmtDate(-2) },
+    { rowIndex: 113, caseId: 'DEMO-12', content: '網路專線佈建與金庫密碼測試', deadline: fmtDate(9), done: false, createdAt: fmtDate(-2) },
+
+    // 日常雜事附屬子項目 (DEMO-4)
+    { rowIndex: 114, caseId: 'DEMO-4', content: '匯出本週凌晨 02:00-04:00 誤報紀錄清單給 DMS', deadline: todayStr, done: false, createdAt: fmtDate(-1) }
+  ];
+
+  // 範例 SOP 範本（支援正負天數相對基準日換算）
+  templatesCache = {
+    'ATM 軟體版更標準 SOP': [
+      { content: '檢核廠商回退方案與影響範圍評估', days: -5 },
+      { content: '完成試點機台 UAT 驗收簽核', days: -2 },
+      { content: '確認變更申請單與夜間派送窗口', days: -1 },
+      { content: '執行首批派送並監控交易告警', days: 0 },
+      { content: '彙整派送後 48 小時交易成功率報告', days: 2 }
+    ],
+    '新設/移機 ATM 裝機流程': [
+      { content: '現場弱電線路與保全迴路會勘', days: -10 },
+      { content: '確認機器進場吊掛與裝潢配合時程', days: -5 },
+      { content: '派工設定網路與金庫密碼測試', days: -1 },
+      { content: '正式開機驗收與補鈔連線測試', days: 0 },
+      { content: '檢核首週 EJ 日誌與帳務核對紀錄', days: 3 }
+    ]
+  };
+
+  expandedProjectIds.clear();
+  expandedProjectIds.add(3); // 預設展開第一個需求案方便預覽
+
+  initWorkspaceUI();
+  refreshDashboardCountersAndGantt();
   renderTable();
-  renderDueSubtasksList([
-    { rowIndex: 1, caseId: 'DEMO-3', content: '催促迪堡多富提供 v5.02 回退方案說明書', deadline: fmtDate(-1), isOverdue: true, caseTitle: 'ATM 端程式 v5.02 安全修補包 UAT 驗收結果確認' },
-    { rowIndex: 2, caseId: 'DEMO-4', content: '匯出本週凌晨 02:00-04:00 誤報紀錄清單給 DMS', deadline: todayStr, isOverdue: false, caseTitle: '監控平台離線告警規則調整（排除凌晨例行重啟誤報）' }
-  ]);
+  renderDueSubtasksFromCache();
 }
 
 function exitDemoPreviewMode() {
   isDemoPreviewMode = false;
   allTasksData = [];
+  allSubtasksData = [];
+  templatesCache = {};
+  expandedProjectIds.clear();
   const banner = document.getElementById('demoPreviewBanner');
   if (banner) banner.classList.add('hidden');
   ['countUrgent', 'countTodo', 'countDoing', 'countWaiting'].forEach(id => {
@@ -5241,23 +6530,25 @@ function exitDemoPreviewMode() {
     if (el) el.textContent = '0';
   });
   renderGanttChart([]);
-  renderDueSubtasksList([]);
+  renderDueSubtasksFromCache();
   const tbody = document.getElementById('taskTableBody');
   if (tbody) {
     tbody.innerHTML = `<tr><td colspan="11" class="px-6 py-12 text-center text-slate-400"><span>請先登入以載入資料</span><button type="button" onclick="enterDemoPreviewMode()" class="ml-3 minimal-btn">預覽範例介面</button></td></tr>`;
   }
-  renderViewLayout();
+  renderActiveWorkspace();
 }
 
 // 💡 分頁狀態
 let currentPage = 1;
 let pageSize = 20;
 
-function renderPagination() {
+function renderPagination(matchingSubset) {
   const tbody = document.getElementById('taskTableBody');
   if (!tbody) return;
   const allRows = Array.from(tbody.querySelectorAll('tr.table-row-item'));
-  const matching = allRows.filter(r => !r.classList.contains('filter-hidden'));
+  const matching = Array.isArray(matchingSubset)
+    ? matchingSubset
+    : allRows.filter(r => !r.classList.contains('filter-hidden') && (activeWorkspace !== 'tasks' || r.dataset.isProject !== 'yes'));
   const total = matching.length;
   const totalPages = pageSize === Infinity ? 1 : Math.max(1, Math.ceil(total / pageSize));
 
@@ -5267,11 +6558,9 @@ function renderPagination() {
   const start = pageSize === Infinity ? 0 : (currentPage - 1) * pageSize;
   const end = pageSize === Infinity ? total : Math.min(total, start + pageSize);
 
+  allRows.forEach(row => { row.style.display = "none"; });
   matching.forEach((row, i) => {
     row.style.display = (i >= start && i < end) ? "" : "none";
-  });
-  allRows.forEach(row => {
-    if (row.classList.contains('filter-hidden')) row.style.display = "none";
   });
 
   updatePaginationBar(total, totalPages, start, end);
@@ -5461,7 +6750,7 @@ function applyFilter() {
 
   currentPage = 1;
   updateActiveFilterBadge();
-  renderViewLayout();
+  renderActiveWorkspace();
 }
 
 function filterByDashboard(type) {
